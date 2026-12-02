@@ -16,7 +16,8 @@
 | `evse-core.js` | **符号库 + 引脚级网表生成器**：35+ 个 IEC 60617 / GB/T 4728 画法符号，pin→pin 网表构造；开关符号带 `isSwitch:true` 供仿真识别 | ~2400 |
 | `evse-mwess-core.js` | **兆瓦储能·极充系统**：储能/DC·DC/枪/BMS 专用符号与引脚级拓扑；当前导出 7 页（交流、DC/DC/母线、双枪、双储能柜、控制通信、独立功率矩阵）。架构基线为 6×AC/DC + 24×DC/DC + 2 枪 + 2 柜；仅 AC/DC 数量和两类模块功率可调。2026-11-15 轮补齐保护/控制缺口：每柜主正 KMP+主负 KMN 双极、每插箱出口熔断、进线2 RCM2/PJ3、母线2 RI2、SR1 三极硬切线圈回线（WBSAFE0）、K0 受控泄放、QF 分励脱扣（RCM 硬线跳闸）。当前基线 B02=38（布局通道）、C03=3，详见 `MWESS_DESIGN.md` 与 `docs/audit-status.md` | ~1440 |
 | `evse-starring-core.js` | **星环架构 · 吉利智充 C12 2.0**（依据《吉利智充C12-2.0系统架构_全套.pdf》）：星形 DC/DC 簇 + 环网母线。3×AC/DC 组(2×80kW)→母线A/B（KA/KB 硬线互锁）→KC 直供枪 / KS 接储能母线S1/S2；2 储能柜(1P400S·KM±+预充)；4 簇 DC/DC 叠框(×3/×3/×2)经 FG→KG±→簇母排（星形）；簇母排/枪节点经 S1a/S1b/S2a/S2b/T23/T41 组成环网（闭环设计·开环运行）；2 MCS 枪(FO→KO±独立两极→KR/Rb 泄放+IMD)。导出 6 页（AC/ESS/DCDC/RING/GUN/CTL）。`family:'starring'`；仅 AC/DC 组数与模块功率可调。当前基线 B02=0、C03=2 | ~600 |
-| `evse-geo.js` | **布局 / 布线 / 规则引擎**：正交布线、半圆跨越、分轮通道推挤、器件与标注净空修复、DRC + 七维评分；`generate()` 按 `params.family` 分支（evse / mwess / starring） | ~3300 |
+| `evse-grouping-core.js` | **分组架构 · 吉利智充 C12 新版**（依据《吉利智充C12-2.0系统架构_全套2.pdf》2026-12-01）：取消星形/环网，DC/DC 24×80kW 分 2 组固定对应两枪。G1=10台(800kW,1对KG)取自S1→枪1；G2=7子组×2台(1120kW,7对KG,子组可单独投退)取自S2→枪2。**可配置**：每组模块数/子组大小(决定KG对数)/对应枪/来源母线。导出 5 页（AC/ESS/DCDC/GUN/CTL，无环网页）。`family:'grouping'`。当前基线 B02=0、C03=0（无阻断） | ~640 |
+| `evse-geo.js` | **布局 / 布线 / 规则引擎**：正交布线、半圆跨越、分轮通道推挤、器件与标注净空修复、DRC + 七维评分；`generate()` 按 `params.family` 分支（evse / mwess / starring / grouping） | ~3300 |
 | `evse-labelfix.js` | **标注自动避让**：12 候选位 + 网格代价函数，动文字不动线 | ~88 |
 | `evse-render.js` | 基元 → 分层可命中 SVG（图框 / 走线 / 器件 / 选中）；标题栏支持 `params.tb` 自定义字段（图号/版本/编制/校核/批准/状态） | ~330 |
 | `evse-sim.js` | **通电仿真引擎（V13 新增）**：并查集 + BFS 带电传播，开关分合闸 → 全网带电/失电判定 + 流向计算 | ~130 |
@@ -27,12 +28,12 @@
 | `evse-vendor-kb.js` | **厂家电路对比知识库**：7 家 × 13 单元 × 30+ 做法 → 28 条判定规则 | ~220 |
 | `evse-source.js` | **原始来源登记 + 证据图谱（V2）**：标准/器件手册/试验/现场/运行/经济/事故/假设的来源台账、要求覆盖、来源包导入导出 | ~250 |
 | `evse-calc.js` | **工程校核内核（V2）**：载流/降容/压降/短路/保护曲线/变压器/储能/热/并网/电能质量/消防/单点/LCOS；输出证据包与 CSV | ~520 |
-| `tests/` | Node 单元测试 + 三个真实 `generate()` 端到端基线（evse / mwess / starring）；`scripts/audit-snapshot.js` 生成审计产物 | — |
+| `tests/` | Node 单元测试 + 四个真实 `generate()` 端到端基线（evse / mwess / starring / grouping）；`scripts/audit-snapshot.js` 生成审计产物 | — |
 | `sources/source-pack.example.json` | 来源包导入模板（标准/手册/现场/运行/测试占位） | — |
 | `proxy.js` | 本地开发服务器（默认仅 127.0.0.1:5173）：静态文件白名单 + `/bailian/` 反代；上游/端口/CORS 用环境变量配置 | ~200 |
 | `manual-db.example.json` | 手册库导入模板 | — |
 
-加载顺序在 `index.html` 中已固定，**不要改动**：`core → mwess-core → starring-core → vendor-kb → source → calc → geo → labelfix → render → sim → manual-kb → bom → ai → export`（`mwess-core`/`starring-core` 紧随 `core`，因为其符号工厂复用 `EVSE_CORE`；`calc` 依赖 `source`，其余相对次序保持原样）。`evse-worker.js` 的 `importScripts` 须同步此次序。
+加载顺序在 `index.html` 中已固定，**不要改动**：`core → mwess-core → starring-core → grouping-core → vendor-kb → source → calc → geo → labelfix → render → sim → manual-kb → bom → ai → export`（`mwess-core`/`starring-core`/`grouping-core` 紧随 `core`，因为其符号工厂复用 `EVSE_CORE`；`calc` 依赖 `source`，其余相对次序保持原样）。`evse-worker.js` 的 `importScripts` 须同步此次序。
 
 ---
 
@@ -257,6 +258,35 @@ docker build -t evse-schematic . && docker run -p 8080:80 evse-schematic
 - 当前基线 **B02=0（全部网络布线成功）、C03=2**（两处局部端点接触，待布局微调）；详见 `docs/audit-status.md`。
 - 仍为 **CONCEPT_DRAFT**：器件档位 RFQ_REQUIRED，电芯 6.6C 倍率、HH82A 直流分断、预充能量等需厂家/项目确认（见 PDF 图6 P0 关闭条件）。
 
+### 分组架构 · 吉利智充 C12 新版（`family:'grouping'`，evse-grouping-core.js）
+
+依据《吉利智充C12-2.0系统架构_全套2.pdf》（设计：卢继雄 2026-12-01）。**相对星环版：取消星形/环网，DC/DC 分 2 组固定一对一供两枪，不借用**。在左栏「方案类型」选「分组架构」或点预设「分组架构·吉利智充 C12 新版」即可生成。
+
+**拓扑（5 页，无环网页）**
+
+| 页 | 内容 |
+|---|---|
+| AC | 进线 → 3×AC/DC 组 → KA/KB → 母线A/B；KC 直供枪 / KS 接储能母线（互锁） |
+| ESS | 储能母线 S1/S2 → 2 储能柜(KM±+预充)；S1→G1、S2→G2 组输入熔断 |
+| DCDC | **DC/DC 分组**：G1/G2 各按子组叠框(×sub) 经 FU→FG→**KG±**→组汇流排 WCL |
+| GUN | 枪节点 VN1/VN2（本组 DC/DC + ACDC 直供 KC 并联）→ FO→KO±→MCS 枪；KR/Rb+IMD+DCU |
+| CTL | EMS/DCU/BMS/ACDC组控/**DC/DC组控×2** + 硬线安全链 + 线圈回线母排 |
+
+**可配置分组与接触器分配**（对应 PDF 待确认项 #1/#2，左栏字段实时调整）：
+
+| 字段 | 含义 |
+|---|---|
+| `g1Mod` / `g2Mod` | G1 / G2 模块数（默认 10 / 14，共 24×80kW） |
+| `g1Sub` / `g2Sub` | **子组大小**：=模块数→整组 1 对 KG；<模块数→分子组，每子组一对 KG 可单独投退（自动取最接近的约数）。KG 对数 = 模块数/子组大小 |
+| `g1Gun` / `g2Gun` | **组↔枪对应**（G1→枪1 或 枪2，可互换） |
+| `g1Bus` / `g2Bus` | **来源母线**（S1=储能柜1 / S2=储能柜2） |
+
+- 默认：G1=10台整组(1对 KG1±,1250A)→枪1；G2=7子组×2台(7对 KG2.k±,500A,可单独投退)→枪2。KG 共 16 只。
+- 例：把 `g1Sub` 改为 2 → G1 分 5 子组，KG 增至 10 对（G1 也可部分投退）；把 `g1Gun`/`g2Gun` 互换 → 组↔枪对调。
+- 审计为分组定制 A01~A14 + G 功能安全（IMD 唯一/KO 独立两极/KR 联锁/硬线安全链/**无环网无借用**/KC-KS 互锁/**KG 合闸前提**）。
+- 当前基线 **B02=0、C03=0（无阻断违规）**；仍为 CONCEPT_DRAFT，器件档位 RFQ_REQUIRED。
+- 取舍（PDF 图6）：失去跨枪借用，单枪上限=本组 DC/DC+ACDC 直供（枪1≤1280kW、枪2≤1600kW，受 I枪限）；两组容量不对称(800 vs 1120kW)；储能倍率 G1≈5.5C / G2≈7.7C 需核对。
+
 ### 导出
 
 - **导出 SVG** — 当前页完整矢量图（含图框、标题栏、线型图例、设备明细表），可直接导入 CAD / Illustrator。
@@ -331,7 +361,8 @@ docker build -t evse-schematic . && docker run -p 8080:80 evse-schematic
 |---|---:|---:|---|---|---|
 | EVSE 默认（双枪 + 储能） | 229 / 323 / 323 | 0 | D / BLOCKED | C03、C05、C14 | C03=2、C05=3、C14=1、C08=34(warn) |
 | MWESS 默认（7 页） | 831 / 1185 / 1170 | 15 | D / BLOCKED | B02、C03 | B02=15、C03=4、C08=1(warn) |
-| 星环架构 默认（6 页） | 310 / 427 / 427 | 0 | D / BLOCKED | C03 | C03=2、B01=83(warn)、B03=1(warn) |
+| 星环架构 默认（6 页） | 310 / 427 / 427 | 0 | **A / PASS** | — | B01=83(warn)、B03=1(warn) |
+| 分组架构 默认（5 页） | 304 / 394 / 394 | 0 | **A / PASS** | — | B01=69(warn)、B03=1(warn) |
 
 2026-11-15 审计轮闭环了全部已确认电气拓扑错误（EVSE 辅源上电死锁 P0、硬件安全链、预充熔断覆盖、锁电源域、TA1/ANT 接线；MWESS K0 受控、主负接触器、逐箱熔断、进线2 RCM/计量、母线2 IMD、安全链硬切线圈、RCM 硬线脱扣），并修复跨越标记/修复器死锁/渲染保真等引擎缺陷：C03 从 19/60 降到 2/4，C05 10→3，C14 8→1，C07 清零。新增**有界拆线重布（rip-up）**把 MWESS 未布线从 38 降到 15（-61%）。审计判据（A01/A02/A06/A10/G08/B02）升级为网表级拓扑校验，不再以符号存在冒充回路成立。
 
