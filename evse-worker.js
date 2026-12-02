@@ -3,6 +3,7 @@ self.window = self;
 importScripts(
   'evse-core.js',
   'evse-mwess-core.js',
+  'evse-starring-core.js',
   'evse-vendor-kb.js',
   'evse-source.js',
   'evse-geo.js',

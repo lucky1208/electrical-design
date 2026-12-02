@@ -13,6 +13,10 @@ const SCENARIOS = {
   mwess: {
     name: 'MWESS 默认（7 页）',
     params: { family: 'mwess' }
+  },
+  starring: {
+    name: '星环架构 默认（6 页）',
+    params: { family: 'starring' }
   }
 };
 
@@ -20,7 +24,7 @@ let loaded = false;
 function loadModules() {
   if (loaded) return;
   global.window = global;
-  ['evse-core.js', 'evse-mwess-core.js', 'evse-vendor-kb.js', 'evse-source.js', 'evse-geo.js', 'evse-labelfix.js'].forEach(function (f) {
+  ['evse-core.js', 'evse-mwess-core.js', 'evse-starring-core.js', 'evse-vendor-kb.js', 'evse-source.js', 'evse-geo.js', 'evse-labelfix.js'].forEach(function (f) {
     require(path.join(ROOT, f));
   });
   loaded = true;

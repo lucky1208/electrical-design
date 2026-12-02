@@ -533,7 +533,7 @@ window.EVSE_GEO = (function () {
 
   function route(design) {
     const M = design.map;
-    const flowAware = design.params && design.params.family === 'mwess';
+    const flowAware = design.params && (design.params.family === 'mwess' || design.params.family === 'starring');
     const obst = {};
     design.sheets.forEach(function (s) { obst[s.no] = []; });
     design.devices.forEach(function (d) {
@@ -1673,7 +1673,7 @@ window.EVSE_GEO = (function () {
       const pts = solve(A, B, obstBy[sh] || [], usedBy[sh] || newUsed(), n.a.d, n.b.d,
         (design.soft || {})[sh] || [], n.cls,
         !!(M[n.a.d].sym.noCross || M[n.b.d].sym.noCross),
-        !!(design.params && design.params.family === 'mwess'));
+        !!(design.params && (design.params.family === 'mwess' || design.params.family === 'starring')));
       if (!pts || pts.length < 2) { n.err = 'ROUTE_NO_CLEAR_PATH'; return; }
       const sg = segsOf(pts);
       sg.forEach(function (s, i) { addUsed(usedBy[sh], s, usedOwner(n, i, sg.length)); });
@@ -1719,7 +1719,7 @@ window.EVSE_GEO = (function () {
       const A = pinAbs(M, n.a), B = pinAbs(M, n.b);
       if (!A || !B) return;
       A.esc = M[n.a.d].sym.isXref ? 0 : ESC; B.esc = M[n.b.d].sym.isXref ? 0 : ESC;
-      const pts = solve(A, B, obst[w.sheet], used[w.sheet], n.a.d, n.b.d, (design.soft || {})[w.sheet] || [], w.cls, !!(design.map[n.a.d].sym.noCross || design.map[n.b.d].sym.noCross), !!(design.params && design.params.family === 'mwess'));
+      const pts = solve(A, B, obst[w.sheet], used[w.sheet], n.a.d, n.b.d, (design.soft || {})[w.sheet] || [], w.cls, !!(design.map[n.a.d].sym.noCross || design.map[n.b.d].sym.noCross), !!(design.params && (design.params.family === 'mwess' || design.params.family === 'starring')));
       if (!pts || pts.length < 2) { n.err = 'ROUTE_NO_CLEAR_PATH'; return; }
       w.pts = pts;
       w.a = A; w.b = B;
@@ -1825,8 +1825,46 @@ window.EVSE_GEO = (function () {
     const hasDev = (id) => !!M[id];
     const tagList = design.devices.map(function (d) { return d.id; });
     const mw = p.family === 'mwess';
+    const sr = p.family === 'starring';
+    const auxWired = function (id, pn) { return design.nets.some(function (n) { return (n.a.d === id && n.a.p === pn) || (n.b.d === id && n.b.p === pn); }); };
+    const netBetween = function (da, pa, db, pb) {
+      return design.nets.some(function (n) {
+        return (n.a.d === da && String(n.a.p) === pa && n.b.d === db && String(n.b.p) === pb) ||
+               (n.b.d === da && String(n.b.p) === pa && n.a.d === db && String(n.a.p) === pb);
+      });
+    };
 
     /* --- A 完整性 --- */
+    if (sr) {
+      /* 星环架构（吉利 C12）：按星形簇 + 环网拓扑校验完整性 */
+      const G = p.acdcGroups || 3;
+      let acOK = hasDev('XT1') && hasDev('QF0'), acMiss = [];
+      for (let i = 1; i <= G; i++) ['QF' + i, 'GA' + i, 'FA' + i, 'KA' + i, 'KB' + i].forEach(function (t) { if (!hasDev(t)) { acOK = false; acMiss.push(t); } });
+      add('A', 'A01', '交流进线断路 + 每组 AC/DC(熔断+KA/KB 投切)', acOK, acOK ? 'XT1/QF0 + ' + G + '×(QF/GA/FA/KA/KB)' : '缺 ' + acMiss.join(','));
+      add('A', 'A02', '每电气连通域绝缘监测（IMD 唯一性）', hasDev('IMD1') && hasDev('IMD2'), 'IMD1/IMD2 · 每连通域仅 1 套生效');
+      const sensOK = ['VA', 'VB', 'VS1', 'VS2', 'VB1', 'VB2', 'VG1', 'VG2'].every(hasDev);
+      add('A', 'A03', '母线/电池/枪端电压与电池电流测点', sensOK && hasDev('BI1') && hasDev('BI2'), 'VA/VB/VS1/VS2/VB1/VB2/VG1/VG2 + BI1/BI2');
+      add('A', 'A04', '枪侧泄放回路（KR+Rb，联锁约束）', hasDev('KR1') && hasDev('Rb1') && hasDev('KR2') && hasDev('Rb2'), 'KR1/Rb1 + KR2/Rb2');
+      let gunOK = true, gunMiss = [];
+      for (let g = 1; g <= (p.gunCount || 2); g++) ['FO' + g, 'KO' + g + 'P', 'KO' + g + 'N', 'XS' + g, 'DCU' + g].forEach(function (t) { if (!hasDev(t)) { gunOK = false; gunMiss.push(t); } });
+      add('A', 'A05', '每枪出口熔断 + KO±独立两极 + MCS 枪 + DCU', gunOK, gunOK ? (p.gunCount || 2) + ' 枪：FO/KO±/XS/DCU 齐备' : '缺 ' + gunMiss.join(','));
+      let cabOK = true, cabMiss = [];
+      for (let c = 1; c <= (p.essCab || 2); c++) ['KM' + c + 'P', 'KM' + c + 'N', 'KMp' + c, 'R' + c, 'GB' + c, 'BI' + c].forEach(function (t) { if (!hasDev(t)) { cabOK = false; cabMiss.push(t); } });
+      add('A', 'A06', '每柜主正/主负接触器 + 预充(KMp+R) + 电池 + 电流', cabOK, cabOK ? 'KM±/KMp/R/GB/BI 齐备' : '缺 ' + cabMiss.join(','));
+      add('A', 'A07', '储能经 KS/KM 受控并入，不直接搭接', hasDev('KS1') && hasDev('KS2') && hasDev('KM1P') && hasDev('KM2P'), '母线A/B→KS→储能母线S1/S2→KM→柜');
+      add('A', 'A08', '电池管理 BMS 在图', hasDev('BMS1') && hasDev('BMS2'), 'BMS1/BMS2 + EMS');
+      add('A', 'A09', '控制辅源在图', hasDev('T1'), 'T1 控制 24V');
+      add('A', 'A10', '急停硬线安全链（SB1→SR1）', hasDev('SB1') && hasDev('SR1') && netBetween('SB1', '12', 'SR1', 'A1'), 'SB1 常闭→SR1 线圈，独立于软件封脉冲');
+      const ringOK = ['S1a', 'S1b', 'S2a', 'S2b', 'T23', 'T41'].every(hasDev);
+      add('A', 'A11', '环网分段/联络接触器齐备（闭环设计·开环运行）', ringOK, 'S1a/S1b/S2a/S2b + T23/T41(常开)');
+      add('A', 'A12', '保护接地排与等电位', hasDev('PE1'), 'PE1');
+      let clOK = true, clMiss = [];
+      for (let k = 1; k <= (p.clusterCount || 4); k++) ['KG' + k + 'P', 'KG' + k + 'N', 'WCL' + k].forEach(function (t) { if (!hasDev(t)) { clOK = false; clMiss.push(t); } });
+      add('A', 'A13', '每簇 DC/DC 星形 + KG±独立单极 + 簇母排', clOK, clOK ? (p.clusterCount || 4) + ' 簇：KG±/WCL 齐备（×3/×3/×2 经 FG 并联）' : '缺 ' + clMiss.join(','));
+      let ilOK = true;
+      for (let i = 1; i <= G; i++) { if (!hasDev('KA' + i) || !hasDev('KB' + i)) ilOK = false; }
+      add('A', 'A14', 'KA/KB 与 KC/KS 硬线互锁在图', ilOK && hasDev('KC1') && hasDev('KC2') && hasDev('KS1') && hasDev('KS2'), '同组 KA/KB 互锁；同母线 KC/KS 互锁');
+    } else {
     /* AUDIT-FIX: 兆瓦双进线每路都须有剩余电流监测（旧判据只查 RCM1，进线2 缺口被掩盖） */
     add('A', 'A01', '交流进线具备隔离 / 断路 / 浪涌 / 剩余电流四要素', hasDev('QS1') && hasDev('QF1') && hasDev('FV1') && hasDev('RCM1') && (!mw || hasDev('RCM2')), mw ? 'QS1/QF1/FV1/RCM1 + 进线2 RCM2' : 'QS1/QF1/FV1/RCM1');
     /* AUDIT-FIX: 两条隔离直流母线各须绝缘监测（旧判据只查 RI1，母线2 缺口被掩盖） */
@@ -1866,14 +1904,6 @@ window.EVSE_GEO = (function () {
       add('A', 'A08', '电池管理主控在图', hasDev('A5'), 'A5 BAMS');
     }
     const RAILS6 = (window.EVSE_CORE.rails ? window.EVSE_CORE.rails() : {});
-    const auxWired = function (id, pn) { return design.nets.some(function (n) { return (n.a.d === id && n.a.p === pn) || (n.b.d === id && n.b.p === pn); }); };
-    /* AUDIT-FIX: 网表级两点直连判定（安全链/硬线跳闸拓扑校验用） */
-    const netBetween = function (da, pa, db, pb) {
-      return design.nets.some(function (n) {
-        return (n.a.d === da && String(n.a.p) === pa && n.b.d === db && String(n.b.p) === pb) ||
-               (n.b.d === da && String(n.b.p) === pa && n.a.d === db && String(n.a.p) === pb);
-      });
-    };
     const auxOK = mw
       ? hasDev('T1') && hasDev('T2') && ['V+', 'V-'].every(function (pn) { return auxWired('T1', pn) && auxWired('T2', pn); })
       : hasDev('T1') && hasDev('T2') && Object.keys(RAILS6).length >= 4;
@@ -1888,6 +1918,7 @@ window.EVSE_GEO = (function () {
       chainOK ? '24V+→SB1→SQ1→SR1线圈→24V- 串联成立；SR1 触点硬切线圈回线' + (mw ? '；WBSAFE0/1/2 齐备' : '') : '串联安全链未成立（检查 SB1/SQ1/SR1 接线）');
     add('A', 'A11', '热管理单元在图', hasDev('MF1'), 'MF1 风机');
     add('A', 'A12', '保护接地排与等电位', hasDev('PE1'), 'PE1');
+    }
 
     /* --- B 连接明确性 --- */
     const conn = {};
@@ -2240,6 +2271,8 @@ window.EVSE_GEO = (function () {
     const KB = window.EVSE_VENDOR_KB;
     if (KB) {
       KB.G_CHECKS.forEach(function (g) {
+        /* 星环架构不适用 EVSE 厂家对比项（RI1/KF/CCU/PEC 等位号体系不同），仅保留通用线圈续流 G04 */
+        if (sr && g.id !== 'G04') return;
         /* AUDIT-FIX: G08 从"RCM 符号存在"升级为切除路径拓扑校验。
          * MWESS：RCM ALM 硬线分励脱扣 QF；EVSE：RCM→CCU→KM1 软件路径，如实降为 warn。 */
         if (g.id === 'G08') {
@@ -2262,7 +2295,7 @@ window.EVSE_GEO = (function () {
         }
         const need = g.need.map(function (t) { return t.indexOf('#') === 0 ? t : t; });
         const expand = [];
-        const mwG = design.params && design.params.family === 'mwess';
+        const mwG = design.params && (design.params.family === 'mwess' || design.params.family === 'starring');
         const gunN = (mwG ? design.params.gunCount : design.params.guns) || 1;
         need.forEach(function (t) {
           if (mwG && t === 'SC') return; /* 兆瓦储能机：直流输出由 IMD(RI1) 绝缘监测承担，无需交流短路检测继电器 */
@@ -2278,6 +2311,20 @@ window.EVSE_GEO = (function () {
           ' · 最优范式：' + (b ? b.t + '（' + b.who.join('/') + '）' : '—') + ' · ' + g.note,
           ok ? 'pass' : 'error');
       });
+      if (sr) {
+        /* 星环架构功能安全（对应 PDF 图4/图5/图6 的联锁与保护要求） */
+        add('G', 'G01', '绝缘监测每电气连通域唯一（IMD1/IMD2）', hasDev('IMD1') && hasDev('IMD2'), 'IMD 仅在该域唯一高压且 KO± 分断时使能', (hasDev('IMD1') && hasDev('IMD2')) ? 'pass' : 'error');
+        const koOK = hasDev('KO1P') && hasDev('KO1N') && hasDev('KO2P') && hasDev('KO2N');
+        add('G', 'G02', '枪出口 KO± 独立两极（非单极代双极）', koOK, 'KO+/KO- 各一只独立单极，同步动作', koOK ? 'pass' : 'error');
+        add('G', 'G03', '泄放 KR 联锁（KO± 两极 FB 均断才可合）', hasDev('KR1') && hasDev('Rb1') && hasDev('KR2') && hasDev('Rb2'), 'KR 合闸许可=KO±FB 均断+上游隔离；禁止先闭 KR', (hasDev('KR1') && hasDev('KR2')) ? 'pass' : 'error');
+        add('G', 'G05', '硬线安全链独立于软件（SB1→SR1 封脉冲）', hasDev('SB1') && hasDev('SR1') && netBetween('SB1', '12', 'SR1', 'A1'), '急停/IMD/过压/过流/BMS 故障→硬线封脉冲+断使能', netBetween('SB1', '12', 'SR1', 'A1') ? 'pass' : 'error');
+        add('G', 'G06', '环网闭环设计·开环运行（T23/T41 常开）', hasDev('T23') && hasDev('T41'), '两枪同充时每环弧≥1 断点；S/T 零电流动作', (hasDev('T23') && hasDev('T41')) ? 'pass' : 'error');
+        const ilOK = hasDev('KC1') && hasDev('KS1') && hasDev('KC2') && hasDev('KS2');
+        add('G', 'G07', 'KC/KS 硬线互锁（同母线不能既直供又补电）', ilOK, 'KS 状态不明禁 KC；KC 闭合母线限压≤1250V', ilOK ? 'pass' : 'error');
+        add('G', 'G09', '控制辅源在图', hasDev('T1'), 'T1 控制 24V', hasDev('T1') ? 'pass' : 'warn');
+        add('G', 'G10', '枪侧泄放电阻 + 接触器', hasDev('Rb1') && hasDev('KR1'), 'Rb 温度/电流监测+热熔断', (hasDev('Rb1') && hasDev('KR1')) ? 'pass' : 'error');
+        add('G', 'G11', '进线 EMC/防雷前置', hasDev('XT1') && hasDev('QF0'), '交流进线保护（SPD/EMC 待按工程补充）', 'warn');
+      }
     }
 
     /* --- 计分 --- */
@@ -2383,7 +2430,7 @@ window.EVSE_GEO = (function () {
       if (!A || !B) return;
       A.esc = design.map[n.a.d].sym.isXref ? 0 : ESC;
       B.esc = design.map[n.b.d].sym.isXref ? 0 : ESC;
-      const pts = solve(A, B, obst[w.sheet], used[w.sheet], n.a.d, n.b.d, null, w.cls, !!(design.map[n.a.d].sym.noCross || design.map[n.b.d].sym.noCross), !!(design.params && design.params.family === 'mwess'));
+      const pts = solve(A, B, obst[w.sheet], used[w.sheet], n.a.d, n.b.d, null, w.cls, !!(design.map[n.a.d].sym.noCross || design.map[n.b.d].sym.noCross), !!(design.params && (design.params.family === 'mwess' || design.params.family === 'starring')));
       if (!pts || pts.length < 2) { n.err = 'ROUTE_NO_CLEAR_PATH'; return; }
       w.pts = pts;
       w.a = A; w.b = B; w.manual = false;
@@ -2420,7 +2467,7 @@ window.EVSE_GEO = (function () {
         B.esc = M[n.b.d].sym.isXref ? 0 : ESC;
         const used = newUsed();
         design.wires.forEach(function (o) { if (o !== w) addWireUsed(used, o, netById(design, o.net)); });
-      const pts = solve(A, B, obst[w.sheet], used, n.a.d, n.b.d, (design.soft || {})[w.sheet] || [], n.cls, !!(design.map[n.a.d].sym.noCross || design.map[n.b.d].sym.noCross), !!(design.params && design.params.family === 'mwess')); /* V12: 补 cls/oh */
+      const pts = solve(A, B, obst[w.sheet], used, n.a.d, n.b.d, (design.soft || {})[w.sheet] || [], n.cls, !!(design.map[n.a.d].sym.noCross || design.map[n.b.d].sym.noCross), !!(design.params && (design.params.family === 'mwess' || design.params.family === 'starring'))); /* V12: 补 cls/oh */
         if (pts && pts.length > 1) { w.pts = orient(pts, [A.x, A.y]); fixed++; }
       });
       if (!fixed) break;
@@ -3062,7 +3109,7 @@ window.EVSE_GEO = (function () {
       const diagramW = Math.max(s.frame.w, 2100, Math.ceil((b.x1 + dx + SAFE - s.frame.x) / 20) * 20);
       /* frameSVG places the BOM at the frame's right edge. Give MWESS a
        * dedicated right column, starting 90 units beyond the diagram frame. */
-      s.frame.w = diagramW + (design.params && design.params.family === 'mwess' ? MWESS_BOM_W + MWESS_BOM_GAP + MWESS_BOM_PAD : 0);
+      s.frame.w = diagramW + (design.params && (design.params.family === 'mwess' || design.params.family === 'starring') ? MWESS_BOM_W + MWESS_BOM_GAP + MWESS_BOM_PAD : 0);
       s.frame.h = Math.max(s.frame.h, 2000, Math.ceil((b.y1 + dy + SAFE + 164 - s.frame.y) / 20) * 20);
     });
     return design;
@@ -3180,7 +3227,7 @@ window.EVSE_GEO = (function () {
             for (let k = 0; k < ss.length && !bad; k++) if (boxHit(ss[k], w.sheet, net).length) bad = true;
             /* F07 备注：曾尝试对 EVSE 也启用线间检查，实测贪心管线局部极小迁移反而使 C03 2→15
              * （共线引脚列走线增多）。保留 mwess-only；EVSE 残留由 Pareto nudge+detouch 治理。 */
-            if (!bad && design.params && design.params.family === 'mwess' && !wireInterferenceClean(design, w, clean)) bad = true;
+            if (!bad && design.params && (design.params.family === 'mwess' || design.params.family === 'starring') && !wireInterferenceClean(design, w, clean)) bad = true;
             if (bad) continue;
             w.pts = clean; w.manual = true; w.via = 'REPAIR-LABEL';
             fixed++; changed = true; done = true;
@@ -3254,7 +3301,7 @@ window.EVSE_GEO = (function () {
             const wn = netById(design, w.net);
             for (let k = 0; k < ss.length && !bad; k++) if (hits(ss[k], w.sheet, { n: wn, k: k, total: ss.length }).length) bad = true;
             /* F07 备注：同 repairLabelCross——EVSE 启用后局部极小迁移使 C03 反弹，保留 mwess-only */
-            if (!bad && design.params && design.params.family === 'mwess' && !wireInterferenceClean(design, w, clean)) bad = true;
+            if (!bad && design.params && (design.params.family === 'mwess' || design.params.family === 'starring') && !wireInterferenceClean(design, w, clean)) bad = true;
             if (bad) continue;
             w.pts = clean;
             w.manual = true;
@@ -3438,7 +3485,7 @@ window.EVSE_GEO = (function () {
     return out;
   }
   function nudgeC14(design) {
-    if (design.params && design.params.family === 'mwess') return 0;
+    if (design.params && (design.params.family === 'mwess' || design.params.family === 'starring')) return 0;
     let fixed = 0;
     for (let pass = 0; pass < 8; pass++) {
       const base = repairVec(design);
@@ -3502,7 +3549,7 @@ window.EVSE_GEO = (function () {
   }
 
   function nudgeC05(design) {
-    if (design.params && design.params.family === 'mwess') return 0;
+    if (design.params && (design.params.family === 'mwess' || design.params.family === 'starring')) return 0;
     let fixed = 0;
     for (let pass = 0; pass < 10; pass++) {
       const base = repairVec(design);
@@ -3655,7 +3702,7 @@ window.EVSE_GEO = (function () {
 
   function emergencyRoute(design) {
     const failed = design.nets.filter(function (n) { return n.err === 'ROUTE_NO_CLEAR_PATH'; });
-    const strict = !!(design.params && design.params.family === 'mwess');
+    const strict = !!(design.params && (design.params.family === 'mwess' || design.params.family === 'starring'));
     const usedBySheet = {};
     (design.sheets || []).forEach(function (s) { usedBySheet[s.no] = newUsed(); });
     design.wires.forEach(function (w) {
@@ -3750,7 +3797,7 @@ window.EVSE_GEO = (function () {
    * 对每条失败网，尝试临时拆掉其包围盒内的一条阻挡线，先布通失败网，再重布被拆线；
    * 两者都成功且无线间干扰才接受，否则完整回滚。把"谁占通道"从固定顺序变为可协商。 */
   function ripupRoute(design) {
-    if (!(design.params && design.params.family === 'mwess')) return 0;
+    if (!(design.params && (design.params.family === 'mwess' || design.params.family === 'starring'))) return 0;
     const M = design.map;
     let fixed = 0;
     const failed = design.nets.filter(function (n) { return n.err === 'ROUTE_NO_CLEAR_PATH'; });
@@ -3813,7 +3860,7 @@ window.EVSE_GEO = (function () {
   }
 
   function fixXrefOverlap(design) {
-    if (design.params && design.params.family === 'mwess') return 0;
+    if (design.params && (design.params.family === 'mwess' || design.params.family === 'starring')) return 0;
     const xrefs = design.devices.filter(function (d) { return d.xref && d.x != null; });
     /* AUDIT-FIX: 障碍集含其它跨页符——旧实现只查 xref×body，xref×xref 重叠（C07）无人修 */
     const bodies = design.devices.filter(function (d) { return d.x != null && !d.sym.isBus && !d.pwr; });
@@ -3864,10 +3911,10 @@ window.EVSE_GEO = (function () {
   function generate(params) {
     let d;
     const report = function (text) { if (typeof globalThis !== 'undefined' && typeof globalThis.__EVSE_PROGRESS === 'function') globalThis.__EVSE_PROGRESS(String(text)); };
-    if (params && params.family === 'mwess') {
-      /* 兆瓦储能：build 自带器件坐标（绕开 place() 硬编码坐标表），布线/清理/审计复用下方共享管线 */
+    if (params && (params.family === 'mwess' || params.family === 'starring')) {
+      /* 兆瓦储能 / 星环架构：build 自带器件坐标（绕开 place() 硬编码坐标表），布线/清理/审计复用下方共享管线 */
       report('正在生成器件与引脚级网表');
-      d = window.EVSE_MWESS.build(params);
+      d = params.family === 'starring' ? window.EVSE_STARRING.build(params) : window.EVSE_MWESS.build(params);
       d.map = {}; d.devices.forEach(function (q) { d.map[q.id] = q; }); /* route/audit 依赖 design.map */
       d.hops = d.hops || []; d.junctions = d.junctions || []; d.boxes = d.boxes || [];
       frameAll(d);

@@ -615,6 +615,7 @@
 
 <script src="evse-core.js"></script>
 <script src="evse-mwess-core.js"></script>
+<script src="evse-starring-core.js"></script>
 <script src="evse-vendor-kb.js"></script>
 <script src="evse-source.js"></script>
 <script src="evse-calc.js"></script>
@@ -695,15 +696,18 @@
   }
   function normalizeParams(fam, raw) {
     if (fam === 'mwess' && window.EVSE_MWESS) return window.EVSE_MWESS.normalize(Object.assign({}, raw || {}, { family: 'mwess' }));
+    if (fam === 'starring' && window.EVSE_STARRING) return window.EVSE_STARRING.normalize(Object.assign({}, raw || {}, { family: 'starring' }));
     return normalizeEvse(raw);
   }
   function pickFamily(raw) {
     if (!raw) return 'evse';
-    if (raw.family === 'mwess' || raw.family === 'evse') return raw.family;
+    if (raw.family === 'mwess' || raw.family === 'evse' || raw.family === 'starring') return raw.family;
+    if (raw.acdcGroups != null || raw.clusterCount != null) return 'starring';
     return (raw.acdcCount != null || raw.dcdcCount != null || raw.essCab != null || raw.pmuCount != null) ? 'mwess' : 'evse';
   }
   function defaultsFor(fam) {
     if (fam === 'mwess' && window.EVSE_MWESS) return window.EVSE_MWESS.normalize(window.EVSE_MWESS.defaults());
+    if (fam === 'starring' && window.EVSE_STARRING) return window.EVSE_STARRING.normalize(window.EVSE_STARRING.defaults());
     return normalizeEvse({});
   }
 
@@ -1428,6 +1432,7 @@
     { n: '美标 NACS 500kW', p: { family: 'evse', std: 'nacs', kw: 500, guns: 2, gunA: 350, moduleKw: 50, ess: false, essKwh: 100, essClusters: 1, coupling: 'dc' } },
     { n: '日标 CHAdeMO 100kW', p: { family: 'evse', std: 'chademo', kw: 100, guns: 1, gunA: 200, moduleKw: 30, ess: false, essKwh: 100, essClusters: 1, coupling: 'dc' } },
     { n: '兆瓦极充·储能系统（6×AC/DC+24×DC/DC+2枪+2柜）', p: { family: 'mwess', name: '兆瓦极充·储能系统', acdcKw: 80, acdcCount: 6, dcdcKw: 80, dcdcCount: 24, acIn: 2, busV: 1500, gunCount: 2, gunV: 1500, gunA: 1500, gunRated: 800, essCab: 2, essKwh: 151.5, essPack: 4, pmuCount: 2, dcuCount: 2 } },
+    { n: '星环架构·吉利智充 C12（3×AC/DC组+4簇DC/DC+环网+2枪+2柜）', p: { family: 'starring', name: '吉利智充 C12 · 星环架构', acdcKw: 80, acdcGroups: 3, acdcPerGroup: 2, dcdcKw: 60, clusterCount: 4, clusterMod: 8, busV: 1500, gunV: 1250, gunA: 1000, gunCount: 2, essCab: 2, essS: 400, essAh: 113, essKwh: 144.6 } },
   ];
   function renderPresets() {
     var h = $('presets'); if (!h) return;
@@ -1810,7 +1815,7 @@
   /* ---------- 面板渲染 ---------- */
   var FIELDS_HEAD = [
     { k: 'name', t: '项目名称', kind: 'text' },
-    { k: 'family', t: '方案类型', kind: 'sel', o: [['evse', '充电桩（直流快充 / 储充一体）'], ['mwess', '兆瓦储能 · 极充系统（6×AC/DC + 24×DC/DC + 双枪 + 双储能柜）']] }
+    { k: 'family', t: '方案类型', kind: 'sel', o: [['evse', '充电桩（直流快充 / 储充一体）'], ['mwess', '兆瓦储能 · 极充系统（6×AC/DC + 24×DC/DC + 双枪 + 双储能柜）'], ['starring', '星环架构 · 吉利智充 C12（星形 DC/DC 簇 + 环网母线 + 双枪 + 双柜）']] }
   ];
   var FIELDS_EVSE = [
     { k: 'std', t: '充电标准（接口 · 协议）', kind: 'sel', o: [['gb', '国标 GB/T — 20234.3 接口 + GB/T 27930 CAN'], ['ccs2', '欧标 CCS2 — IEC 62196-3 FF + DIN 70121 / ISO 15118'], ['ccs1', '美标 CCS1 — IEC 62196-3 EE + SAE J1772 / ISO 15118'], ['nacs', '美标 NACS — SAE J3400 五触点 + ISO 15118 PLC'], ['chademo', '日标 CHAdeMO — 10 针 + CAN（车辆主导）']] },
@@ -1840,7 +1845,26 @@
     { k: 'pmuCount', t: 'PMU 数（固定）', kind: 'num', fixed: true },
     { k: 'dcuCount', t: 'DCU 数（固定）', kind: 'num', fixed: true }
   ];
-  function curFields() { return FIELDS_HEAD.concat(ST.params.family === 'mwess' ? FIELDS_MWESS : FIELDS_EVSE); }
+  var FIELDS_STARRING = [
+    { k: 'acdcKw', t: 'AC/DC 单台 kW', kind: 'num' },
+    { k: 'acdcGroups', t: 'AC/DC 组数', kind: 'sel', o: [['2', '2 组'], ['3', '3 组'], ['4', '4 组']] },
+    { k: 'acdcPerGroup', t: '每组并联台数（固定）', kind: 'num', fixed: true },
+    { k: 'dcdcKw', t: '双向 DC/DC 单台 kW', kind: 'num' },
+    { k: 'clusterCount', t: 'DC/DC 簇数（固定）', kind: 'num', fixed: true },
+    { k: 'clusterMod', t: '每簇模块数（固定）', kind: 'num', fixed: true },
+    { k: 'busV', t: '母线电压 V（固定）', kind: 'num', fixed: true },
+    { k: 'gunV', t: '枪侧限压 V（固定）', kind: 'num', fixed: true },
+    { k: 'gunA', t: '枪节点电流 A（固定）', kind: 'num', fixed: true },
+    { k: 'gunCount', t: 'MCS 枪数（固定）', kind: 'num', fixed: true },
+    { k: 'essCab', t: '储能柜数（固定）', kind: 'num', fixed: true },
+    { k: 'essS', t: '电池串联数 1P400S（固定）', kind: 'num', fixed: true },
+    { k: 'essAh', t: '电芯容量 Ah（固定）', kind: 'num', fixed: true },
+    { k: 'essKwh', t: '单柜容量 kWh（固定）', kind: 'num', fixed: true }
+  ];
+  function curFields() {
+    var f = ST.params.family;
+    return FIELDS_HEAD.concat(f === 'mwess' ? FIELDS_MWESS : f === 'starring' ? FIELDS_STARRING : FIELDS_EVSE);
+  }
   function renderFields() {
     ST.params = normalizeParams(ST.params.family, ST.params);
     var essOff = ST.params.family === 'evse' && !ST.params.ess;
@@ -1861,7 +1885,7 @@
         var k = el.getAttribute('data-k');
         if (k === 'family') {
           var keepName = ST.params.name;
-          ST.params = defaultsFor(el.value === 'mwess' ? 'mwess' : 'evse');
+          ST.params = defaultsFor(el.value);
           ST.params.name = keepName;
           renderFields();
           invalidateCalc();
