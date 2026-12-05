@@ -7,6 +7,7 @@
     "test": "node --test tests/source.test.js tests/calc.test.js tests/docs.test.js tests/geo.test.js tests/proxy.test.js tests/e2e.test.js",
     "test:unit": "node --test tests/source.test.js tests/calc.test.js tests/docs.test.js tests/geo.test.js tests/proxy.test.js",
     "test:e2e": "node --test tests/e2e.test.js",
+    "export:mwess": "node scripts/export-mwess.js",
     "audit:snapshot": "node scripts/audit-snapshot.js",
     "audit:update": "node scripts/audit-snapshot.js --update-baseline"
   },

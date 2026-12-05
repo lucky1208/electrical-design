@@ -1,5 +1,8 @@
 {
-  "generatedAt": "2026-10-20T13:39:55.034Z",
+  "schema": "mwess-generation-audit/v1",
+  "generatedAt": "2026-12-05T09:05:25.970Z",
+  "source": "scripts/export-mwess.js",
+  "status": "CONCEPT_DRAFT—PROFESSIONAL_REVIEW_REQUIRED",
   "params": {
     "family": "mwess",
     "name": "兆瓦极充 · 储能系统",
@@ -21,92 +24,226 @@
     "dcuCount": 2,
     "ccuCount": 2
   },
-  "status": "CONCEPT_DRAFT—PROFESSIONAL_REVIEW_REQUIRED",
-  "sheets": [
+  "counts": {
+    "sheets": 7,
+    "devices": 831,
+    "nets": 1185,
+    "wires": 1170,
+    "pins": 1714
+  },
+  "unrouted": [
     {
-      "no": 1,
-      "id": "AC",
-      "title": "交流进线与 AC/DC 功率级",
-      "frame": {
-        "x": 60,
-        "y": 60,
-        "w": 6180,
-        "h": 2240
-      }
+      "id": "N072",
+      "name": "A6-L2",
+      "cls": "AC",
+      "a": {
+        "d": "WBA2",
+        "p": "A6.L2"
+      },
+      "b": {
+        "d": "A6",
+        "p": "L2"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
     },
     {
-      "no": 2,
-      "id": "DC",
-      "title": "DC/DC 模块阵列与直流母线",
-      "frame": {
-        "x": 60,
-        "y": 60,
-        "w": 5100,
-        "h": 4820
-      }
+      "id": "N231",
+      "name": "D23-CANH",
+      "cls": "COMM",
+      "a": {
+        "d": "D23",
+        "p": "CANH"
+      },
+      "b": {
+        "d": "WBCANM2",
+        "p": "D23.CANH"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
     },
     {
-      "no": 3,
-      "id": "GUN",
-      "title": "直流出线与液冷充电枪",
-      "frame": {
-        "x": 60,
-        "y": 60,
-        "w": 5680,
-        "h": 2060
-      }
+      "id": "N234",
+      "name": "D24-CANH",
+      "cls": "COMM",
+      "a": {
+        "d": "D24",
+        "p": "CANH"
+      },
+      "b": {
+        "d": "WBCANM2",
+        "p": "D24.CANH"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
     },
     {
-      "no": 4,
-      "id": "ESS1",
-      "title": "储能柜 1（电池簇 + BCU/BMU + 预充）",
-      "frame": {
-        "x": 60,
-        "y": 60,
-        "w": 3400,
-        "h": 2000
-      }
+      "id": "N235",
+      "name": "D24-CANL",
+      "cls": "COMM",
+      "a": {
+        "d": "D24",
+        "p": "CANL"
+      },
+      "b": {
+        "d": "WBCANM2",
+        "p": "D24.CANL"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
     },
     {
-      "no": 5,
-      "id": "ESS2",
-      "title": "储能柜 2（电池簇 + BCU/BMU + 预充）",
-      "frame": {
-        "x": 60,
-        "y": 60,
-        "w": 3400,
-        "h": 2000
-      }
+      "id": "N333",
+      "name": "KC22-coil+",
+      "cls": "CTL",
+      "a": {
+        "d": "KC22",
+        "p": "A1"
+      },
+      "b": {
+        "d": "DCU2",
+        "p": "DO_KC2"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
     },
     {
-      "no": 6,
-      "id": "CTL",
-      "title": "二次回路与通信",
-      "frame": {
-        "x": 60,
-        "y": 60,
-        "w": 4660,
-        "h": 4040
-      }
+      "id": "N336",
+      "name": "KC25-coil+",
+      "cls": "CTL",
+      "a": {
+        "d": "KC25",
+        "p": "A1"
+      },
+      "b": {
+        "d": "DCU2",
+        "p": "DO_KC5"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
     },
     {
-      "no": 7,
-      "id": "MATRIX",
-      "title": "AC/DC 与 DC/DC 功率投切矩阵",
-      "frame": {
-        "x": 60,
-        "y": 60,
-        "w": 5220,
-        "h": 2160
-      }
+      "id": "N368",
+      "name": "KF1-KGP进",
+      "cls": "DC",
+      "a": {
+        "d": "KF1",
+        "p": "1"
+      },
+      "b": {
+        "d": "KGP1",
+        "p": "1"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
+    },
+    {
+      "id": "N369",
+      "name": "KF1-KGP出",
+      "cls": "DC",
+      "a": {
+        "d": "KF1",
+        "p": "2"
+      },
+      "b": {
+        "d": "KGP1",
+        "p": "2"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
+    },
+    {
+      "id": "N388",
+      "name": "G2-KGN线圈+",
+      "cls": "CTL",
+      "a": {
+        "d": "KGN2",
+        "p": "A1"
+      },
+      "b": {
+        "d": "CCU2",
+        "p": "DO_KGN"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
+    },
+    {
+      "id": "N399",
+      "name": "KF2-KGP进",
+      "cls": "DC",
+      "a": {
+        "d": "KF2",
+        "p": "1"
+      },
+      "b": {
+        "d": "KGP2",
+        "p": "1"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
+    },
+    {
+      "id": "N400",
+      "name": "KF2-KGP出",
+      "cls": "DC",
+      "a": {
+        "d": "KF2",
+        "p": "2"
+      },
+      "b": {
+        "d": "KGP2",
+        "p": "2"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
+    },
+    {
+      "id": "N428",
+      "name": "簇1-3+→熔断",
+      "cls": "ESS",
+      "a": {
+        "d": "B13",
+        "p": "P"
+      },
+      "b": {
+        "d": "FB13",
+        "p": "1"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
+    },
+    {
+      "id": "N457a",
+      "name": "ES1-PE/1",
+      "cls": "PE",
+      "a": {
+        "d": "BCU1",
+        "p": "PE"
+      },
+      "b": {
+        "d": "XR054A",
+        "p": "1"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
+    },
+    {
+      "id": "N503",
+      "name": "簇2-3+→熔断",
+      "cls": "ESS",
+      "a": {
+        "d": "B23",
+        "p": "P"
+      },
+      "b": {
+        "d": "FB23",
+        "p": "1"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
+    },
+    {
+      "id": "N532a",
+      "name": "ES2-PE/1",
+      "cls": "PE",
+      "a": {
+        "d": "BCU2",
+        "p": "PE"
+      },
+      "b": {
+        "d": "XR071A",
+        "p": "1"
+      },
+      "error": "ROUTE_NO_CLEAR_PATH"
     }
   ],
-  "counts": {
-    "devices": 861,
-    "nets": 1152,
-    "wires": 1152,
-    "pins": 1958
-  },
+  "badPins": [],
   "audit": {
     "items": [
       {
@@ -114,7 +251,7 @@
         "id": "A01",
         "title": "交流进线具备隔离 / 断路 / 浪涌 / 剩余电流四要素",
         "ok": true,
-        "detail": "QS1/QF1/FV1/RCM1",
+        "detail": "QS1/QF1/FV1/RCM1 + 进线2 RCM2",
         "level": "pass"
       },
       {
@@ -122,7 +259,7 @@
         "id": "A02",
         "title": "直流母线配置绝缘监测与电流采样",
         "ok": true,
-        "detail": "RI1 + TA1/TA2 储能支路电流传感器",
+        "detail": "RI1/RI2 双母线 + TA1/TA2 储能支路电流传感器",
         "level": "pass"
       },
       {
@@ -154,7 +291,7 @@
         "id": "A06",
         "title": "每柜熔断 + 主正/主负分断 + 预充单元",
         "ok": true,
-        "detail": "QFB(2P ±)+FU+KMP / KMR+RR 预充",
+        "detail": "QFB(2P ±)+FU+KMP/KMN 双极 + KMR+RR 预充",
         "level": "pass"
       },
       {
@@ -184,9 +321,9 @@
       {
         "cat": "A",
         "id": "A10",
-        "title": "急停硬线联锁 + 门禁 + 安全继电器",
+        "title": "急停硬线联锁 + 门禁 + 安全继电器（网表级串联链）",
         "ok": true,
-        "detail": "SB1/SQ1→SR1→充电与储能安全使能",
+        "detail": "24V+→SB1→SQ1→SR1线圈→24V- 串联成立；SR1 触点硬切线圈回线；WBSAFE0/1/2 齐备",
         "level": "pass"
       },
       {
@@ -208,7 +345,7 @@
       {
         "cat": "B",
         "id": "B01",
-        "title": "无悬空引脚（每个端子都有归属网络）",
+        "title": "无悬空引脚（每个端子都有归属网络或显式 NC）",
         "ok": true,
         "detail": "全部端子已接线",
         "level": "pass"
@@ -216,10 +353,10 @@
       {
         "cat": "B",
         "id": "B02",
-        "title": "每条网络两端均落在具名物理端子上",
-        "ok": true,
-        "detail": "1152 条网络全部 pin→pin 可追溯",
-        "level": "pass"
+        "title": "每条网络均绑定真实端子并完成走线",
+        "ok": false,
+        "detail": "端子无法解析 0 条；无合法路径 15 条；未生成走线 15 条；其他网络错误 0 条",
+        "level": "error"
       },
       {
         "cat": "B",
@@ -234,21 +371,53 @@
         "id": "B04",
         "title": "跨页信号成对连接符闭合（→页/器件:引脚）",
         "ok": true,
-        "detail": "340 组跨页信号，标注含目标页/器件/引脚",
+        "detail": "307 组跨页信号，标注含目标页/器件/引脚",
         "level": "pass"
+      },
+      {
+        "cat": "B",
+        "id": "B05",
+        "title": "无极性短路（正/负母线不得并入同一电气节点）",
+        "ok": true,
+        "detail": "各电气节点正负极隔离",
+        "level": "pass"
+      },
+      {
+        "cat": "B",
+        "id": "B06",
+        "title": "显式引脚类型 ERC（多驱动 / NC 接线）",
+        "ok": true,
+        "detail": "已声明类型 1014/1714 个引脚；未声明 700 个保持 unknown，旧 in/out 未用于推断 ERC",
+        "level": "pass"
+      },
+      {
+        "cat": "B",
+        "id": "B07",
+        "title": "器件额定值与来源证据绑定",
+        "ok": null,
+        "detail": "真实器件 217 个；来源核验 0 个；假设 0 个；未知 217 个。假设和未知均不表示满足选型要求",
+        "level": "info"
+      },
+      {
+        "cat": "B",
+        "id": "B08",
+        "title": "交流与直流高压域不直接跨接",
+        "ok": true,
+        "detail": "未发现明确 AC↔DC/ESS 直接跨接；变换器隔离/耐压仍需额定值与资料核验",
+        "level": "info"
       },
       {
         "cat": "C",
         "id": "C01",
         "title": "全部走线正交（无斜线）",
         "ok": true,
-        "detail": "4532 段全部水平/垂直",
+        "detail": "2990 段全部水平/垂直",
         "level": "pass"
       },
       {
         "cat": "C",
         "id": "C02",
-        "title": "走线不穿越器件本体",
+        "title": "走线不穿越器件本体（含自身端子）",
         "ok": true,
         "detail": "0 段穿越",
         "level": "pass"
@@ -256,26 +425,26 @@
       {
         "cat": "C",
         "id": "C03",
-        "title": "正交交叉一律画半圆跨越（不连接）",
-        "ok": true,
-        "detail": "5760 处跨越由统一后处理生成，与绘制顺序无关",
-        "level": "pass"
+        "title": "异网交叉须有跨越；端点接触必须分离",
+        "ok": false,
+        "detail": "4 处交叉/端点接触需处理：端点接触 W-N202/W-N218@1550,4339、端点接触 W-N415/W-N429@1056,1378、端点接触 W-N490/W-N504@1056,1378、端点接触 W-N601/W-N573@326,2120",
+        "level": "error"
       },
       {
         "cat": "C",
         "id": "C04",
         "title": "真实连接点画实心结点",
         "ok": true,
-        "detail": "177 个结点",
+        "detail": "38 个结点；检测到的连接点均已标记",
         "level": "pass"
       },
       {
         "cat": "C",
         "id": "C05",
         "title": "平行走线间距 ≥ 8（含共线重叠）",
-        "ok": false,
-        "detail": "20 对过近/重叠",
-        "level": "error"
+        "ok": true,
+        "detail": "通道分轨全部满足",
+        "level": "pass"
       },
       {
         "cat": "C",
@@ -289,16 +458,40 @@
         "cat": "C",
         "id": "C11",
         "title": "走线避开器件外框外扩 6px 净空区（端子外引段除外）",
-        "ok": false,
-        "detail": "152 条线进入器件外框外扩 6px 净空区（非器件本体穿越）",
-        "level": "warn"
+        "ok": true,
+        "detail": "端子外引段豁免后均满足 6px 净空",
+        "level": "pass"
+      },
+      {
+        "cat": "C",
+        "id": "C12",
+        "title": "走线不穿越元器件管脚延伸区",
+        "ok": true,
+        "detail": "0 条线穿越管脚延伸区",
+        "level": "pass"
+      },
+      {
+        "cat": "C",
+        "id": "C13",
+        "title": "走线不进入器件虚线禁布框（本体外扩 8px）",
+        "ok": true,
+        "detail": "0 条线进入虚线禁布框",
+        "level": "pass"
+      },
+      {
+        "cat": "C",
+        "id": "C14",
+        "title": "不同走线不得共线重叠",
+        "ok": true,
+        "detail": "未发现共线重叠",
+        "level": "pass"
       },
       {
         "cat": "C",
         "id": "C10",
         "title": "走线端点终结在真实物理端子上",
         "ok": true,
-        "detail": "2304 个端点全部钉在端子上",
+        "detail": "2340 个端点全部钉在端子上",
         "level": "pass"
       },
       {
@@ -306,7 +499,7 @@
         "id": "C07",
         "title": "器件框 / 跨页符 / 标注文字互不重叠堆积（含器件与自身标注）",
         "ok": true,
-        "detail": "181 个占位框全部分离",
+        "detail": "217 个占位框全部分离",
         "level": "pass"
       },
       {
@@ -314,7 +507,7 @@
         "id": "C09",
         "title": "符号内部文字（标题/副标题/引脚名/注释）不重叠",
         "ok": true,
-        "detail": "861 个符号内部文字全部分离",
+        "detail": "831 个符号内部文字全部分离",
         "level": "pass"
       },
       {
@@ -322,7 +515,7 @@
         "id": "C08",
         "title": "走线不压标注文字与跨页符",
         "ok": false,
-        "detail": "5 段压住文字（需挤线或移动文字）",
+        "detail": "1 段压住文字（需挤线或移动文字）",
         "level": "warn"
       },
       {
@@ -330,7 +523,7 @@
         "id": "D01",
         "title": "平均拐点数 ≤ 4（原理图审美：短直、少拐）",
         "ok": true,
-        "detail": "平均 3.03 个拐点 / 条",
+        "detail": "平均 1.56 个拐点 / 条",
         "level": "pass"
       },
       {
@@ -345,55 +538,55 @@
         "cat": "D",
         "id": "D03",
         "title": "母排分相绘制（L1/L2/L3/N、DC+/DC- 独立成线）",
-        "ok": true,
-        "detail": "LIB-R11：交流 4 相独立母排，直流双极独立母排",
-        "level": "pass"
+        "ok": null,
+        "detail": "当前规则尚未从实际网络/母排几何验证分相；需工程复核",
+        "level": "info"
       },
       {
         "cat": "D",
         "id": "D04",
         "title": "走线总长受控",
         "ok": true,
-        "detail": "合计 959.8k 单位，4532 段",
+        "detail": "合计 1284.6k 单位，2990 段",
         "level": "pass"
       },
       {
         "cat": "E",
         "id": "E01",
-        "title": "开关类器件带功能标记（隔离=短横 / 断路器=× / 接触器=半圆）",
-        "ok": true,
-        "detail": "QS1 隔离、QF1/QF2 断路器、KM/K* 接触器",
-        "level": "pass"
+        "title": "开关符号功能画法符合适用标准",
+        "ok": null,
+        "detail": "符号外形当前未与受控标准符号编号及版本逐项比对",
+        "level": "info"
       },
       {
         "cat": "E",
         "id": "E02",
-        "title": "变换器用矩形 + 对角线 + ∼/= 标记",
-        "ok": true,
-        "detail": "充电模块、开关电源、DC/DC、PCS",
-        "level": "pass"
+        "title": "变换器符号画法符合适用标准",
+        "ok": null,
+        "detail": "符号外形当前未与受控标准符号编号及版本逐项比对",
+        "level": "info"
       },
       {
         "cat": "E",
         "id": "E03",
-        "title": "熔断器进线侧粗实线；电阻/电池/接地/灯/电机按 IEC 画法",
-        "ok": true,
-        "detail": "快熔 aR/gR 标记粗线",
-        "level": "pass"
+        "title": "保护/接地/负载符号画法符合适用标准",
+        "ok": null,
+        "detail": "符号外形当前未与受控标准符号编号及版本逐项比对",
+        "level": "info"
       },
       {
         "cat": "E",
         "id": "E04",
-        "title": "全部符号来自受控符号库（非 SVG 描图）",
-        "ok": true,
-        "detail": "861 个器件实例，1958 个物理端子",
-        "level": "pass"
+        "title": "符号来自具有来源与修订记录的受控库",
+        "ok": null,
+        "detail": "当前符号实例 831 个；库来源/修订完整性尚未自动检查",
+        "level": "info"
       },
       {
         "cat": "E",
         "id": "E05",
         "title": "符号库标准符合性需专业复核（不自动声明合规）",
-        "ok": true,
+        "ok": null,
         "detail": "状态：REFERENCE_ONLY — SYMBOL_LIBRARY_TO_BE_VERIFIED",
         "level": "info"
       },
@@ -401,17 +594,17 @@
         "cat": "F",
         "id": "F01",
         "title": "图框 / 图号 / 修订 / 状态 / 签署栏齐备",
-        "ok": true,
-        "detail": "ISO 7200 参考栏位，签署人 UNASSIGNED",
-        "level": "pass"
+        "ok": null,
+        "detail": "签署栏和标题栏字段未按交付类型自动校验",
+        "level": "info"
       },
       {
         "cat": "F",
         "id": "F02",
         "title": "线型图例 + 设备明细表遍历全部位号",
-        "ok": true,
-        "detail": "181 项",
-        "level": "pass"
+        "ok": null,
+        "detail": "当前规则未对渲染结果与完整器件清单做逐项比对",
+        "level": "info"
       },
       {
         "cat": "F",
@@ -425,9 +618,9 @@
         "cat": "F",
         "id": "F04",
         "title": "器件档位标 RFQ_REQUIRED，不作为报价",
-        "ok": true,
-        "detail": "全部 spec 为标称序列档位",
-        "level": "pass"
+        "ok": null,
+        "detail": "当前规则未检查全部器件档位和 BOM 状态",
+        "level": "info"
       },
       {
         "cat": "G",
@@ -458,7 +651,7 @@
         "id": "G04",
         "title": "线圈续流 / 钳位回路在图",
         "ok": true,
-        "detail": "46 个线圈均已画续流二极管（阴极朝 A1）",
+        "detail": "48 个线圈均已画续流二极管（阴极朝 A1）",
         "level": "pass"
       },
       {
@@ -490,7 +683,7 @@
         "id": "G08",
         "title": "漏电保护硬线切除路径在图",
         "ok": true,
-        "detail": "已覆盖：RCM1 · 最优范式：专用漏电保护模块 + 硬线切除（深圳佳诺/普诺德/小鹏） · 动作不得依赖软件",
+        "detail": "RCM1/RCM2 ALM 硬线分励脱扣 QF1/QF2（不依赖软件）",
         "level": "pass"
       },
       {
@@ -523,6 +716,9 @@
         "id": "A",
         "name": "完整性（单元与必备器件）",
         "weight": 22,
+        "appliedWeight": 22,
+        "applicable": true,
+        "pct": 1,
         "got": 22,
         "pass": 12,
         "total": 12
@@ -531,60 +727,89 @@
         "id": "B",
         "name": "连接明确性（引脚级可追溯）",
         "weight": 18,
-        "got": 18,
-        "pass": 4,
-        "total": 4
+        "appliedWeight": 18,
+        "applicable": true,
+        "pct": 0.8333333333333334,
+        "got": 15,
+        "pass": 5,
+        "total": 6
       },
       {
         "id": "C",
         "name": "制图规范（正交/跨越/间距/避让）",
         "weight": 18,
-        "got": 13.1,
-        "pass": 8,
-        "total": 11
+        "appliedWeight": 18,
+        "applicable": true,
+        "pct": 0.8571428571428571,
+        "got": 15.4,
+        "pass": 12,
+        "total": 14
       },
       {
         "id": "D",
         "name": "可读性（分区/走线经济性）",
         "weight": 10,
+        "appliedWeight": 10,
+        "applicable": true,
+        "pct": 1,
         "got": 10,
-        "pass": 4,
-        "total": 4
+        "pass": 3,
+        "total": 3
       },
       {
         "id": "E",
         "name": "符号规范（IEC 60617 / GB 4728 画法）",
         "weight": 8,
-        "got": 8,
-        "pass": 4,
-        "total": 4
+        "appliedWeight": 0,
+        "applicable": false,
+        "pct": null,
+        "got": 0,
+        "pass": 0,
+        "total": 0
       },
       {
         "id": "F",
         "name": "文档控制（图框/编号/签署/边界）",
         "weight": 8,
+        "appliedWeight": 8,
+        "applicable": true,
+        "pct": 1,
         "got": 8,
-        "pass": 4,
-        "total": 4
+        "pass": 1,
+        "total": 1
       },
       {
         "id": "G",
         "name": "功能安全检测单元（厂家对比库导出）",
         "weight": 16,
+        "appliedWeight": 16,
+        "applicable": true,
+        "pct": 1,
         "got": 16,
         "pass": 11,
         "total": 11
       }
     ],
-    "total": 95.1,
-    "grade": "B",
+    "total": 93.9,
+    "applicableWeight": 92,
+    "rubricWeight": 100,
+    "grade": "D",
+    "status": "BLOCKED",
     "blocking": [
       {
-        "cat": "C",
-        "id": "C05",
-        "title": "平行走线间距 ≥ 8（含共线重叠）",
+        "cat": "B",
+        "id": "B02",
+        "title": "每条网络均绑定真实端子并完成走线",
         "ok": false,
-        "detail": "20 对过近/重叠",
+        "detail": "端子无法解析 0 条；无合法路径 15 条；未生成走线 15 条；其他网络错误 0 条",
+        "level": "error"
+      },
+      {
+        "cat": "C",
+        "id": "C03",
+        "title": "异网交叉须有跨越；端点接触必须分离",
+        "ok": false,
+        "detail": "4 处交叉/端点接触需处理：端点接触 W-N202/W-N218@1550,4339、端点接触 W-N415/W-N429@1056,1378、端点接触 W-N490/W-N504@1056,1378、端点接触 W-N601/W-N573@326,2120",
         "level": "error"
       }
     ],
@@ -626,349 +851,12 @@
       }
     ],
     "stats": {
-      "segs": 4532,
-      "bends": 3489,
-      "len": 959775,
-      "hops": 5760,
-      "junc": 177,
-      "pins": 1958
+      "segs": 2990,
+      "bends": 1820,
+      "len": 1284634,
+      "hops": 8076,
+      "junc": 38,
+      "pins": 2328
     }
-  },
-  "badPins": [],
-  "frameCheck": {
-    "pagesChecked": 7,
-    "pagesClear": 7,
-    "results": [
-      {
-        "sheet": 1,
-        "id": "AC",
-        "frame": {
-          "left": 60,
-          "top": 60,
-          "right": 6240,
-          "bottom": 2300
-        },
-        "wireBounds": {
-          "minX": 260,
-          "minY": 189,
-          "maxX": 4584,
-          "maxY": 1942
-        },
-        "wireSegments": 749,
-        "outsideWireSegments": 0,
-        "ok": true
-      },
-      {
-        "sheet": 2,
-        "id": "DC",
-        "frame": {
-          "left": 60,
-          "top": 60,
-          "right": 5160,
-          "bottom": 4880
-        },
-        "wireBounds": {
-          "minX": 134,
-          "minY": 117,
-          "maxX": 3532,
-          "maxY": 4624
-        },
-        "wireSegments": 1266,
-        "outsideWireSegments": 0,
-        "ok": true
-      },
-      {
-        "sheet": 3,
-        "id": "GUN",
-        "frame": {
-          "left": 60,
-          "top": 60,
-          "right": 5740,
-          "bottom": 2120
-        },
-        "wireBounds": {
-          "minX": 118,
-          "minY": 128,
-          "maxX": 4278,
-          "maxY": 1802
-        },
-        "wireSegments": 504,
-        "outsideWireSegments": 0,
-        "ok": true
-      },
-      {
-        "sheet": 4,
-        "id": "ESS1",
-        "frame": {
-          "left": 60,
-          "top": 60,
-          "right": 3460,
-          "bottom": 2060
-        },
-        "wireBounds": {
-          "minX": 198,
-          "minY": 158,
-          "maxX": 1688,
-          "maxY": 1572
-        },
-        "wireSegments": 285,
-        "outsideWireSegments": 0,
-        "ok": true
-      },
-      {
-        "sheet": 5,
-        "id": "ESS2",
-        "frame": {
-          "left": 60,
-          "top": 60,
-          "right": 3460,
-          "bottom": 2060
-        },
-        "wireBounds": {
-          "minX": 240,
-          "minY": 158,
-          "maxX": 1730,
-          "maxY": 1572
-        },
-        "wireSegments": 285,
-        "outsideWireSegments": 0,
-        "ok": true
-      },
-      {
-        "sheet": 6,
-        "id": "CTL",
-        "frame": {
-          "left": 60,
-          "top": 60,
-          "right": 4720,
-          "bottom": 4100
-        },
-        "wireBounds": {
-          "minX": 130,
-          "minY": 118,
-          "maxX": 3097,
-          "maxY": 3850
-        },
-        "wireSegments": 762,
-        "outsideWireSegments": 0,
-        "ok": true
-      },
-      {
-        "sheet": 7,
-        "id": "MATRIX",
-        "frame": {
-          "left": 60,
-          "top": 60,
-          "right": 5280,
-          "bottom": 2220
-        },
-        "wireBounds": {
-          "minX": 212,
-          "minY": 138,
-          "maxX": 3651,
-          "maxY": 1894
-        },
-        "wireSegments": 681,
-        "outsideWireSegments": 0,
-        "ok": true
-      }
-    ]
-  },
-  "bomLayoutCheck": {
-    "reservedRightColumnWidth": 1300,
-    "tableWidth": 1196,
-    "pagesChecked": 7,
-    "pagesClear": 7,
-    "results": [
-      {
-        "sheet": 1,
-        "id": "AC",
-        "bom": {
-          "x": 5030,
-          "y": 100,
-          "w": 1196,
-          "h": 489.2
-        },
-        "diagramFrameRight": 4940,
-        "wireMaxX": 4584,
-        "deviceHitMaxX": 4607,
-        "wireCount": 177,
-        "deviceCount": 55,
-        "titleBlock": {
-          "x": 5666,
-          "y": 2136
-        },
-        "checks": {
-          "bomRightInsideFrame": true,
-          "tableClearOfDiagramFrame": true,
-          "tableClearOfWires": true,
-          "tableClearOfDevices": true,
-          "tableAboveTitleBlock": true
-        },
-        "ok": true
-      },
-      {
-        "sheet": 2,
-        "id": "DC",
-        "bom": {
-          "x": 3950,
-          "y": 100,
-          "w": 1196,
-          "h": 174
-        },
-        "diagramFrameRight": 3860,
-        "wireMaxX": 3532,
-        "deviceHitMaxX": 3555,
-        "wireCount": 253,
-        "deviceCount": 93,
-        "titleBlock": {
-          "x": 4586,
-          "y": 4716
-        },
-        "checks": {
-          "bomRightInsideFrame": true,
-          "tableClearOfDiagramFrame": true,
-          "tableClearOfWires": true,
-          "tableClearOfDevices": true,
-          "tableAboveTitleBlock": true
-        },
-        "ok": true
-      },
-      {
-        "sheet": 3,
-        "id": "GUN",
-        "bom": {
-          "x": 4530,
-          "y": 100,
-          "w": 1196,
-          "h": 344.8
-        },
-        "diagramFrameRight": 4440,
-        "wireMaxX": 4278,
-        "deviceHitMaxX": 4249,
-        "wireCount": 140,
-        "deviceCount": 66,
-        "titleBlock": {
-          "x": 5166,
-          "y": 1956
-        },
-        "checks": {
-          "bomRightInsideFrame": true,
-          "tableClearOfDiagramFrame": true,
-          "tableClearOfWires": true,
-          "tableClearOfDevices": true,
-          "tableAboveTitleBlock": true
-        },
-        "ok": true
-      },
-      {
-        "sheet": 4,
-        "id": "ESS1",
-        "bom": {
-          "x": 2250,
-          "y": 100,
-          "w": 1196,
-          "h": 411.7999999999999
-        },
-        "diagramFrameRight": 2160,
-        "wireMaxX": 1688,
-        "deviceHitMaxX": 1756,
-        "wireCount": 71,
-        "deviceCount": 35,
-        "titleBlock": {
-          "x": 2886,
-          "y": 1896
-        },
-        "checks": {
-          "bomRightInsideFrame": true,
-          "tableClearOfDiagramFrame": true,
-          "tableClearOfWires": true,
-          "tableClearOfDevices": true,
-          "tableAboveTitleBlock": true
-        },
-        "ok": true
-      },
-      {
-        "sheet": 5,
-        "id": "ESS2",
-        "bom": {
-          "x": 2250,
-          "y": 100,
-          "w": 1196,
-          "h": 411.7999999999999
-        },
-        "diagramFrameRight": 2160,
-        "wireMaxX": 1730,
-        "deviceHitMaxX": 1798,
-        "wireCount": 71,
-        "deviceCount": 35,
-        "titleBlock": {
-          "x": 2886,
-          "y": 1896
-        },
-        "checks": {
-          "bomRightInsideFrame": true,
-          "tableClearOfDiagramFrame": true,
-          "tableClearOfWires": true,
-          "tableClearOfDevices": true,
-          "tableAboveTitleBlock": true
-        },
-        "ok": true
-      },
-      {
-        "sheet": 6,
-        "id": "CTL",
-        "bom": {
-          "x": 3510,
-          "y": 100,
-          "w": 1196,
-          "h": 351.6
-        },
-        "diagramFrameRight": 3420,
-        "wireMaxX": 3097,
-        "deviceHitMaxX": 3099,
-        "wireCount": 160,
-        "deviceCount": 79,
-        "titleBlock": {
-          "x": 4146,
-          "y": 3936
-        },
-        "checks": {
-          "bomRightInsideFrame": true,
-          "tableClearOfDiagramFrame": true,
-          "tableClearOfWires": true,
-          "tableClearOfDevices": true,
-          "tableAboveTitleBlock": true
-        },
-        "ok": true
-      },
-      {
-        "sheet": 7,
-        "id": "MATRIX",
-        "bom": {
-          "x": 4070,
-          "y": 100,
-          "w": 1196,
-          "h": 569.1999999999996
-        },
-        "diagramFrameRight": 3980,
-        "wireMaxX": 3651,
-        "deviceHitMaxX": 3659,
-        "wireCount": 280,
-        "deviceCount": 160,
-        "titleBlock": {
-          "x": 4706,
-          "y": 2056
-        },
-        "checks": {
-          "bomRightInsideFrame": true,
-          "tableClearOfDiagramFrame": true,
-          "tableClearOfWires": true,
-          "tableClearOfDevices": true,
-          "tableAboveTitleBlock": true
-        },
-        "ok": true
-      }
-    ]
   }
 }

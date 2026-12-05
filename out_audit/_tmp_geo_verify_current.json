@@ -1,0 +1,152 @@
+{
+ "evse": {
+  "engineHashBefore": "c77796c54fe535c642e3bba4e0dbcafa9ea57f8e0726cb47a1b9bf373762973f",
+  "engineHashAfter": "c77796c54fe535c642e3bba4e0dbcafa9ea57f8e0726cb47a1b9bf373762973f",
+  "stableDuringRun": true,
+  "ms": 185185,
+  "devices": 229,
+  "nets": 323,
+  "wires": 323,
+  "unrouted": 0,
+  "grade": "D",
+  "status": "BLOCKED",
+  "blocking": [
+   "C03",
+   "C05",
+   "C14",
+   "C07"
+  ],
+  "failing": {
+   "C03": "2 处交叉/端点接触需处理：端点接触 W-N037/W-N040@356,322、端点接触 W-N040/W-N037@274,322",
+   "C05": "3 对过近/重叠",
+   "C14": "3 组共线重叠：W-N037/W-N040 (H @ 322)、W-N184/W-N185 (H @ 1198)、W-N186/W-N187 (H @ 1198)",
+   "C07": "3 处重叠：SR1(body)×XR016B(xref)、SR1(body)×SR1(label)、XR014B(xref)×XR016B(xref)",
+   "C08": "50 段压住文字（需挤线或移动文字）"
+  },
+  "viaHist": {
+   "C14-REROUTE-S": 10,
+   "astar-nosoft": 22,
+   "shape": 213,
+   "astar": 27,
+   "C05-REROUTE": 1,
+   "shape-hard": 6,
+   "C05-REROUTE-S": 9,
+   "FALLBACK-ORTH-MIN": 3,
+   "shape-nogap": 8,
+   "C14-NUDGE": 3,
+   "C13-REROUTE": 8,
+   "REPAIR-LABEL": 4,
+   "REPAIR-BODY": 4,
+   "C14-REROUTE": 2,
+   "FALLBACK": 1,
+   "FALLBACK-ORTH-H": 1,
+   "FALLBACK-ORTH": 1
+  },
+  "c03": {
+   "distinctNet": 435,
+   "missing": 2,
+   "interiorMissing": 0,
+   "endpointMissing": 2,
+   "pinTransit": 0,
+   "realBend": 2,
+   "collinearSplit": 0,
+   "wireEndpoint": 0,
+   "bySheet": {
+    "1": 2
+   }
+  },
+  "c03missing": [
+   {
+    "sheet": 1,
+    "x": 356,
+    "y": 322,
+    "a": "W-N037",
+    "b": "W-N040",
+    "kind": "realBend",
+    "interior": false
+   },
+   {
+    "sheet": 1,
+    "x": 274,
+    "y": 322,
+    "a": "W-N040",
+    "b": "W-N037",
+    "kind": "realBend",
+    "interior": false
+   }
+  ]
+ },
+ "mwess": {
+  "engineHashBefore": "c77796c54fe535c642e3bba4e0dbcafa9ea57f8e0726cb47a1b9bf373762973f",
+  "engineHashAfter": "3aeb4907a1143d22bc12c0839081e46569ef2603a1b5d40948c441c46c5e386b",
+  "stableDuringRun": false,
+  "ms": 200245,
+  "devices": 831,
+  "nets": 1185,
+  "wires": 1147,
+  "unrouted": 38,
+  "grade": "D",
+  "status": "BLOCKED",
+  "blocking": [
+   "B02",
+   "C03"
+  ],
+  "failing": {
+   "B02": "端子无法解析 0 条；无合法路径 38 条；未生成走线 38 条；其他网络错误 0 条",
+   "C03": "3 处交叉/端点接触需处理：端点接触 W-N202/W-N218@1550,4339、端点接触 W-N415/W-N429@1056,1378、端点接触 W-N490/W-N504@1056,1378",
+   "C08": "20 段压住文字（需挤线或移动文字）"
+  },
+  "viaHist": {
+   "shape": 886,
+   "shape-fan": 52,
+   "astar": 133,
+   "C13-REROUTE": 2,
+   "REPAIR-LABEL": 1,
+   "EMERGENCY-ROUTE": 73
+  },
+  "c03": {
+   "distinctNet": 7744,
+   "missing": 3,
+   "interiorMissing": 0,
+   "endpointMissing": 3,
+   "pinTransit": 0,
+   "realBend": 3,
+   "collinearSplit": 0,
+   "wireEndpoint": 0,
+   "bySheet": {
+    "2": 1,
+    "4": 1,
+    "5": 1
+   }
+  },
+  "c03missing": [
+   {
+    "sheet": 2,
+    "x": 1550,
+    "y": 4339,
+    "a": "W-N202",
+    "b": "W-N218",
+    "kind": "realBend",
+    "interior": false
+   },
+   {
+    "sheet": 4,
+    "x": 1056,
+    "y": 1378,
+    "a": "W-N415",
+    "b": "W-N429",
+    "kind": "realBend",
+    "interior": false
+   },
+   {
+    "sheet": 5,
+    "x": 1056,
+    "y": 1378,
+    "a": "W-N490",
+    "b": "W-N504",
+    "kind": "realBend",
+    "interior": false
+   }
+  ]
+ }
+}

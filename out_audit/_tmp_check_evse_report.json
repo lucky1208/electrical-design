@@ -1,0 +1,2562 @@
+{
+  "default": {
+    "scenario": "default",
+    "ms": 52,
+    "devices": 229,
+    "nets": 323,
+    "modCount": 6,
+    "modShown": 4,
+    "missingDev": [],
+    "missingPin": [],
+    "dupPinUse": [
+      "QS1:2 x2 :: N002(AC,AC-QS-QF-L1) | N037(AC,AC-EMC-L1)",
+      "QF1:2 x2 :: N003(AC,AC-QF-RCM-L1) | N033(AC,AC-AUX-TAKE-L)",
+      "QS1:4 x2 :: N010(AC,AC-QS-QF-L2) | N038(AC,AC-EMC-L2)",
+      "QS1:6 x2 :: N018(AC,AC-QS-QF-L3) | N039(AC,AC-EMC-L3)",
+      "QS1:8 x2 :: N026(AC,AC-QS-QF-N) | N040(AC,AC-EMC-N)",
+      "QF1:8 x2 :: N027(AC,AC-QF-RCM-N) | N034(AC,AC-AUX-TAKE-N)",
+      "K1P:1 x2 :: N087(DC,DC-G1-FU-KP) | N092(DC,DET-G1-KP-IN)",
+      "K1P:2 x3 :: N088(DC,DC-G1-KP-GUN) | N093(DC,DET-G1-KP-OUT) | N096(DC,DET-G1-SC-P)",
+      "K1N:1 x2 :: N089(DC,DC-G1-KN) | N094(DC,DET-G1-KN-IN)",
+      "K1N:2 x3 :: N090(DC,DC-G1-KN-GUN) | N095(DC,DET-G1-KN-OUT) | N097(DC,DET-G1-SC-N)",
+      "K2P:1 x2 :: N099(DC,DC-G2-FU-KP) | N104(DC,DET-G2-KP-IN)",
+      "K2P:2 x3 :: N100(DC,DC-G2-KP-GUN) | N105(DC,DET-G2-KP-OUT) | N108(DC,DET-G2-SC-P)",
+      "K2N:1 x2 :: N101(DC,DC-G2-KN) | N106(DC,DET-G2-KN-IN)",
+      "K2N:2 x3 :: N102(DC,DC-G2-KN-GUN) | N107(DC,DET-G2-KN-OUT) | N109(DC,DET-G2-SC-N)",
+      "FB1:1 x2 :: N111(ESS,ESS-B1-KP) | N113(ESS,ESS-B1-PRE-IN)",
+      "FB2:1 x2 :: N119(ESS,ESS-B2-KP) | N121(ESS,ESS-B2-PRE-IN)",
+      "T1:V- x2 :: N147(AUX,0V-BOND) | N132F(AUX,24V-)",
+      "T2:V- x2 :: N147(AUX,0V-BOND) | N134F(AUX,12V-)",
+      "SB1:12 x2 :: N165(SAF,SAF-ESTOP) | N168(SAF,SAF-ESTOP-DOOR)",
+      "SQ1:12 x2 :: N166(SAF,SAF-DOOR) | N169(SAF,SAF-DOOR-SR1)",
+      "A1:X2.3 x2 :: N174(COMM,COMM-A5-A1-H) | N278(COMM,COMM-M9-H/1)",
+      "A1:X2.4 x2 :: N175(COMM,COMM-A5-A1-L) | N280(COMM,COMM-M9-L/1)",
+      "QF3:2 x2 :: N200(AC,AC-T1-L/1) | N204(AC,AC-T2-L/1)",
+      "QF3:4 x2 :: N202(AC,AC-T1-N/1) | N206(AC,AC-T2-N/1)",
+      "A5:Y1 x2 :: N266(CTL,CTL-KB1P/1) | N272(CTL,CTL-KB2P/1)",
+      "A5:Y2 x2 :: N268(CTL,CTL-KB1N/1) | N274(CTL,CTL-KB2N/1)",
+      "A5:Y3 x2 :: N270(CTL,CTL-KB1R/1) | N276(CTL,CTL-KB2R/1)"
+    ],
+    "dangling": [],
+    "domainMismatch": [
+      "N169 SAF-DOOR-SR1 SR1:A1 pin.k=CTL net.cls=SAF",
+      "N167F 24V+ SB1:11 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-NX9 24V- SR1:1 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-SAFEX9 24VS- SR1:2 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-NX9 24V- SR1:3 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-SAFEX9 24VSE- SR1:4 pin.k=SAF net.cls=AUX"
+    ],
+    "dupDevId": [],
+    "selfLoop": [],
+    "dupNetName": [
+      "24V+x20",
+      "24V-x25",
+      "12V+x4",
+      "12V-x4",
+      "RS485A/1x3",
+      "RS485B/1x3",
+      "CANH1/1x4",
+      "CANL1/1x4",
+      "INCANH/1x2",
+      "INCANL/1x2",
+      "24VS-x6",
+      "24VSE-x7"
+    ],
+    "rails": {
+      "24V+": [
+        "PF001->T1:V+",
+        "PF005->A1:X1.1",
+        "PF013->HL1:X1",
+        "PF015->MF1:U",
+        "PF017->A5:X1.1",
+        "PF019->CG1:V+",
+        "PF021->CG2:V+",
+        "PF023->SB1:11",
+        "PF907->TA1:24V+",
+        "PF909->RI1:24V+",
+        "PF911->RCM1:24V+",
+        "PF913->PEC1:V+",
+        "PF919->KF1:V+",
+        "PF921->SC1:V+",
+        "PF927->KF2:V+",
+        "PF929->SC2:V+",
+        "PF931->GB1:24V+",
+        "PF933->GB1:HEAT",
+        "PF937->GB2:24V+",
+        "PF939->GB2:HEAT"
+      ],
+      "24V-": [
+        "PF002->T1:V-",
+        "PF006->A1:X1.2",
+        "PF014->HL1:X2",
+        "PF016->MF1:V",
+        "PF018->A5:X1.2",
+        "PF020->CG1:V-",
+        "PF022->CG2:V-",
+        "PF024->SR1:A2",
+        "PF901->SR1:1",
+        "PF903->SR1:3",
+        "PF906->K0:A2",
+        "PF908->TA1:GND",
+        "PF910->RI1:24V-",
+        "PF912->RCM1:24V-",
+        "PF914->PEC1:V-",
+        "PF917->YV1:V-",
+        "PF918->YV1:FB2",
+        "PF920->KF1:V-",
+        "PF922->SC1:V-",
+        "PF925->YV2:V-",
+        "PF926->YV2:FB2",
+        "PF928->KF2:V-",
+        "PF930->SC2:V-",
+        "PF932->GB1:24V-",
+        "PF938->GB2:24V-"
+      ],
+      "12V+": [
+        "PF003->T2:V+",
+        "PF007->A2:X1.1",
+        "PF009->A3:X1.1",
+        "PF011->A4:X1.1"
+      ],
+      "12V-": [
+        "PF004->T2:V-",
+        "PF008->A2:X1.2",
+        "PF010->A3:X1.2",
+        "PF012->A4:X1.2"
+      ],
+      "24VS-": [
+        "PF902->SR1:2",
+        "PF905->KM1:A2",
+        "PF915->K1P:A2",
+        "PF916->K1N:A2",
+        "PF923->K2P:A2",
+        "PF924->K2N:A2"
+      ],
+      "24VSE-": [
+        "PF904->SR1:4",
+        "PF934->KB1P:A2",
+        "PF935->KB1N:A2",
+        "PF936->KB1R:A2",
+        "PF940->KB2P:A2",
+        "PF941->KB2N:A2",
+        "PF942->KB2R:A2"
+      ]
+    },
+    "notes": [],
+    "auxFeed": {
+      "T1:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T1:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      },
+      "T2:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T2:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      }
+    },
+    "precharge": [
+      {
+        "cluster": 1,
+        "prechargeFrom": [
+          "FB1:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B1.B+"
+        ],
+        "bypassesFuse": false
+      },
+      {
+        "cluster": 2,
+        "prechargeFrom": [
+          "FB2:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B2.B+"
+        ],
+        "bypassesFuse": false
+      }
+    ],
+    "safety": [
+      "SAF-ESTOP :: SB1:12 -> A1:X4.1 [SAF]",
+      "SAF-DOOR :: SQ1:12 -> A1:X4.2 [SAF]",
+      "SAF-ESTOP-DOOR :: SB1:12 -> SQ1:11 [SAF]",
+      "SAF-DOOR-SR1 :: SQ1:12 -> SR1:A1 [SAF]",
+      "24V+ :: SB1:11 -> PF023:1 [AUX]"
+    ],
+    "safetySeries": true,
+    "railBond": {
+      "24V-": 25,
+      "12V-": 4,
+      "bonded": true
+    },
+    "gunPins": [
+      "DC+",
+      "DC-",
+      "PE",
+      "S+",
+      "S-",
+      "CC1",
+      "CC2"
+    ],
+    "lockReturn": {
+      "yvVminusNode": "PF012:1",
+      "t1VminusNode": "PF012:1",
+      "t2VminusNode": "PF012:1",
+      "bonded24minus12minus": true,
+      "yvVplusDrivenBy": [
+        "XR020B:1"
+      ]
+    },
+    "gunChain": [
+      "DC-G1-FU :: WB2:G1.DC+ -> FU2:1",
+      "DC-G1-FU-KP :: FU2:2 -> K1P:1",
+      "DC-G1-KP-GUN :: K1P:2 -> XS1:DC+",
+      "DC-G1-KN :: WB2:G1.DC- -> K1N:1",
+      "DC-G1-KN-GUN :: K1N:2 -> XS1:DC-"
+    ]
+  },
+  "guns1": {
+    "scenario": "guns1",
+    "ms": 15,
+    "devices": 189,
+    "nets": 275,
+    "modCount": 6,
+    "modShown": 4,
+    "missingDev": [],
+    "missingPin": [],
+    "dupPinUse": [
+      "QS1:2 x2 :: N002(AC,AC-QS-QF-L1) | N037(AC,AC-EMC-L1)",
+      "QF1:2 x2 :: N003(AC,AC-QF-RCM-L1) | N033(AC,AC-AUX-TAKE-L)",
+      "QS1:4 x2 :: N010(AC,AC-QS-QF-L2) | N038(AC,AC-EMC-L2)",
+      "QS1:6 x2 :: N018(AC,AC-QS-QF-L3) | N039(AC,AC-EMC-L3)",
+      "QS1:8 x2 :: N026(AC,AC-QS-QF-N) | N040(AC,AC-EMC-N)",
+      "QF1:8 x2 :: N027(AC,AC-QF-RCM-N) | N034(AC,AC-AUX-TAKE-N)",
+      "K1P:1 x2 :: N087(DC,DC-G1-FU-KP) | N092(DC,DET-G1-KP-IN)",
+      "K1P:2 x3 :: N088(DC,DC-G1-KP-GUN) | N093(DC,DET-G1-KP-OUT) | N096(DC,DET-G1-SC-P)",
+      "K1N:1 x2 :: N089(DC,DC-G1-KN) | N094(DC,DET-G1-KN-IN)",
+      "K1N:2 x3 :: N090(DC,DC-G1-KN-GUN) | N095(DC,DET-G1-KN-OUT) | N097(DC,DET-G1-SC-N)",
+      "FB1:1 x2 :: N099(ESS,ESS-B1-KP) | N101(ESS,ESS-B1-PRE-IN)",
+      "FB2:1 x2 :: N107(ESS,ESS-B2-KP) | N109(ESS,ESS-B2-PRE-IN)",
+      "T1:V- x2 :: N135(AUX,0V-BOND) | N120F(AUX,24V-)",
+      "T2:V- x2 :: N135(AUX,0V-BOND) | N122F(AUX,12V-)",
+      "SB1:12 x2 :: N147(SAF,SAF-ESTOP) | N150(SAF,SAF-ESTOP-DOOR)",
+      "SQ1:12 x2 :: N148(SAF,SAF-DOOR) | N151(SAF,SAF-DOOR-SR1)",
+      "A1:X2.3 x2 :: N156(COMM,COMM-A5-A1-H) | N238(COMM,COMM-M9-H/1)",
+      "A1:X2.4 x2 :: N157(COMM,COMM-A5-A1-L) | N240(COMM,COMM-M9-L/1)",
+      "QF3:2 x2 :: N182(AC,AC-T1-L/1) | N186(AC,AC-T2-L/1)",
+      "QF3:4 x2 :: N184(AC,AC-T1-N/1) | N188(AC,AC-T2-N/1)",
+      "A5:Y1 x2 :: N226(CTL,CTL-KB1P/1) | N232(CTL,CTL-KB2P/1)",
+      "A5:Y2 x2 :: N228(CTL,CTL-KB1N/1) | N234(CTL,CTL-KB2N/1)",
+      "A5:Y3 x2 :: N230(CTL,CTL-KB1R/1) | N236(CTL,CTL-KB2R/1)"
+    ],
+    "dangling": [],
+    "domainMismatch": [
+      "N151 SAF-DOOR-SR1 SR1:A1 pin.k=CTL net.cls=SAF",
+      "N149F 24V+ SB1:11 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-NX9 24V- SR1:1 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-SAFEX9 24VS- SR1:2 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-NX9 24V- SR1:3 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-SAFEX9 24VSE- SR1:4 pin.k=SAF net.cls=AUX"
+    ],
+    "dupDevId": [],
+    "selfLoop": [],
+    "dupNetName": [
+      "24V+x17",
+      "24V-x20",
+      "12V+x4",
+      "12V-x4",
+      "RS485A/1x3",
+      "RS485B/1x3",
+      "CANH1/1x4",
+      "CANL1/1x4",
+      "INCANH/1x2",
+      "INCANL/1x2",
+      "24VS-x4",
+      "24VSE-x7"
+    ],
+    "rails": {
+      "24V+": [
+        "PF001->T1:V+",
+        "PF005->A1:X1.1",
+        "PF013->HL1:X1",
+        "PF015->MF1:U",
+        "PF017->A5:X1.1",
+        "PF019->CG1:V+",
+        "PF021->SB1:11",
+        "PF907->TA1:24V+",
+        "PF909->RI1:24V+",
+        "PF911->RCM1:24V+",
+        "PF913->PEC1:V+",
+        "PF919->KF1:V+",
+        "PF921->SC1:V+",
+        "PF923->GB1:24V+",
+        "PF925->GB1:HEAT",
+        "PF929->GB2:24V+",
+        "PF931->GB2:HEAT"
+      ],
+      "24V-": [
+        "PF002->T1:V-",
+        "PF006->A1:X1.2",
+        "PF014->HL1:X2",
+        "PF016->MF1:V",
+        "PF018->A5:X1.2",
+        "PF020->CG1:V-",
+        "PF022->SR1:A2",
+        "PF901->SR1:1",
+        "PF903->SR1:3",
+        "PF906->K0:A2",
+        "PF908->TA1:GND",
+        "PF910->RI1:24V-",
+        "PF912->RCM1:24V-",
+        "PF914->PEC1:V-",
+        "PF917->YV1:V-",
+        "PF918->YV1:FB2",
+        "PF920->KF1:V-",
+        "PF922->SC1:V-",
+        "PF924->GB1:24V-",
+        "PF930->GB2:24V-"
+      ],
+      "12V+": [
+        "PF003->T2:V+",
+        "PF007->A2:X1.1",
+        "PF009->A3:X1.1",
+        "PF011->A4:X1.1"
+      ],
+      "12V-": [
+        "PF004->T2:V-",
+        "PF008->A2:X1.2",
+        "PF010->A3:X1.2",
+        "PF012->A4:X1.2"
+      ],
+      "24VS-": [
+        "PF902->SR1:2",
+        "PF905->KM1:A2",
+        "PF915->K1P:A2",
+        "PF916->K1N:A2"
+      ],
+      "24VSE-": [
+        "PF904->SR1:4",
+        "PF926->KB1P:A2",
+        "PF927->KB1N:A2",
+        "PF928->KB1R:A2",
+        "PF932->KB2P:A2",
+        "PF933->KB2N:A2",
+        "PF934->KB2R:A2"
+      ]
+    },
+    "notes": [],
+    "auxFeed": {
+      "T1:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T1:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      },
+      "T2:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T2:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      }
+    },
+    "precharge": [
+      {
+        "cluster": 1,
+        "prechargeFrom": [
+          "FB1:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B1.B+"
+        ],
+        "bypassesFuse": false
+      },
+      {
+        "cluster": 2,
+        "prechargeFrom": [
+          "FB2:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B2.B+"
+        ],
+        "bypassesFuse": false
+      }
+    ],
+    "safety": [
+      "SAF-ESTOP :: SB1:12 -> A1:X4.1 [SAF]",
+      "SAF-DOOR :: SQ1:12 -> A1:X4.2 [SAF]",
+      "SAF-ESTOP-DOOR :: SB1:12 -> SQ1:11 [SAF]",
+      "SAF-DOOR-SR1 :: SQ1:12 -> SR1:A1 [SAF]",
+      "24V+ :: SB1:11 -> PF021:1 [AUX]"
+    ],
+    "safetySeries": true,
+    "railBond": {
+      "24V-": 20,
+      "12V-": 4,
+      "bonded": true
+    },
+    "gunPins": [
+      "DC+",
+      "DC-",
+      "PE",
+      "S+",
+      "S-",
+      "CC1",
+      "CC2"
+    ],
+    "lockReturn": {
+      "yvVminusNode": "PF012:1",
+      "t1VminusNode": "PF012:1",
+      "t2VminusNode": "PF012:1",
+      "bonded24minus12minus": true,
+      "yvVplusDrivenBy": [
+        "XR020B:1"
+      ]
+    },
+    "gunChain": [
+      "DC-G1-FU :: WB2:G1.DC+ -> FU2:1",
+      "DC-G1-FU-KP :: FU2:2 -> K1P:1",
+      "DC-G1-KP-GUN :: K1P:2 -> XS1:DC+",
+      "DC-G1-KN :: WB2:G1.DC- -> K1N:1",
+      "DC-G1-KN-GUN :: K1N:2 -> XS1:DC-"
+    ]
+  },
+  "guns6": {
+    "scenario": "guns6",
+    "ms": 18,
+    "devices": 389,
+    "nets": 515,
+    "modCount": 6,
+    "modShown": 4,
+    "missingDev": [],
+    "missingPin": [],
+    "dupPinUse": [
+      "QS1:2 x2 :: N002(AC,AC-QS-QF-L1) | N037(AC,AC-EMC-L1)",
+      "QF1:2 x2 :: N003(AC,AC-QF-RCM-L1) | N033(AC,AC-AUX-TAKE-L)",
+      "QS1:4 x2 :: N010(AC,AC-QS-QF-L2) | N038(AC,AC-EMC-L2)",
+      "QS1:6 x2 :: N018(AC,AC-QS-QF-L3) | N039(AC,AC-EMC-L3)",
+      "QS1:8 x2 :: N026(AC,AC-QS-QF-N) | N040(AC,AC-EMC-N)",
+      "QF1:8 x2 :: N027(AC,AC-QF-RCM-N) | N034(AC,AC-AUX-TAKE-N)",
+      "K1P:1 x2 :: N087(DC,DC-G1-FU-KP) | N092(DC,DET-G1-KP-IN)",
+      "K1P:2 x3 :: N088(DC,DC-G1-KP-GUN) | N093(DC,DET-G1-KP-OUT) | N096(DC,DET-G1-SC-P)",
+      "K1N:1 x2 :: N089(DC,DC-G1-KN) | N094(DC,DET-G1-KN-IN)",
+      "K1N:2 x3 :: N090(DC,DC-G1-KN-GUN) | N095(DC,DET-G1-KN-OUT) | N097(DC,DET-G1-SC-N)",
+      "K2P:1 x2 :: N099(DC,DC-G2-FU-KP) | N104(DC,DET-G2-KP-IN)",
+      "K2P:2 x3 :: N100(DC,DC-G2-KP-GUN) | N105(DC,DET-G2-KP-OUT) | N108(DC,DET-G2-SC-P)",
+      "K2N:1 x2 :: N101(DC,DC-G2-KN) | N106(DC,DET-G2-KN-IN)",
+      "K2N:2 x3 :: N102(DC,DC-G2-KN-GUN) | N107(DC,DET-G2-KN-OUT) | N109(DC,DET-G2-SC-N)",
+      "K3P:1 x2 :: N111(DC,DC-G3-FU-KP) | N116(DC,DET-G3-KP-IN)",
+      "K3P:2 x3 :: N112(DC,DC-G3-KP-GUN) | N117(DC,DET-G3-KP-OUT) | N120(DC,DET-G3-SC-P)",
+      "K3N:1 x2 :: N113(DC,DC-G3-KN) | N118(DC,DET-G3-KN-IN)",
+      "K3N:2 x3 :: N114(DC,DC-G3-KN-GUN) | N119(DC,DET-G3-KN-OUT) | N121(DC,DET-G3-SC-N)",
+      "K4P:1 x2 :: N123(DC,DC-G4-FU-KP) | N128(DC,DET-G4-KP-IN)",
+      "K4P:2 x3 :: N124(DC,DC-G4-KP-GUN) | N129(DC,DET-G4-KP-OUT) | N132(DC,DET-G4-SC-P)",
+      "K4N:1 x2 :: N125(DC,DC-G4-KN) | N130(DC,DET-G4-KN-IN)",
+      "K4N:2 x3 :: N126(DC,DC-G4-KN-GUN) | N131(DC,DET-G4-KN-OUT) | N133(DC,DET-G4-SC-N)",
+      "K5P:1 x2 :: N135(DC,DC-G5-FU-KP) | N140(DC,DET-G5-KP-IN)",
+      "K5P:2 x3 :: N136(DC,DC-G5-KP-GUN) | N141(DC,DET-G5-KP-OUT) | N144(DC,DET-G5-SC-P)",
+      "K5N:1 x2 :: N137(DC,DC-G5-KN) | N142(DC,DET-G5-KN-IN)",
+      "K5N:2 x3 :: N138(DC,DC-G5-KN-GUN) | N143(DC,DET-G5-KN-OUT) | N145(DC,DET-G5-SC-N)",
+      "K6P:1 x2 :: N147(DC,DC-G6-FU-KP) | N152(DC,DET-G6-KP-IN)",
+      "K6P:2 x3 :: N148(DC,DC-G6-KP-GUN) | N153(DC,DET-G6-KP-OUT) | N156(DC,DET-G6-SC-P)",
+      "K6N:1 x2 :: N149(DC,DC-G6-KN) | N154(DC,DET-G6-KN-IN)",
+      "K6N:2 x3 :: N150(DC,DC-G6-KN-GUN) | N155(DC,DET-G6-KN-OUT) | N157(DC,DET-G6-SC-N)",
+      "FB1:1 x2 :: N159(ESS,ESS-B1-KP) | N161(ESS,ESS-B1-PRE-IN)",
+      "FB2:1 x2 :: N167(ESS,ESS-B2-KP) | N169(ESS,ESS-B2-PRE-IN)",
+      "T1:V- x2 :: N195(AUX,0V-BOND) | N180F(AUX,24V-)",
+      "T2:V- x2 :: N195(AUX,0V-BOND) | N182F(AUX,12V-)",
+      "SB1:12 x2 :: N237(SAF,SAF-ESTOP) | N240(SAF,SAF-ESTOP-DOOR)",
+      "SQ1:12 x2 :: N238(SAF,SAF-DOOR) | N241(SAF,SAF-DOOR-SR1)",
+      "A1:X2.3 x2 :: N246(COMM,COMM-A5-A1-H) | N438(COMM,COMM-M9-H/1)",
+      "A1:X2.4 x2 :: N247(COMM,COMM-A5-A1-L) | N440(COMM,COMM-M9-L/1)",
+      "QF3:2 x2 :: N272(AC,AC-T1-L/1) | N276(AC,AC-T2-L/1)",
+      "QF3:4 x2 :: N274(AC,AC-T1-N/1) | N278(AC,AC-T2-N/1)",
+      "A5:Y1 x2 :: N426(CTL,CTL-KB1P/1) | N432(CTL,CTL-KB2P/1)",
+      "A5:Y2 x2 :: N428(CTL,CTL-KB1N/1) | N434(CTL,CTL-KB2N/1)",
+      "A5:Y3 x2 :: N430(CTL,CTL-KB1R/1) | N436(CTL,CTL-KB2R/1)"
+    ],
+    "dangling": [],
+    "domainMismatch": [
+      "N241 SAF-DOOR-SR1 SR1:A1 pin.k=CTL net.cls=SAF",
+      "N239F 24V+ SB1:11 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-NX9 24V- SR1:1 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-SAFEX9 24VS- SR1:2 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-NX9 24V- SR1:3 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-SAFEX9 24VSE- SR1:4 pin.k=SAF net.cls=AUX"
+    ],
+    "dupDevId": [],
+    "selfLoop": [],
+    "dupNetName": [
+      "24V+x32",
+      "24V-x45",
+      "12V+x4",
+      "12V-x4",
+      "RS485A/1x3",
+      "RS485B/1x3",
+      "CANH1/1x4",
+      "CANL1/1x4",
+      "INCANH/1x2",
+      "INCANL/1x2",
+      "24VS-x14",
+      "24VSE-x7"
+    ],
+    "rails": {
+      "24V+": [
+        "PF001->T1:V+",
+        "PF005->A1:X1.1",
+        "PF013->HL1:X1",
+        "PF015->MF1:U",
+        "PF017->A5:X1.1",
+        "PF019->CG1:V+",
+        "PF021->CG2:V+",
+        "PF023->CG3:V+",
+        "PF025->CG4:V+",
+        "PF027->CG5:V+",
+        "PF029->CG6:V+",
+        "PF031->SB1:11",
+        "PF907->TA1:24V+",
+        "PF909->RI1:24V+",
+        "PF911->RCM1:24V+",
+        "PF913->PEC1:V+",
+        "PF919->KF1:V+",
+        "PF921->SC1:V+",
+        "PF927->KF2:V+",
+        "PF929->SC2:V+",
+        "PF935->KF3:V+",
+        "PF937->SC3:V+",
+        "PF943->KF4:V+",
+        "PF945->SC4:V+",
+        "PF951->KF5:V+",
+        "PF953->SC5:V+",
+        "PF959->KF6:V+",
+        "PF961->SC6:V+",
+        "PF963->GB1:24V+",
+        "PF965->GB1:HEAT",
+        "PF969->GB2:24V+",
+        "PF971->GB2:HEAT"
+      ],
+      "24V-": [
+        "PF002->T1:V-",
+        "PF006->A1:X1.2",
+        "PF014->HL1:X2",
+        "PF016->MF1:V",
+        "PF018->A5:X1.2",
+        "PF020->CG1:V-",
+        "PF022->CG2:V-",
+        "PF024->CG3:V-",
+        "PF026->CG4:V-",
+        "PF028->CG5:V-",
+        "PF030->CG6:V-",
+        "PF032->SR1:A2",
+        "PF901->SR1:1",
+        "PF903->SR1:3",
+        "PF906->K0:A2",
+        "PF908->TA1:GND",
+        "PF910->RI1:24V-",
+        "PF912->RCM1:24V-",
+        "PF914->PEC1:V-",
+        "PF917->YV1:V-",
+        "PF918->YV1:FB2",
+        "PF920->KF1:V-",
+        "PF922->SC1:V-",
+        "PF925->YV2:V-",
+        "PF926->YV2:FB2",
+        "PF928->KF2:V-",
+        "PF930->SC2:V-",
+        "PF933->YV3:V-",
+        "PF934->YV3:FB2",
+        "PF936->KF3:V-",
+        "PF938->SC3:V-",
+        "PF941->YV4:V-",
+        "PF942->YV4:FB2",
+        "PF944->KF4:V-",
+        "PF946->SC4:V-",
+        "PF949->YV5:V-",
+        "PF950->YV5:FB2",
+        "PF952->KF5:V-",
+        "PF954->SC5:V-",
+        "PF957->YV6:V-",
+        "PF958->YV6:FB2",
+        "PF960->KF6:V-",
+        "PF962->SC6:V-",
+        "PF964->GB1:24V-",
+        "PF970->GB2:24V-"
+      ],
+      "12V+": [
+        "PF003->T2:V+",
+        "PF007->A2:X1.1",
+        "PF009->A3:X1.1",
+        "PF011->A4:X1.1"
+      ],
+      "12V-": [
+        "PF004->T2:V-",
+        "PF008->A2:X1.2",
+        "PF010->A3:X1.2",
+        "PF012->A4:X1.2"
+      ],
+      "24VS-": [
+        "PF902->SR1:2",
+        "PF905->KM1:A2",
+        "PF915->K1P:A2",
+        "PF916->K1N:A2",
+        "PF923->K2P:A2",
+        "PF924->K2N:A2",
+        "PF931->K3P:A2",
+        "PF932->K3N:A2",
+        "PF939->K4P:A2",
+        "PF940->K4N:A2",
+        "PF947->K5P:A2",
+        "PF948->K5N:A2",
+        "PF955->K6P:A2",
+        "PF956->K6N:A2"
+      ],
+      "24VSE-": [
+        "PF904->SR1:4",
+        "PF966->KB1P:A2",
+        "PF967->KB1N:A2",
+        "PF968->KB1R:A2",
+        "PF972->KB2P:A2",
+        "PF973->KB2N:A2",
+        "PF974->KB2R:A2"
+      ]
+    },
+    "notes": [],
+    "auxFeed": {
+      "T1:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T1:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      },
+      "T2:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T2:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      }
+    },
+    "precharge": [
+      {
+        "cluster": 1,
+        "prechargeFrom": [
+          "FB1:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B1.B+"
+        ],
+        "bypassesFuse": false
+      },
+      {
+        "cluster": 2,
+        "prechargeFrom": [
+          "FB2:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B2.B+"
+        ],
+        "bypassesFuse": false
+      }
+    ],
+    "safety": [
+      "SAF-ESTOP :: SB1:12 -> A1:X4.1 [SAF]",
+      "SAF-DOOR :: SQ1:12 -> A1:X4.2 [SAF]",
+      "SAF-ESTOP-DOOR :: SB1:12 -> SQ1:11 [SAF]",
+      "SAF-DOOR-SR1 :: SQ1:12 -> SR1:A1 [SAF]",
+      "24V+ :: SB1:11 -> PF031:1 [AUX]"
+    ],
+    "safetySeries": true,
+    "railBond": {
+      "24V-": 45,
+      "12V-": 4,
+      "bonded": true
+    },
+    "gunPins": [
+      "DC+",
+      "DC-",
+      "PE",
+      "S+",
+      "S-",
+      "CC1",
+      "CC2"
+    ],
+    "lockReturn": {
+      "yvVminusNode": "PF012:1",
+      "t1VminusNode": "PF012:1",
+      "t2VminusNode": "PF012:1",
+      "bonded24minus12minus": true,
+      "yvVplusDrivenBy": [
+        "XR020B:1"
+      ]
+    },
+    "gunChain": [
+      "DC-G1-FU :: WB2:G1.DC+ -> FU2:1",
+      "DC-G1-FU-KP :: FU2:2 -> K1P:1",
+      "DC-G1-KP-GUN :: K1P:2 -> XS1:DC+",
+      "DC-G1-KN :: WB2:G1.DC- -> K1N:1",
+      "DC-G1-KN-GUN :: K1N:2 -> XS1:DC-"
+    ]
+  },
+  "mod30": {
+    "scenario": "mod30",
+    "ms": 12,
+    "devices": 229,
+    "nets": 323,
+    "modCount": 8,
+    "modShown": 4,
+    "missingDev": [],
+    "missingPin": [],
+    "dupPinUse": [
+      "QS1:2 x2 :: N002(AC,AC-QS-QF-L1) | N037(AC,AC-EMC-L1)",
+      "QF1:2 x2 :: N003(AC,AC-QF-RCM-L1) | N033(AC,AC-AUX-TAKE-L)",
+      "QS1:4 x2 :: N010(AC,AC-QS-QF-L2) | N038(AC,AC-EMC-L2)",
+      "QS1:6 x2 :: N018(AC,AC-QS-QF-L3) | N039(AC,AC-EMC-L3)",
+      "QS1:8 x2 :: N026(AC,AC-QS-QF-N) | N040(AC,AC-EMC-N)",
+      "QF1:8 x2 :: N027(AC,AC-QF-RCM-N) | N034(AC,AC-AUX-TAKE-N)",
+      "K1P:1 x2 :: N087(DC,DC-G1-FU-KP) | N092(DC,DET-G1-KP-IN)",
+      "K1P:2 x3 :: N088(DC,DC-G1-KP-GUN) | N093(DC,DET-G1-KP-OUT) | N096(DC,DET-G1-SC-P)",
+      "K1N:1 x2 :: N089(DC,DC-G1-KN) | N094(DC,DET-G1-KN-IN)",
+      "K1N:2 x3 :: N090(DC,DC-G1-KN-GUN) | N095(DC,DET-G1-KN-OUT) | N097(DC,DET-G1-SC-N)",
+      "K2P:1 x2 :: N099(DC,DC-G2-FU-KP) | N104(DC,DET-G2-KP-IN)",
+      "K2P:2 x3 :: N100(DC,DC-G2-KP-GUN) | N105(DC,DET-G2-KP-OUT) | N108(DC,DET-G2-SC-P)",
+      "K2N:1 x2 :: N101(DC,DC-G2-KN) | N106(DC,DET-G2-KN-IN)",
+      "K2N:2 x3 :: N102(DC,DC-G2-KN-GUN) | N107(DC,DET-G2-KN-OUT) | N109(DC,DET-G2-SC-N)",
+      "FB1:1 x2 :: N111(ESS,ESS-B1-KP) | N113(ESS,ESS-B1-PRE-IN)",
+      "FB2:1 x2 :: N119(ESS,ESS-B2-KP) | N121(ESS,ESS-B2-PRE-IN)",
+      "T1:V- x2 :: N147(AUX,0V-BOND) | N132F(AUX,24V-)",
+      "T2:V- x2 :: N147(AUX,0V-BOND) | N134F(AUX,12V-)",
+      "SB1:12 x2 :: N165(SAF,SAF-ESTOP) | N168(SAF,SAF-ESTOP-DOOR)",
+      "SQ1:12 x2 :: N166(SAF,SAF-DOOR) | N169(SAF,SAF-DOOR-SR1)",
+      "A1:X2.3 x2 :: N174(COMM,COMM-A5-A1-H) | N278(COMM,COMM-M9-H/1)",
+      "A1:X2.4 x2 :: N175(COMM,COMM-A5-A1-L) | N280(COMM,COMM-M9-L/1)",
+      "QF3:2 x2 :: N200(AC,AC-T1-L/1) | N204(AC,AC-T2-L/1)",
+      "QF3:4 x2 :: N202(AC,AC-T1-N/1) | N206(AC,AC-T2-N/1)",
+      "A5:Y1 x2 :: N266(CTL,CTL-KB1P/1) | N272(CTL,CTL-KB2P/1)",
+      "A5:Y2 x2 :: N268(CTL,CTL-KB1N/1) | N274(CTL,CTL-KB2N/1)",
+      "A5:Y3 x2 :: N270(CTL,CTL-KB1R/1) | N276(CTL,CTL-KB2R/1)"
+    ],
+    "dangling": [],
+    "domainMismatch": [
+      "N169 SAF-DOOR-SR1 SR1:A1 pin.k=CTL net.cls=SAF",
+      "N167F 24V+ SB1:11 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-NX9 24V- SR1:1 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-SAFEX9 24VS- SR1:2 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-NX9 24V- SR1:3 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-SAFEX9 24VSE- SR1:4 pin.k=SAF net.cls=AUX"
+    ],
+    "dupDevId": [],
+    "selfLoop": [],
+    "dupNetName": [
+      "24V+x20",
+      "24V-x25",
+      "12V+x4",
+      "12V-x4",
+      "RS485A/1x3",
+      "RS485B/1x3",
+      "CANH1/1x4",
+      "CANL1/1x4",
+      "INCANH/1x2",
+      "INCANL/1x2",
+      "24VS-x6",
+      "24VSE-x7"
+    ],
+    "rails": {
+      "24V+": [
+        "PF001->T1:V+",
+        "PF005->A1:X1.1",
+        "PF013->HL1:X1",
+        "PF015->MF1:U",
+        "PF017->A5:X1.1",
+        "PF019->CG1:V+",
+        "PF021->CG2:V+",
+        "PF023->SB1:11",
+        "PF907->TA1:24V+",
+        "PF909->RI1:24V+",
+        "PF911->RCM1:24V+",
+        "PF913->PEC1:V+",
+        "PF919->KF1:V+",
+        "PF921->SC1:V+",
+        "PF927->KF2:V+",
+        "PF929->SC2:V+",
+        "PF931->GB1:24V+",
+        "PF933->GB1:HEAT",
+        "PF937->GB2:24V+",
+        "PF939->GB2:HEAT"
+      ],
+      "24V-": [
+        "PF002->T1:V-",
+        "PF006->A1:X1.2",
+        "PF014->HL1:X2",
+        "PF016->MF1:V",
+        "PF018->A5:X1.2",
+        "PF020->CG1:V-",
+        "PF022->CG2:V-",
+        "PF024->SR1:A2",
+        "PF901->SR1:1",
+        "PF903->SR1:3",
+        "PF906->K0:A2",
+        "PF908->TA1:GND",
+        "PF910->RI1:24V-",
+        "PF912->RCM1:24V-",
+        "PF914->PEC1:V-",
+        "PF917->YV1:V-",
+        "PF918->YV1:FB2",
+        "PF920->KF1:V-",
+        "PF922->SC1:V-",
+        "PF925->YV2:V-",
+        "PF926->YV2:FB2",
+        "PF928->KF2:V-",
+        "PF930->SC2:V-",
+        "PF932->GB1:24V-",
+        "PF938->GB2:24V-"
+      ],
+      "12V+": [
+        "PF003->T2:V+",
+        "PF007->A2:X1.1",
+        "PF009->A3:X1.1",
+        "PF011->A4:X1.1"
+      ],
+      "12V-": [
+        "PF004->T2:V-",
+        "PF008->A2:X1.2",
+        "PF010->A3:X1.2",
+        "PF012->A4:X1.2"
+      ],
+      "24VS-": [
+        "PF902->SR1:2",
+        "PF905->KM1:A2",
+        "PF915->K1P:A2",
+        "PF916->K1N:A2",
+        "PF923->K2P:A2",
+        "PF924->K2N:A2"
+      ],
+      "24VSE-": [
+        "PF904->SR1:4",
+        "PF934->KB1P:A2",
+        "PF935->KB1N:A2",
+        "PF936->KB1R:A2",
+        "PF940->KB2P:A2",
+        "PF941->KB2N:A2",
+        "PF942->KB2R:A2"
+      ]
+    },
+    "notes": [],
+    "auxFeed": {
+      "T1:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T1:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      },
+      "T2:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T2:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      }
+    },
+    "precharge": [
+      {
+        "cluster": 1,
+        "prechargeFrom": [
+          "FB1:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B1.B+"
+        ],
+        "bypassesFuse": false
+      },
+      {
+        "cluster": 2,
+        "prechargeFrom": [
+          "FB2:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B2.B+"
+        ],
+        "bypassesFuse": false
+      }
+    ],
+    "safety": [
+      "SAF-ESTOP :: SB1:12 -> A1:X4.1 [SAF]",
+      "SAF-DOOR :: SQ1:12 -> A1:X4.2 [SAF]",
+      "SAF-ESTOP-DOOR :: SB1:12 -> SQ1:11 [SAF]",
+      "SAF-DOOR-SR1 :: SQ1:12 -> SR1:A1 [SAF]",
+      "24V+ :: SB1:11 -> PF023:1 [AUX]"
+    ],
+    "safetySeries": true,
+    "railBond": {
+      "24V-": 25,
+      "12V-": 4,
+      "bonded": true
+    },
+    "gunPins": [
+      "DC+",
+      "DC-",
+      "PE",
+      "S+",
+      "S-",
+      "CC1",
+      "CC2"
+    ],
+    "lockReturn": {
+      "yvVminusNode": "PF012:1",
+      "t1VminusNode": "PF012:1",
+      "t2VminusNode": "PF012:1",
+      "bonded24minus12minus": true,
+      "yvVplusDrivenBy": [
+        "XR020B:1"
+      ]
+    },
+    "gunChain": [
+      "DC-G1-FU :: WB2:G1.DC+ -> FU2:1",
+      "DC-G1-FU-KP :: FU2:2 -> K1P:1",
+      "DC-G1-KP-GUN :: K1P:2 -> XS1:DC+",
+      "DC-G1-KN :: WB2:G1.DC- -> K1N:1",
+      "DC-G1-KN-GUN :: K1N:2 -> XS1:DC-"
+    ]
+  },
+  "mod80": {
+    "scenario": "mod80",
+    "ms": 8,
+    "devices": 228,
+    "nets": 314,
+    "modCount": 3,
+    "modShown": 3,
+    "missingDev": [],
+    "missingPin": [],
+    "dupPinUse": [
+      "QS1:2 x2 :: N002(AC,AC-QS-QF-L1) | N037(AC,AC-EMC-L1)",
+      "QF1:2 x2 :: N003(AC,AC-QF-RCM-L1) | N033(AC,AC-AUX-TAKE-L)",
+      "QS1:4 x2 :: N010(AC,AC-QS-QF-L2) | N038(AC,AC-EMC-L2)",
+      "QS1:6 x2 :: N018(AC,AC-QS-QF-L3) | N039(AC,AC-EMC-L3)",
+      "QS1:8 x2 :: N026(AC,AC-QS-QF-N) | N040(AC,AC-EMC-N)",
+      "QF1:8 x2 :: N027(AC,AC-QF-RCM-N) | N034(AC,AC-AUX-TAKE-N)",
+      "K1P:1 x2 :: N080(DC,DC-G1-FU-KP) | N085(DC,DET-G1-KP-IN)",
+      "K1P:2 x3 :: N081(DC,DC-G1-KP-GUN) | N086(DC,DET-G1-KP-OUT) | N089(DC,DET-G1-SC-P)",
+      "K1N:1 x2 :: N082(DC,DC-G1-KN) | N087(DC,DET-G1-KN-IN)",
+      "K1N:2 x3 :: N083(DC,DC-G1-KN-GUN) | N088(DC,DET-G1-KN-OUT) | N090(DC,DET-G1-SC-N)",
+      "K2P:1 x2 :: N092(DC,DC-G2-FU-KP) | N097(DC,DET-G2-KP-IN)",
+      "K2P:2 x3 :: N093(DC,DC-G2-KP-GUN) | N098(DC,DET-G2-KP-OUT) | N101(DC,DET-G2-SC-P)",
+      "K2N:1 x2 :: N094(DC,DC-G2-KN) | N099(DC,DET-G2-KN-IN)",
+      "K2N:2 x3 :: N095(DC,DC-G2-KN-GUN) | N100(DC,DET-G2-KN-OUT) | N102(DC,DET-G2-SC-N)",
+      "FB1:1 x2 :: N104(ESS,ESS-B1-KP) | N106(ESS,ESS-B1-PRE-IN)",
+      "FB2:1 x2 :: N112(ESS,ESS-B2-KP) | N114(ESS,ESS-B2-PRE-IN)",
+      "T1:V- x2 :: N140(AUX,0V-BOND) | N125F(AUX,24V-)",
+      "T2:V- x2 :: N140(AUX,0V-BOND) | N127F(AUX,12V-)",
+      "SB1:12 x2 :: N158(SAF,SAF-ESTOP) | N161(SAF,SAF-ESTOP-DOOR)",
+      "SQ1:12 x2 :: N159(SAF,SAF-DOOR) | N162(SAF,SAF-DOOR-SR1)",
+      "A1:X2.3 x2 :: N167(COMM,COMM-A5-A1-H) | N269(COMM,COMM-M9-H/1)",
+      "A1:X2.4 x2 :: N168(COMM,COMM-A5-A1-L) | N271(COMM,COMM-M9-L/1)",
+      "QF3:2 x2 :: N191(AC,AC-T1-L/1) | N195(AC,AC-T2-L/1)",
+      "QF3:4 x2 :: N193(AC,AC-T1-N/1) | N197(AC,AC-T2-N/1)",
+      "A5:Y1 x2 :: N257(CTL,CTL-KB1P/1) | N263(CTL,CTL-KB2P/1)",
+      "A5:Y2 x2 :: N259(CTL,CTL-KB1N/1) | N265(CTL,CTL-KB2N/1)",
+      "A5:Y3 x2 :: N261(CTL,CTL-KB1R/1) | N267(CTL,CTL-KB2R/1)"
+    ],
+    "dangling": [],
+    "domainMismatch": [
+      "N162 SAF-DOOR-SR1 SR1:A1 pin.k=CTL net.cls=SAF",
+      "N160F 24V+ SB1:11 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-NX9 24V- SR1:1 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-SAFEX9 24VS- SR1:2 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-NX9 24V- SR1:3 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-SAFEX9 24VSE- SR1:4 pin.k=SAF net.cls=AUX"
+    ],
+    "dupDevId": [],
+    "selfLoop": [],
+    "dupNetName": [
+      "24V+x20",
+      "24V-x25",
+      "12V+x4",
+      "12V-x4",
+      "RS485A/1x3",
+      "RS485B/1x3",
+      "CANH1/1x3",
+      "CANL1/1x3",
+      "INCANH/1x2",
+      "INCANL/1x2",
+      "24VS-x6",
+      "24VSE-x7"
+    ],
+    "rails": {
+      "24V+": [
+        "PF001->T1:V+",
+        "PF005->A1:X1.1",
+        "PF013->HL1:X1",
+        "PF015->MF1:U",
+        "PF017->A5:X1.1",
+        "PF019->CG1:V+",
+        "PF021->CG2:V+",
+        "PF023->SB1:11",
+        "PF907->TA1:24V+",
+        "PF909->RI1:24V+",
+        "PF911->RCM1:24V+",
+        "PF913->PEC1:V+",
+        "PF919->KF1:V+",
+        "PF921->SC1:V+",
+        "PF927->KF2:V+",
+        "PF929->SC2:V+",
+        "PF931->GB1:24V+",
+        "PF933->GB1:HEAT",
+        "PF937->GB2:24V+",
+        "PF939->GB2:HEAT"
+      ],
+      "24V-": [
+        "PF002->T1:V-",
+        "PF006->A1:X1.2",
+        "PF014->HL1:X2",
+        "PF016->MF1:V",
+        "PF018->A5:X1.2",
+        "PF020->CG1:V-",
+        "PF022->CG2:V-",
+        "PF024->SR1:A2",
+        "PF901->SR1:1",
+        "PF903->SR1:3",
+        "PF906->K0:A2",
+        "PF908->TA1:GND",
+        "PF910->RI1:24V-",
+        "PF912->RCM1:24V-",
+        "PF914->PEC1:V-",
+        "PF917->YV1:V-",
+        "PF918->YV1:FB2",
+        "PF920->KF1:V-",
+        "PF922->SC1:V-",
+        "PF925->YV2:V-",
+        "PF926->YV2:FB2",
+        "PF928->KF2:V-",
+        "PF930->SC2:V-",
+        "PF932->GB1:24V-",
+        "PF938->GB2:24V-"
+      ],
+      "12V+": [
+        "PF003->T2:V+",
+        "PF007->A2:X1.1",
+        "PF009->A3:X1.1",
+        "PF011->A4:X1.1"
+      ],
+      "12V-": [
+        "PF004->T2:V-",
+        "PF008->A2:X1.2",
+        "PF010->A3:X1.2",
+        "PF012->A4:X1.2"
+      ],
+      "24VS-": [
+        "PF902->SR1:2",
+        "PF905->KM1:A2",
+        "PF915->K1P:A2",
+        "PF916->K1N:A2",
+        "PF923->K2P:A2",
+        "PF924->K2N:A2"
+      ],
+      "24VSE-": [
+        "PF904->SR1:4",
+        "PF934->KB1P:A2",
+        "PF935->KB1N:A2",
+        "PF936->KB1R:A2",
+        "PF940->KB2P:A2",
+        "PF941->KB2N:A2",
+        "PF942->KB2R:A2"
+      ]
+    },
+    "notes": [],
+    "auxFeed": {
+      "T1:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T1:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      },
+      "T2:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T2:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      }
+    },
+    "precharge": [
+      {
+        "cluster": 1,
+        "prechargeFrom": [
+          "FB1:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B1.B+"
+        ],
+        "bypassesFuse": false
+      },
+      {
+        "cluster": 2,
+        "prechargeFrom": [
+          "FB2:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B2.B+"
+        ],
+        "bypassesFuse": false
+      }
+    ],
+    "safety": [
+      "SAF-ESTOP :: SB1:12 -> A1:X4.1 [SAF]",
+      "SAF-DOOR :: SQ1:12 -> A1:X4.2 [SAF]",
+      "SAF-ESTOP-DOOR :: SB1:12 -> SQ1:11 [SAF]",
+      "SAF-DOOR-SR1 :: SQ1:12 -> SR1:A1 [SAF]",
+      "24V+ :: SB1:11 -> PF023:1 [AUX]"
+    ],
+    "safetySeries": true,
+    "railBond": {
+      "24V-": 25,
+      "12V-": 4,
+      "bonded": true
+    },
+    "gunPins": [
+      "DC+",
+      "DC-",
+      "PE",
+      "S+",
+      "S-",
+      "CC1",
+      "CC2"
+    ],
+    "lockReturn": {
+      "yvVminusNode": "PF012:1",
+      "t1VminusNode": "PF012:1",
+      "t2VminusNode": "PF012:1",
+      "bonded24minus12minus": true,
+      "yvVplusDrivenBy": [
+        "XR020B:1"
+      ]
+    },
+    "gunChain": [
+      "DC-G1-FU :: WB2:G1.DC+ -> FU2:1",
+      "DC-G1-FU-KP :: FU2:2 -> K1P:1",
+      "DC-G1-KP-GUN :: K1P:2 -> XS1:DC+",
+      "DC-G1-KN :: WB2:G1.DC- -> K1N:1",
+      "DC-G1-KN-GUN :: K1N:2 -> XS1:DC-"
+    ]
+  },
+  "mod20kw60": {
+    "scenario": "mod20kw60",
+    "ms": 6,
+    "devices": 139,
+    "nets": 207,
+    "modCount": 3,
+    "modShown": 3,
+    "missingDev": [],
+    "missingPin": [],
+    "dupPinUse": [
+      "QS1:2 x2 :: N002(AC,AC-QS-QF-L1) | N037(AC,AC-EMC-L1)",
+      "QF1:2 x2 :: N003(AC,AC-QF-RCM-L1) | N033(AC,AC-AUX-TAKE-L)",
+      "QS1:4 x2 :: N010(AC,AC-QS-QF-L2) | N038(AC,AC-EMC-L2)",
+      "QS1:6 x2 :: N018(AC,AC-QS-QF-L3) | N039(AC,AC-EMC-L3)",
+      "QS1:8 x2 :: N026(AC,AC-QS-QF-N) | N040(AC,AC-EMC-N)",
+      "QF1:8 x2 :: N027(AC,AC-QF-RCM-N) | N034(AC,AC-AUX-TAKE-N)",
+      "K1P:1 x2 :: N080(DC,DC-G1-FU-KP) | N085(DC,DET-G1-KP-IN)",
+      "K1P:2 x3 :: N081(DC,DC-G1-KP-GUN) | N086(DC,DET-G1-KP-OUT) | N089(DC,DET-G1-SC-P)",
+      "K1N:1 x2 :: N082(DC,DC-G1-KN) | N087(DC,DET-G1-KN-IN)",
+      "K1N:2 x3 :: N083(DC,DC-G1-KN-GUN) | N088(DC,DET-G1-KN-OUT) | N090(DC,DET-G1-SC-N)",
+      "T1:V- x2 :: N107(AUX,0V-BOND) | N092F(AUX,24V-)",
+      "T2:V- x2 :: N107(AUX,0V-BOND) | N094F(AUX,12V-)",
+      "SB1:12 x2 :: N117(SAF,SAF-ESTOP) | N120(SAF,SAF-ESTOP-DOOR)",
+      "SQ1:12 x2 :: N118(SAF,SAF-DOOR) | N121(SAF,SAF-DOOR-SR1)",
+      "QF3:2 x2 :: N142(AC,AC-T1-L/1) | N146(AC,AC-T2-L/1)",
+      "QF3:4 x2 :: N144(AC,AC-T1-N/1) | N148(AC,AC-T2-N/1)"
+    ],
+    "dangling": [],
+    "domainMismatch": [
+      "N121 SAF-DOOR-SR1 SR1:A1 pin.k=CTL net.cls=SAF",
+      "N119F 24V+ SB1:11 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-NX9 24V- SR1:1 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-SAFEX9 24VS- SR1:2 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-NX9 24V- SR1:3 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-SAFEX9 24VSE- SR1:4 pin.k=SAF net.cls=AUX"
+    ],
+    "dupDevId": [],
+    "selfLoop": [],
+    "dupNetName": [
+      "24V+x12",
+      "24V-x17",
+      "12V+x4",
+      "12V-x4",
+      "RS485A/1x3",
+      "RS485B/1x3",
+      "CANH1/1x3",
+      "CANL1/1x3",
+      "24VS-x4"
+    ],
+    "rails": {
+      "24V+": [
+        "PF001->T1:V+",
+        "PF005->A1:X1.1",
+        "PF013->HL1:X1",
+        "PF015->MF1:U",
+        "PF017->CG1:V+",
+        "PF019->SB1:11",
+        "PF907->TA1:24V+",
+        "PF909->RI1:24V+",
+        "PF911->RCM1:24V+",
+        "PF913->PEC1:V+",
+        "PF919->KF1:V+",
+        "PF921->SC1:V+"
+      ],
+      "24V-": [
+        "PF002->T1:V-",
+        "PF006->A1:X1.2",
+        "PF014->HL1:X2",
+        "PF016->MF1:V",
+        "PF018->CG1:V-",
+        "PF020->SR1:A2",
+        "PF901->SR1:1",
+        "PF903->SR1:3",
+        "PF906->K0:A2",
+        "PF908->TA1:GND",
+        "PF910->RI1:24V-",
+        "PF912->RCM1:24V-",
+        "PF914->PEC1:V-",
+        "PF917->YV1:V-",
+        "PF918->YV1:FB2",
+        "PF920->KF1:V-",
+        "PF922->SC1:V-"
+      ],
+      "12V+": [
+        "PF003->T2:V+",
+        "PF007->A2:X1.1",
+        "PF009->A3:X1.1",
+        "PF011->A4:X1.1"
+      ],
+      "12V-": [
+        "PF004->T2:V-",
+        "PF008->A2:X1.2",
+        "PF010->A3:X1.2",
+        "PF012->A4:X1.2"
+      ],
+      "24VS-": [
+        "PF902->SR1:2",
+        "PF905->KM1:A2",
+        "PF915->K1P:A2",
+        "PF916->K1N:A2"
+      ],
+      "24VSE-": [
+        "PF904->SR1:4"
+      ]
+    },
+    "notes": [],
+    "auxFeed": {
+      "T1:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T1:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      },
+      "T2:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T2:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      }
+    },
+    "precharge": [],
+    "safety": [
+      "SAF-ESTOP :: SB1:12 -> A1:X4.1 [SAF]",
+      "SAF-DOOR :: SQ1:12 -> A1:X4.2 [SAF]",
+      "SAF-ESTOP-DOOR :: SB1:12 -> SQ1:11 [SAF]",
+      "SAF-DOOR-SR1 :: SQ1:12 -> SR1:A1 [SAF]",
+      "24V+ :: SB1:11 -> PF019:1 [AUX]"
+    ],
+    "safetySeries": true,
+    "railBond": {
+      "24V-": 17,
+      "12V-": 4,
+      "bonded": true
+    },
+    "gunPins": [
+      "DC+",
+      "DC-",
+      "PE",
+      "S+",
+      "S-",
+      "CC1",
+      "CC2"
+    ],
+    "lockReturn": {
+      "yvVminusNode": "PF012:1",
+      "t1VminusNode": "PF012:1",
+      "t2VminusNode": "PF012:1",
+      "bonded24minus12minus": true,
+      "yvVplusDrivenBy": [
+        "XR018B:1"
+      ]
+    },
+    "gunChain": [
+      "DC-G1-FU :: WB2:G1.DC+ -> FU2:1",
+      "DC-G1-FU-KP :: FU2:2 -> K1P:1",
+      "DC-G1-KP-GUN :: K1P:2 -> XS1:DC+",
+      "DC-G1-KN :: WB2:G1.DC- -> K1N:1",
+      "DC-G1-KN-GUN :: K1N:2 -> XS1:DC-"
+    ]
+  },
+  "cl1": {
+    "scenario": "cl1",
+    "ms": 10,
+    "devices": 211,
+    "nets": 301,
+    "modCount": 6,
+    "modShown": 4,
+    "missingDev": [],
+    "missingPin": [],
+    "dupPinUse": [
+      "QS1:2 x2 :: N002(AC,AC-QS-QF-L1) | N037(AC,AC-EMC-L1)",
+      "QF1:2 x2 :: N003(AC,AC-QF-RCM-L1) | N033(AC,AC-AUX-TAKE-L)",
+      "QS1:4 x2 :: N010(AC,AC-QS-QF-L2) | N038(AC,AC-EMC-L2)",
+      "QS1:6 x2 :: N018(AC,AC-QS-QF-L3) | N039(AC,AC-EMC-L3)",
+      "QS1:8 x2 :: N026(AC,AC-QS-QF-N) | N040(AC,AC-EMC-N)",
+      "QF1:8 x2 :: N027(AC,AC-QF-RCM-N) | N034(AC,AC-AUX-TAKE-N)",
+      "K1P:1 x2 :: N087(DC,DC-G1-FU-KP) | N092(DC,DET-G1-KP-IN)",
+      "K1P:2 x3 :: N088(DC,DC-G1-KP-GUN) | N093(DC,DET-G1-KP-OUT) | N096(DC,DET-G1-SC-P)",
+      "K1N:1 x2 :: N089(DC,DC-G1-KN) | N094(DC,DET-G1-KN-IN)",
+      "K1N:2 x3 :: N090(DC,DC-G1-KN-GUN) | N095(DC,DET-G1-KN-OUT) | N097(DC,DET-G1-SC-N)",
+      "K2P:1 x2 :: N099(DC,DC-G2-FU-KP) | N104(DC,DET-G2-KP-IN)",
+      "K2P:2 x3 :: N100(DC,DC-G2-KP-GUN) | N105(DC,DET-G2-KP-OUT) | N108(DC,DET-G2-SC-P)",
+      "K2N:1 x2 :: N101(DC,DC-G2-KN) | N106(DC,DET-G2-KN-IN)",
+      "K2N:2 x3 :: N102(DC,DC-G2-KN-GUN) | N107(DC,DET-G2-KN-OUT) | N109(DC,DET-G2-SC-N)",
+      "FB1:1 x2 :: N111(ESS,ESS-B1-KP) | N113(ESS,ESS-B1-PRE-IN)",
+      "T1:V- x2 :: N139(AUX,0V-BOND) | N124F(AUX,24V-)",
+      "T2:V- x2 :: N139(AUX,0V-BOND) | N126F(AUX,12V-)",
+      "SB1:12 x2 :: N157(SAF,SAF-ESTOP) | N160(SAF,SAF-ESTOP-DOOR)",
+      "SQ1:12 x2 :: N158(SAF,SAF-DOOR) | N161(SAF,SAF-DOOR-SR1)",
+      "A1:X2.3 x2 :: N166(COMM,COMM-A5-A1-H) | N262(COMM,COMM-M9-H/1)",
+      "A1:X2.4 x2 :: N167(COMM,COMM-A5-A1-L) | N264(COMM,COMM-M9-L/1)",
+      "QF3:2 x2 :: N186(AC,AC-T1-L/1) | N190(AC,AC-T2-L/1)",
+      "QF3:4 x2 :: N188(AC,AC-T1-N/1) | N192(AC,AC-T2-N/1)"
+    ],
+    "dangling": [],
+    "domainMismatch": [
+      "N161 SAF-DOOR-SR1 SR1:A1 pin.k=CTL net.cls=SAF",
+      "N159F 24V+ SB1:11 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-NX9 24V- SR1:1 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-SAFEX9 24VS- SR1:2 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-NX9 24V- SR1:3 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-SAFEX9 24VSE- SR1:4 pin.k=SAF net.cls=AUX"
+    ],
+    "dupDevId": [],
+    "selfLoop": [],
+    "dupNetName": [
+      "24V+x18",
+      "24V-x24",
+      "12V+x4",
+      "12V-x4",
+      "RS485A/1x3",
+      "RS485B/1x3",
+      "CANH1/1x4",
+      "CANL1/1x4",
+      "24VS-x6",
+      "24VSE-x4"
+    ],
+    "rails": {
+      "24V+": [
+        "PF001->T1:V+",
+        "PF005->A1:X1.1",
+        "PF013->HL1:X1",
+        "PF015->MF1:U",
+        "PF017->A5:X1.1",
+        "PF019->CG1:V+",
+        "PF021->CG2:V+",
+        "PF023->SB1:11",
+        "PF907->TA1:24V+",
+        "PF909->RI1:24V+",
+        "PF911->RCM1:24V+",
+        "PF913->PEC1:V+",
+        "PF919->KF1:V+",
+        "PF921->SC1:V+",
+        "PF927->KF2:V+",
+        "PF929->SC2:V+",
+        "PF931->GB1:24V+",
+        "PF933->GB1:HEAT"
+      ],
+      "24V-": [
+        "PF002->T1:V-",
+        "PF006->A1:X1.2",
+        "PF014->HL1:X2",
+        "PF016->MF1:V",
+        "PF018->A5:X1.2",
+        "PF020->CG1:V-",
+        "PF022->CG2:V-",
+        "PF024->SR1:A2",
+        "PF901->SR1:1",
+        "PF903->SR1:3",
+        "PF906->K0:A2",
+        "PF908->TA1:GND",
+        "PF910->RI1:24V-",
+        "PF912->RCM1:24V-",
+        "PF914->PEC1:V-",
+        "PF917->YV1:V-",
+        "PF918->YV1:FB2",
+        "PF920->KF1:V-",
+        "PF922->SC1:V-",
+        "PF925->YV2:V-",
+        "PF926->YV2:FB2",
+        "PF928->KF2:V-",
+        "PF930->SC2:V-",
+        "PF932->GB1:24V-"
+      ],
+      "12V+": [
+        "PF003->T2:V+",
+        "PF007->A2:X1.1",
+        "PF009->A3:X1.1",
+        "PF011->A4:X1.1"
+      ],
+      "12V-": [
+        "PF004->T2:V-",
+        "PF008->A2:X1.2",
+        "PF010->A3:X1.2",
+        "PF012->A4:X1.2"
+      ],
+      "24VS-": [
+        "PF902->SR1:2",
+        "PF905->KM1:A2",
+        "PF915->K1P:A2",
+        "PF916->K1N:A2",
+        "PF923->K2P:A2",
+        "PF924->K2N:A2"
+      ],
+      "24VSE-": [
+        "PF904->SR1:4",
+        "PF934->KB1P:A2",
+        "PF935->KB1N:A2",
+        "PF936->KB1R:A2"
+      ]
+    },
+    "notes": [],
+    "auxFeed": {
+      "T1:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T1:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      },
+      "T2:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T2:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      }
+    },
+    "precharge": [
+      {
+        "cluster": 1,
+        "prechargeFrom": [
+          "FB1:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B1.B+"
+        ],
+        "bypassesFuse": false
+      }
+    ],
+    "safety": [
+      "SAF-ESTOP :: SB1:12 -> A1:X4.1 [SAF]",
+      "SAF-DOOR :: SQ1:12 -> A1:X4.2 [SAF]",
+      "SAF-ESTOP-DOOR :: SB1:12 -> SQ1:11 [SAF]",
+      "SAF-DOOR-SR1 :: SQ1:12 -> SR1:A1 [SAF]",
+      "24V+ :: SB1:11 -> PF023:1 [AUX]"
+    ],
+    "safetySeries": true,
+    "railBond": {
+      "24V-": 24,
+      "12V-": 4,
+      "bonded": true
+    },
+    "gunPins": [
+      "DC+",
+      "DC-",
+      "PE",
+      "S+",
+      "S-",
+      "CC1",
+      "CC2"
+    ],
+    "lockReturn": {
+      "yvVminusNode": "PF012:1",
+      "t1VminusNode": "PF012:1",
+      "t2VminusNode": "PF012:1",
+      "bonded24minus12minus": true,
+      "yvVplusDrivenBy": [
+        "XR018B:1"
+      ]
+    },
+    "gunChain": [
+      "DC-G1-FU :: WB2:G1.DC+ -> FU2:1",
+      "DC-G1-FU-KP :: FU2:2 -> K1P:1",
+      "DC-G1-KP-GUN :: K1P:2 -> XS1:DC+",
+      "DC-G1-KN :: WB2:G1.DC- -> K1N:1",
+      "DC-G1-KN-GUN :: K1N:2 -> XS1:DC-"
+    ]
+  },
+  "cl3": {
+    "scenario": "cl3",
+    "ms": 8,
+    "devices": 247,
+    "nets": 345,
+    "modCount": 6,
+    "modShown": 4,
+    "missingDev": [],
+    "missingPin": [],
+    "dupPinUse": [
+      "QS1:2 x2 :: N002(AC,AC-QS-QF-L1) | N037(AC,AC-EMC-L1)",
+      "QF1:2 x2 :: N003(AC,AC-QF-RCM-L1) | N033(AC,AC-AUX-TAKE-L)",
+      "QS1:4 x2 :: N010(AC,AC-QS-QF-L2) | N038(AC,AC-EMC-L2)",
+      "QS1:6 x2 :: N018(AC,AC-QS-QF-L3) | N039(AC,AC-EMC-L3)",
+      "QS1:8 x2 :: N026(AC,AC-QS-QF-N) | N040(AC,AC-EMC-N)",
+      "QF1:8 x2 :: N027(AC,AC-QF-RCM-N) | N034(AC,AC-AUX-TAKE-N)",
+      "K1P:1 x2 :: N087(DC,DC-G1-FU-KP) | N092(DC,DET-G1-KP-IN)",
+      "K1P:2 x3 :: N088(DC,DC-G1-KP-GUN) | N093(DC,DET-G1-KP-OUT) | N096(DC,DET-G1-SC-P)",
+      "K1N:1 x2 :: N089(DC,DC-G1-KN) | N094(DC,DET-G1-KN-IN)",
+      "K1N:2 x3 :: N090(DC,DC-G1-KN-GUN) | N095(DC,DET-G1-KN-OUT) | N097(DC,DET-G1-SC-N)",
+      "K2P:1 x2 :: N099(DC,DC-G2-FU-KP) | N104(DC,DET-G2-KP-IN)",
+      "K2P:2 x3 :: N100(DC,DC-G2-KP-GUN) | N105(DC,DET-G2-KP-OUT) | N108(DC,DET-G2-SC-P)",
+      "K2N:1 x2 :: N101(DC,DC-G2-KN) | N106(DC,DET-G2-KN-IN)",
+      "K2N:2 x3 :: N102(DC,DC-G2-KN-GUN) | N107(DC,DET-G2-KN-OUT) | N109(DC,DET-G2-SC-N)",
+      "FB1:1 x2 :: N111(ESS,ESS-B1-KP) | N113(ESS,ESS-B1-PRE-IN)",
+      "FB2:1 x2 :: N119(ESS,ESS-B2-KP) | N121(ESS,ESS-B2-PRE-IN)",
+      "FB3:1 x2 :: N127(ESS,ESS-B3-KP) | N129(ESS,ESS-B3-PRE-IN)",
+      "T1:V- x2 :: N155(AUX,0V-BOND) | N140F(AUX,24V-)",
+      "T2:V- x2 :: N155(AUX,0V-BOND) | N142F(AUX,12V-)",
+      "SB1:12 x2 :: N173(SAF,SAF-ESTOP) | N176(SAF,SAF-ESTOP-DOOR)",
+      "SQ1:12 x2 :: N174(SAF,SAF-DOOR) | N177(SAF,SAF-DOOR-SR1)",
+      "A1:X2.3 x2 :: N182(COMM,COMM-A5-A1-H) | N294(COMM,COMM-M9-H/1)",
+      "A1:X2.4 x2 :: N183(COMM,COMM-A5-A1-L) | N296(COMM,COMM-M9-L/1)",
+      "QF3:2 x2 :: N210(AC,AC-T1-L/1) | N214(AC,AC-T2-L/1)",
+      "QF3:4 x2 :: N212(AC,AC-T1-N/1) | N216(AC,AC-T2-N/1)",
+      "A5:Y1 x3 :: N276(CTL,CTL-KB1P/1) | N282(CTL,CTL-KB2P/1) | N288(CTL,CTL-KB3P/1)",
+      "A5:Y2 x3 :: N278(CTL,CTL-KB1N/1) | N284(CTL,CTL-KB2N/1) | N290(CTL,CTL-KB3N/1)",
+      "A5:Y3 x3 :: N280(CTL,CTL-KB1R/1) | N286(CTL,CTL-KB2R/1) | N292(CTL,CTL-KB3R/1)"
+    ],
+    "dangling": [],
+    "domainMismatch": [
+      "N177 SAF-DOOR-SR1 SR1:A1 pin.k=CTL net.cls=SAF",
+      "N175F 24V+ SB1:11 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-NX9 24V- SR1:1 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-SAFEX9 24VS- SR1:2 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-NX9 24V- SR1:3 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-SAFEX9 24VSE- SR1:4 pin.k=SAF net.cls=AUX"
+    ],
+    "dupDevId": [],
+    "selfLoop": [],
+    "dupNetName": [
+      "24V+x22",
+      "24V-x26",
+      "12V+x4",
+      "12V-x4",
+      "RS485A/1x3",
+      "RS485B/1x3",
+      "CANH1/1x4",
+      "CANL1/1x4",
+      "INCANH/1x3",
+      "INCANL/1x3",
+      "24VS-x6",
+      "24VSE-x10"
+    ],
+    "rails": {
+      "24V+": [
+        "PF001->T1:V+",
+        "PF005->A1:X1.1",
+        "PF013->HL1:X1",
+        "PF015->MF1:U",
+        "PF017->A5:X1.1",
+        "PF019->CG1:V+",
+        "PF021->CG2:V+",
+        "PF023->SB1:11",
+        "PF907->TA1:24V+",
+        "PF909->RI1:24V+",
+        "PF911->RCM1:24V+",
+        "PF913->PEC1:V+",
+        "PF919->KF1:V+",
+        "PF921->SC1:V+",
+        "PF927->KF2:V+",
+        "PF929->SC2:V+",
+        "PF931->GB1:24V+",
+        "PF933->GB1:HEAT",
+        "PF937->GB2:24V+",
+        "PF939->GB2:HEAT",
+        "PF943->GB3:24V+",
+        "PF945->GB3:HEAT"
+      ],
+      "24V-": [
+        "PF002->T1:V-",
+        "PF006->A1:X1.2",
+        "PF014->HL1:X2",
+        "PF016->MF1:V",
+        "PF018->A5:X1.2",
+        "PF020->CG1:V-",
+        "PF022->CG2:V-",
+        "PF024->SR1:A2",
+        "PF901->SR1:1",
+        "PF903->SR1:3",
+        "PF906->K0:A2",
+        "PF908->TA1:GND",
+        "PF910->RI1:24V-",
+        "PF912->RCM1:24V-",
+        "PF914->PEC1:V-",
+        "PF917->YV1:V-",
+        "PF918->YV1:FB2",
+        "PF920->KF1:V-",
+        "PF922->SC1:V-",
+        "PF925->YV2:V-",
+        "PF926->YV2:FB2",
+        "PF928->KF2:V-",
+        "PF930->SC2:V-",
+        "PF932->GB1:24V-",
+        "PF938->GB2:24V-",
+        "PF944->GB3:24V-"
+      ],
+      "12V+": [
+        "PF003->T2:V+",
+        "PF007->A2:X1.1",
+        "PF009->A3:X1.1",
+        "PF011->A4:X1.1"
+      ],
+      "12V-": [
+        "PF004->T2:V-",
+        "PF008->A2:X1.2",
+        "PF010->A3:X1.2",
+        "PF012->A4:X1.2"
+      ],
+      "24VS-": [
+        "PF902->SR1:2",
+        "PF905->KM1:A2",
+        "PF915->K1P:A2",
+        "PF916->K1N:A2",
+        "PF923->K2P:A2",
+        "PF924->K2N:A2"
+      ],
+      "24VSE-": [
+        "PF904->SR1:4",
+        "PF934->KB1P:A2",
+        "PF935->KB1N:A2",
+        "PF936->KB1R:A2",
+        "PF940->KB2P:A2",
+        "PF941->KB2N:A2",
+        "PF942->KB2R:A2",
+        "PF946->KB3P:A2",
+        "PF947->KB3N:A2",
+        "PF948->KB3R:A2"
+      ]
+    },
+    "notes": [],
+    "auxFeed": {
+      "T1:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T1:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      },
+      "T2:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T2:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      }
+    },
+    "precharge": [
+      {
+        "cluster": 1,
+        "prechargeFrom": [
+          "FB1:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B1.B+"
+        ],
+        "bypassesFuse": false
+      },
+      {
+        "cluster": 2,
+        "prechargeFrom": [
+          "FB2:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B2.B+"
+        ],
+        "bypassesFuse": false
+      },
+      {
+        "cluster": 3,
+        "prechargeFrom": [
+          "FB3:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B3.B+"
+        ],
+        "bypassesFuse": false
+      }
+    ],
+    "safety": [
+      "SAF-ESTOP :: SB1:12 -> A1:X4.1 [SAF]",
+      "SAF-DOOR :: SQ1:12 -> A1:X4.2 [SAF]",
+      "SAF-ESTOP-DOOR :: SB1:12 -> SQ1:11 [SAF]",
+      "SAF-DOOR-SR1 :: SQ1:12 -> SR1:A1 [SAF]",
+      "24V+ :: SB1:11 -> PF023:1 [AUX]"
+    ],
+    "safetySeries": true,
+    "railBond": {
+      "24V-": 26,
+      "12V-": 4,
+      "bonded": true
+    },
+    "gunPins": [
+      "DC+",
+      "DC-",
+      "PE",
+      "S+",
+      "S-",
+      "CC1",
+      "CC2"
+    ],
+    "lockReturn": {
+      "yvVminusNode": "PF012:1",
+      "t1VminusNode": "PF012:1",
+      "t2VminusNode": "PF012:1",
+      "bonded24minus12minus": true,
+      "yvVplusDrivenBy": [
+        "XR020B:1"
+      ]
+    },
+    "gunChain": [
+      "DC-G1-FU :: WB2:G1.DC+ -> FU2:1",
+      "DC-G1-FU-KP :: FU2:2 -> K1P:1",
+      "DC-G1-KP-GUN :: K1P:2 -> XS1:DC+",
+      "DC-G1-KN :: WB2:G1.DC- -> K1N:1",
+      "DC-G1-KN-GUN :: K1N:2 -> XS1:DC-"
+    ]
+  },
+  "noess": {
+    "scenario": "noess",
+    "ms": 4,
+    "devices": 180,
+    "nets": 264,
+    "modCount": 6,
+    "modShown": 4,
+    "missingDev": [],
+    "missingPin": [],
+    "dupPinUse": [
+      "QS1:2 x2 :: N002(AC,AC-QS-QF-L1) | N037(AC,AC-EMC-L1)",
+      "QF1:2 x2 :: N003(AC,AC-QF-RCM-L1) | N033(AC,AC-AUX-TAKE-L)",
+      "QS1:4 x2 :: N010(AC,AC-QS-QF-L2) | N038(AC,AC-EMC-L2)",
+      "QS1:6 x2 :: N018(AC,AC-QS-QF-L3) | N039(AC,AC-EMC-L3)",
+      "QS1:8 x2 :: N026(AC,AC-QS-QF-N) | N040(AC,AC-EMC-N)",
+      "QF1:8 x2 :: N027(AC,AC-QF-RCM-N) | N034(AC,AC-AUX-TAKE-N)",
+      "K1P:1 x2 :: N087(DC,DC-G1-FU-KP) | N092(DC,DET-G1-KP-IN)",
+      "K1P:2 x3 :: N088(DC,DC-G1-KP-GUN) | N093(DC,DET-G1-KP-OUT) | N096(DC,DET-G1-SC-P)",
+      "K1N:1 x2 :: N089(DC,DC-G1-KN) | N094(DC,DET-G1-KN-IN)",
+      "K1N:2 x3 :: N090(DC,DC-G1-KN-GUN) | N095(DC,DET-G1-KN-OUT) | N097(DC,DET-G1-SC-N)",
+      "K2P:1 x2 :: N099(DC,DC-G2-FU-KP) | N104(DC,DET-G2-KP-IN)",
+      "K2P:2 x3 :: N100(DC,DC-G2-KP-GUN) | N105(DC,DET-G2-KP-OUT) | N108(DC,DET-G2-SC-P)",
+      "K2N:1 x2 :: N101(DC,DC-G2-KN) | N106(DC,DET-G2-KN-IN)",
+      "K2N:2 x3 :: N102(DC,DC-G2-KN-GUN) | N107(DC,DET-G2-KN-OUT) | N109(DC,DET-G2-SC-N)",
+      "T1:V- x2 :: N126(AUX,0V-BOND) | N111F(AUX,24V-)",
+      "T2:V- x2 :: N126(AUX,0V-BOND) | N113F(AUX,12V-)",
+      "SB1:12 x2 :: N142(SAF,SAF-ESTOP) | N145(SAF,SAF-ESTOP-DOOR)",
+      "SQ1:12 x2 :: N143(SAF,SAF-DOOR) | N146(SAF,SAF-DOOR-SR1)",
+      "QF3:2 x2 :: N169(AC,AC-T1-L/1) | N173(AC,AC-T2-L/1)",
+      "QF3:4 x2 :: N171(AC,AC-T1-N/1) | N175(AC,AC-T2-N/1)"
+    ],
+    "dangling": [],
+    "domainMismatch": [
+      "N146 SAF-DOOR-SR1 SR1:A1 pin.k=CTL net.cls=SAF",
+      "N144F 24V+ SB1:11 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-NX9 24V- SR1:1 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-SAFEX9 24VS- SR1:2 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-NX9 24V- SR1:3 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-SAFEX9 24VSE- SR1:4 pin.k=SAF net.cls=AUX"
+    ],
+    "dupDevId": [],
+    "selfLoop": [],
+    "dupNetName": [
+      "24V+x15",
+      "24V-x22",
+      "12V+x4",
+      "12V-x4",
+      "RS485A/1x3",
+      "RS485B/1x3",
+      "CANH1/1x4",
+      "CANL1/1x4",
+      "24VS-x6"
+    ],
+    "rails": {
+      "24V+": [
+        "PF001->T1:V+",
+        "PF005->A1:X1.1",
+        "PF013->HL1:X1",
+        "PF015->MF1:U",
+        "PF017->CG1:V+",
+        "PF019->CG2:V+",
+        "PF021->SB1:11",
+        "PF907->TA1:24V+",
+        "PF909->RI1:24V+",
+        "PF911->RCM1:24V+",
+        "PF913->PEC1:V+",
+        "PF919->KF1:V+",
+        "PF921->SC1:V+",
+        "PF927->KF2:V+",
+        "PF929->SC2:V+"
+      ],
+      "24V-": [
+        "PF002->T1:V-",
+        "PF006->A1:X1.2",
+        "PF014->HL1:X2",
+        "PF016->MF1:V",
+        "PF018->CG1:V-",
+        "PF020->CG2:V-",
+        "PF022->SR1:A2",
+        "PF901->SR1:1",
+        "PF903->SR1:3",
+        "PF906->K0:A2",
+        "PF908->TA1:GND",
+        "PF910->RI1:24V-",
+        "PF912->RCM1:24V-",
+        "PF914->PEC1:V-",
+        "PF917->YV1:V-",
+        "PF918->YV1:FB2",
+        "PF920->KF1:V-",
+        "PF922->SC1:V-",
+        "PF925->YV2:V-",
+        "PF926->YV2:FB2",
+        "PF928->KF2:V-",
+        "PF930->SC2:V-"
+      ],
+      "12V+": [
+        "PF003->T2:V+",
+        "PF007->A2:X1.1",
+        "PF009->A3:X1.1",
+        "PF011->A4:X1.1"
+      ],
+      "12V-": [
+        "PF004->T2:V-",
+        "PF008->A2:X1.2",
+        "PF010->A3:X1.2",
+        "PF012->A4:X1.2"
+      ],
+      "24VS-": [
+        "PF902->SR1:2",
+        "PF905->KM1:A2",
+        "PF915->K1P:A2",
+        "PF916->K1N:A2",
+        "PF923->K2P:A2",
+        "PF924->K2N:A2"
+      ],
+      "24VSE-": [
+        "PF904->SR1:4"
+      ]
+    },
+    "notes": [],
+    "auxFeed": {
+      "T1:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T1:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      },
+      "T2:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T2:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      }
+    },
+    "precharge": [],
+    "safety": [
+      "SAF-ESTOP :: SB1:12 -> A1:X4.1 [SAF]",
+      "SAF-DOOR :: SQ1:12 -> A1:X4.2 [SAF]",
+      "SAF-ESTOP-DOOR :: SB1:12 -> SQ1:11 [SAF]",
+      "SAF-DOOR-SR1 :: SQ1:12 -> SR1:A1 [SAF]",
+      "24V+ :: SB1:11 -> PF021:1 [AUX]"
+    ],
+    "safetySeries": true,
+    "railBond": {
+      "24V-": 22,
+      "12V-": 4,
+      "bonded": true
+    },
+    "gunPins": [
+      "DC+",
+      "DC-",
+      "PE",
+      "S+",
+      "S-",
+      "CC1",
+      "CC2"
+    ],
+    "lockReturn": {
+      "yvVminusNode": "PF012:1",
+      "t1VminusNode": "PF012:1",
+      "t2VminusNode": "PF012:1",
+      "bonded24minus12minus": true,
+      "yvVplusDrivenBy": [
+        "XR018B:1"
+      ]
+    },
+    "gunChain": [
+      "DC-G1-FU :: WB2:G1.DC+ -> FU2:1",
+      "DC-G1-FU-KP :: FU2:2 -> K1P:1",
+      "DC-G1-KP-GUN :: K1P:2 -> XS1:DC+",
+      "DC-G1-KN :: WB2:G1.DC- -> K1N:1",
+      "DC-G1-KN-GUN :: K1N:2 -> XS1:DC-"
+    ]
+  },
+  "accoup": {
+    "scenario": "accoup",
+    "ms": 5,
+    "devices": 229,
+    "nets": 325,
+    "modCount": 6,
+    "modShown": 4,
+    "missingDev": [],
+    "missingPin": [],
+    "dupPinUse": [
+      "QS1:2 x2 :: N002(AC,AC-QS-QF-L1) | N037(AC,AC-EMC-L1)",
+      "QF1:2 x2 :: N003(AC,AC-QF-RCM-L1) | N033(AC,AC-AUX-TAKE-L)",
+      "QS1:4 x2 :: N010(AC,AC-QS-QF-L2) | N038(AC,AC-EMC-L2)",
+      "QS1:6 x2 :: N018(AC,AC-QS-QF-L3) | N039(AC,AC-EMC-L3)",
+      "QS1:8 x2 :: N026(AC,AC-QS-QF-N) | N040(AC,AC-EMC-N)",
+      "QF1:8 x2 :: N027(AC,AC-QF-RCM-N) | N034(AC,AC-AUX-TAKE-N)",
+      "K1P:1 x2 :: N087(DC,DC-G1-FU-KP) | N092(DC,DET-G1-KP-IN)",
+      "K1P:2 x3 :: N088(DC,DC-G1-KP-GUN) | N093(DC,DET-G1-KP-OUT) | N096(DC,DET-G1-SC-P)",
+      "K1N:1 x2 :: N089(DC,DC-G1-KN) | N094(DC,DET-G1-KN-IN)",
+      "K1N:2 x3 :: N090(DC,DC-G1-KN-GUN) | N095(DC,DET-G1-KN-OUT) | N097(DC,DET-G1-SC-N)",
+      "K2P:1 x2 :: N099(DC,DC-G2-FU-KP) | N104(DC,DET-G2-KP-IN)",
+      "K2P:2 x3 :: N100(DC,DC-G2-KP-GUN) | N105(DC,DET-G2-KP-OUT) | N108(DC,DET-G2-SC-P)",
+      "K2N:1 x2 :: N101(DC,DC-G2-KN) | N106(DC,DET-G2-KN-IN)",
+      "K2N:2 x3 :: N102(DC,DC-G2-KN-GUN) | N107(DC,DET-G2-KN-OUT) | N109(DC,DET-G2-SC-N)",
+      "FB1:1 x2 :: N111(ESS,ESS-B1-KP) | N113(ESS,ESS-B1-PRE-IN)",
+      "FB2:1 x2 :: N119(ESS,ESS-B2-KP) | N121(ESS,ESS-B2-PRE-IN)",
+      "T1:V- x2 :: N149(AUX,0V-BOND) | N134F(AUX,24V-)",
+      "T2:V- x2 :: N149(AUX,0V-BOND) | N136F(AUX,12V-)",
+      "SB1:12 x2 :: N167(SAF,SAF-ESTOP) | N170(SAF,SAF-ESTOP-DOOR)",
+      "SQ1:12 x2 :: N168(SAF,SAF-DOOR) | N171(SAF,SAF-DOOR-SR1)",
+      "A1:X2.3 x2 :: N176(COMM,COMM-A5-A1-H) | N280(COMM,COMM-M9-H/1)",
+      "A1:X2.4 x2 :: N177(COMM,COMM-A5-A1-L) | N282(COMM,COMM-M9-L/1)",
+      "QF3:2 x2 :: N202(AC,AC-T1-L/1) | N206(AC,AC-T2-L/1)",
+      "QF3:4 x2 :: N204(AC,AC-T1-N/1) | N208(AC,AC-T2-N/1)",
+      "A5:Y1 x2 :: N268(CTL,CTL-KB1P/1) | N274(CTL,CTL-KB2P/1)",
+      "A5:Y2 x2 :: N270(CTL,CTL-KB1N/1) | N276(CTL,CTL-KB2N/1)",
+      "A5:Y3 x2 :: N272(CTL,CTL-KB1R/1) | N278(CTL,CTL-KB2R/1)"
+    ],
+    "dangling": [],
+    "domainMismatch": [
+      "N171 SAF-DOOR-SR1 SR1:A1 pin.k=CTL net.cls=SAF",
+      "N169F 24V+ SB1:11 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-NX9 24V- SR1:1 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-SAFEX9 24VS- SR1:2 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-NX9 24V- SR1:3 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-SAFEX9 24VSE- SR1:4 pin.k=SAF net.cls=AUX"
+    ],
+    "dupDevId": [],
+    "selfLoop": [],
+    "dupNetName": [
+      "24V+x20",
+      "24V-x25",
+      "12V+x4",
+      "12V-x4",
+      "RS485A/1x3",
+      "RS485B/1x3",
+      "CANH1/1x4",
+      "CANL1/1x4",
+      "INCANH/1x2",
+      "INCANL/1x2",
+      "24VS-x6",
+      "24VSE-x7"
+    ],
+    "rails": {
+      "24V+": [
+        "PF001->T1:V+",
+        "PF005->A1:X1.1",
+        "PF013->HL1:X1",
+        "PF015->MF1:U",
+        "PF017->A5:X1.1",
+        "PF019->CG1:V+",
+        "PF021->CG2:V+",
+        "PF023->SB1:11",
+        "PF907->TA1:24V+",
+        "PF909->RI1:24V+",
+        "PF911->RCM1:24V+",
+        "PF913->PEC1:V+",
+        "PF919->KF1:V+",
+        "PF921->SC1:V+",
+        "PF927->KF2:V+",
+        "PF929->SC2:V+",
+        "PF931->GB1:24V+",
+        "PF933->GB1:HEAT",
+        "PF937->GB2:24V+",
+        "PF939->GB2:HEAT"
+      ],
+      "24V-": [
+        "PF002->T1:V-",
+        "PF006->A1:X1.2",
+        "PF014->HL1:X2",
+        "PF016->MF1:V",
+        "PF018->A5:X1.2",
+        "PF020->CG1:V-",
+        "PF022->CG2:V-",
+        "PF024->SR1:A2",
+        "PF901->SR1:1",
+        "PF903->SR1:3",
+        "PF906->K0:A2",
+        "PF908->TA1:GND",
+        "PF910->RI1:24V-",
+        "PF912->RCM1:24V-",
+        "PF914->PEC1:V-",
+        "PF917->YV1:V-",
+        "PF918->YV1:FB2",
+        "PF920->KF1:V-",
+        "PF922->SC1:V-",
+        "PF925->YV2:V-",
+        "PF926->YV2:FB2",
+        "PF928->KF2:V-",
+        "PF930->SC2:V-",
+        "PF932->GB1:24V-",
+        "PF938->GB2:24V-"
+      ],
+      "12V+": [
+        "PF003->T2:V+",
+        "PF007->A2:X1.1",
+        "PF009->A3:X1.1",
+        "PF011->A4:X1.1"
+      ],
+      "12V-": [
+        "PF004->T2:V-",
+        "PF008->A2:X1.2",
+        "PF010->A3:X1.2",
+        "PF012->A4:X1.2"
+      ],
+      "24VS-": [
+        "PF902->SR1:2",
+        "PF905->KM1:A2",
+        "PF915->K1P:A2",
+        "PF916->K1N:A2",
+        "PF923->K2P:A2",
+        "PF924->K2N:A2"
+      ],
+      "24VSE-": [
+        "PF904->SR1:4",
+        "PF934->KB1P:A2",
+        "PF935->KB1N:A2",
+        "PF936->KB1R:A2",
+        "PF940->KB2P:A2",
+        "PF941->KB2N:A2",
+        "PF942->KB2R:A2"
+      ]
+    },
+    "notes": [],
+    "auxFeed": {
+      "T1:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T1:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      },
+      "T2:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T2:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      }
+    },
+    "precharge": [
+      {
+        "cluster": 1,
+        "prechargeFrom": [
+          "FB1:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B1.B+"
+        ],
+        "bypassesFuse": false
+      },
+      {
+        "cluster": 2,
+        "prechargeFrom": [
+          "FB2:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B2.B+"
+        ],
+        "bypassesFuse": false
+      }
+    ],
+    "safety": [
+      "SAF-ESTOP :: SB1:12 -> A1:X4.1 [SAF]",
+      "SAF-DOOR :: SQ1:12 -> A1:X4.2 [SAF]",
+      "SAF-ESTOP-DOOR :: SB1:12 -> SQ1:11 [SAF]",
+      "SAF-DOOR-SR1 :: SQ1:12 -> SR1:A1 [SAF]",
+      "24V+ :: SB1:11 -> PF023:1 [AUX]"
+    ],
+    "safetySeries": true,
+    "railBond": {
+      "24V-": 25,
+      "12V-": 4,
+      "bonded": true
+    },
+    "gunPins": [
+      "DC+",
+      "DC-",
+      "PE",
+      "S+",
+      "S-",
+      "CC1",
+      "CC2"
+    ],
+    "lockReturn": {
+      "yvVminusNode": "PF012:1",
+      "t1VminusNode": "PF012:1",
+      "t2VminusNode": "PF012:1",
+      "bonded24minus12minus": true,
+      "yvVplusDrivenBy": [
+        "XR020B:1"
+      ]
+    },
+    "gunChain": [
+      "DC-G1-FU :: WB2:G1.DC+ -> FU2:1",
+      "DC-G1-FU-KP :: FU2:2 -> K1P:1",
+      "DC-G1-KP-GUN :: K1P:2 -> XS1:DC+",
+      "DC-G1-KN :: WB2:G1.DC- -> K1N:1",
+      "DC-G1-KN-GUN :: K1N:2 -> XS1:DC-"
+    ]
+  },
+  "ccs2": {
+    "scenario": "ccs2",
+    "ms": 5,
+    "devices": 221,
+    "nets": 313,
+    "modCount": 6,
+    "modShown": 4,
+    "missingDev": [],
+    "missingPin": [],
+    "dupPinUse": [
+      "QS1:2 x2 :: N002(AC,AC-QS-QF-L1) | N037(AC,AC-EMC-L1)",
+      "QF1:2 x2 :: N003(AC,AC-QF-RCM-L1) | N033(AC,AC-AUX-TAKE-L)",
+      "QS1:4 x2 :: N010(AC,AC-QS-QF-L2) | N038(AC,AC-EMC-L2)",
+      "QS1:6 x2 :: N018(AC,AC-QS-QF-L3) | N039(AC,AC-EMC-L3)",
+      "QS1:8 x2 :: N026(AC,AC-QS-QF-N) | N040(AC,AC-EMC-N)",
+      "QF1:8 x2 :: N027(AC,AC-QF-RCM-N) | N034(AC,AC-AUX-TAKE-N)",
+      "K1P:1 x2 :: N087(DC,DC-G1-FU-KP) | N092(DC,DET-G1-KP-IN)",
+      "K1P:2 x3 :: N088(DC,DC-G1-KP-GUN) | N093(DC,DET-G1-KP-OUT) | N096(DC,DET-G1-SC-P)",
+      "K1N:1 x2 :: N089(DC,DC-G1-KN) | N094(DC,DET-G1-KN-IN)",
+      "K1N:2 x3 :: N090(DC,DC-G1-KN-GUN) | N095(DC,DET-G1-KN-OUT) | N097(DC,DET-G1-SC-N)",
+      "K2P:1 x2 :: N099(DC,DC-G2-FU-KP) | N104(DC,DET-G2-KP-IN)",
+      "K2P:2 x3 :: N100(DC,DC-G2-KP-GUN) | N105(DC,DET-G2-KP-OUT) | N108(DC,DET-G2-SC-P)",
+      "K2N:1 x2 :: N101(DC,DC-G2-KN) | N106(DC,DET-G2-KN-IN)",
+      "K2N:2 x3 :: N102(DC,DC-G2-KN-GUN) | N107(DC,DET-G2-KN-OUT) | N109(DC,DET-G2-SC-N)",
+      "FB1:1 x2 :: N111(ESS,ESS-B1-KP) | N113(ESS,ESS-B1-PRE-IN)",
+      "FB2:1 x2 :: N119(ESS,ESS-B2-KP) | N121(ESS,ESS-B2-PRE-IN)",
+      "T1:V- x2 :: N147(AUX,0V-BOND) | N132F(AUX,24V-)",
+      "T2:V- x2 :: N147(AUX,0V-BOND) | N134F(AUX,12V-)",
+      "SB1:12 x2 :: N163(SAF,SAF-ESTOP) | N166(SAF,SAF-ESTOP-DOOR)",
+      "SQ1:12 x2 :: N164(SAF,SAF-DOOR) | N167(SAF,SAF-DOOR-SR1)",
+      "A1:X2.3 x2 :: N172(COMM,COMM-A5-A1-H) | N268(COMM,COMM-M9-H/1)",
+      "A1:X2.4 x2 :: N173(COMM,COMM-A5-A1-L) | N270(COMM,COMM-M9-L/1)",
+      "QF3:2 x2 :: N198(AC,AC-T1-L/1) | N202(AC,AC-T2-L/1)",
+      "QF3:4 x2 :: N200(AC,AC-T1-N/1) | N204(AC,AC-T2-N/1)",
+      "A5:Y1 x2 :: N256(CTL,CTL-KB1P/1) | N262(CTL,CTL-KB2P/1)",
+      "A5:Y2 x2 :: N258(CTL,CTL-KB1N/1) | N264(CTL,CTL-KB2N/1)",
+      "A5:Y3 x2 :: N260(CTL,CTL-KB1R/1) | N266(CTL,CTL-KB2R/1)"
+    ],
+    "dangling": [],
+    "domainMismatch": [
+      "N167 SAF-DOOR-SR1 SR1:A1 pin.k=CTL net.cls=SAF",
+      "N165F 24V+ SB1:11 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-NX9 24V- SR1:1 pin.k=SAF net.cls=AUX",
+      "AUX-SR1-SAFEX9 24VS- SR1:2 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-NX9 24V- SR1:3 pin.k=SAF net.cls=AUX",
+      "AUX-SR1E-SAFEX9 24VSE- SR1:4 pin.k=SAF net.cls=AUX"
+    ],
+    "dupDevId": [],
+    "selfLoop": [],
+    "dupNetName": [
+      "24V+x20",
+      "24V-x25",
+      "12V+x4",
+      "12V-x4",
+      "RS485A/1x3",
+      "RS485B/1x3",
+      "CANH1/1x4",
+      "CANL1/1x4",
+      "INCANH/1x2",
+      "INCANL/1x2",
+      "24VS-x6",
+      "24VSE-x7"
+    ],
+    "rails": {
+      "24V+": [
+        "PF001->T1:V+",
+        "PF005->A1:X1.1",
+        "PF013->HL1:X1",
+        "PF015->MF1:U",
+        "PF017->A5:X1.1",
+        "PF019->CG1:V+",
+        "PF021->CG2:V+",
+        "PF023->SB1:11",
+        "PF907->TA1:24V+",
+        "PF909->RI1:24V+",
+        "PF911->RCM1:24V+",
+        "PF913->PEC1:V+",
+        "PF919->KF1:V+",
+        "PF921->SC1:V+",
+        "PF927->KF2:V+",
+        "PF929->SC2:V+",
+        "PF931->GB1:24V+",
+        "PF933->GB1:HEAT",
+        "PF937->GB2:24V+",
+        "PF939->GB2:HEAT"
+      ],
+      "24V-": [
+        "PF002->T1:V-",
+        "PF006->A1:X1.2",
+        "PF014->HL1:X2",
+        "PF016->MF1:V",
+        "PF018->A5:X1.2",
+        "PF020->CG1:V-",
+        "PF022->CG2:V-",
+        "PF024->SR1:A2",
+        "PF901->SR1:1",
+        "PF903->SR1:3",
+        "PF906->K0:A2",
+        "PF908->TA1:GND",
+        "PF910->RI1:24V-",
+        "PF912->RCM1:24V-",
+        "PF914->PEC1:V-",
+        "PF917->YV1:V-",
+        "PF918->YV1:FB2",
+        "PF920->KF1:V-",
+        "PF922->SC1:V-",
+        "PF925->YV2:V-",
+        "PF926->YV2:FB2",
+        "PF928->KF2:V-",
+        "PF930->SC2:V-",
+        "PF932->GB1:24V-",
+        "PF938->GB2:24V-"
+      ],
+      "12V+": [
+        "PF003->T2:V+",
+        "PF007->A2:X1.1",
+        "PF009->A3:X1.1",
+        "PF011->A4:X1.1"
+      ],
+      "12V-": [
+        "PF004->T2:V-",
+        "PF008->A2:X1.2",
+        "PF010->A3:X1.2",
+        "PF012->A4:X1.2"
+      ],
+      "24VS-": [
+        "PF902->SR1:2",
+        "PF905->KM1:A2",
+        "PF915->K1P:A2",
+        "PF916->K1N:A2",
+        "PF923->K2P:A2",
+        "PF924->K2N:A2"
+      ],
+      "24VSE-": [
+        "PF904->SR1:4",
+        "PF934->KB1P:A2",
+        "PF935->KB1N:A2",
+        "PF936->KB1R:A2",
+        "PF940->KB2P:A2",
+        "PF941->KB2N:A2",
+        "PF942->KB2R:A2"
+      ]
+    },
+    "notes": [],
+    "auxFeed": {
+      "T1:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T1:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      },
+      "T2:L": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:L",
+          "T2:L"
+        ]
+      },
+      "T2:N": {
+        "reachesXT1": false,
+        "reachesKM1line": false,
+        "members": [
+          "T1:N",
+          "T2:N"
+        ]
+      }
+    },
+    "precharge": [
+      {
+        "cluster": 1,
+        "prechargeFrom": [
+          "FB1:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B1.B+"
+        ],
+        "bypassesFuse": false
+      },
+      {
+        "cluster": 2,
+        "prechargeFrom": [
+          "FB2:1"
+        ],
+        "mainContactorBusSide": [
+          "WB3:B2.B+"
+        ],
+        "bypassesFuse": false
+      }
+    ],
+    "safety": [
+      "SAF-ESTOP :: SB1:12 -> A1:X4.1 [SAF]",
+      "SAF-DOOR :: SQ1:12 -> A1:X4.2 [SAF]",
+      "SAF-ESTOP-DOOR :: SB1:12 -> SQ1:11 [SAF]",
+      "SAF-DOOR-SR1 :: SQ1:12 -> SR1:A1 [SAF]",
+      "24V+ :: SB1:11 -> PF023:1 [AUX]"
+    ],
+    "safetySeries": true,
+    "railBond": {
+      "24V-": 25,
+      "12V-": 4,
+      "bonded": true
+    },
+    "gunPins": [
+      "DC+",
+      "DC-",
+      "PE",
+      "CP",
+      "PP"
+    ],
+    "lockReturn": {
+      "yvVminusNode": "PF012:1",
+      "t1VminusNode": "PF012:1",
+      "t2VminusNode": "PF012:1",
+      "bonded24minus12minus": true,
+      "yvVplusDrivenBy": [
+        "XR020B:1"
+      ]
+    },
+    "gunChain": [
+      "DC-G1-FU :: WB2:G1.DC+ -> FU2:1",
+      "DC-G1-FU-KP :: FU2:2 -> K1P:1",
+      "DC-G1-KP-GUN :: K1P:2 -> XS1:DC+",
+      "DC-G1-KN :: WB2:G1.DC- -> K1N:1",
+      "DC-G1-KN-GUN :: K1N:2 -> XS1:DC-"
+    ]
+  }
+}

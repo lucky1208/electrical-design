@@ -2058,7 +2058,7 @@ window.EVSE_GEO = (function () {
       if (driversByNet[k].length > 1) ercErrors.push('同一逻辑网络存在多个输出驱动：' + driversByNet[k].join(' / ') + '（' + k.split('|').slice(1).join('|') + '）');
     });
     noConnect.forEach(function (x) { ercErrors.push('NC 引脚仍接入网络：' + x); });
-    add('B', 'B05', '显式引脚类型 ERC（多驱动 / NC 接线）', ercErrors.length ? false : (typedPins ? true : null),
+    add('B', 'B06', '显式引脚类型 ERC（多驱动 / NC 接线）', ercErrors.length ? false : (typedPins ? true : null),
       ercErrors.length ? ercErrors.slice(0, 8).join('；') + (ercErrors.length > 8 ? ' …' : '')
         : (typedPins ? '已声明类型 ' + typedPins + '/' + ercPins + ' 个引脚；未声明 ' + unknownPins + ' 个保持 unknown，旧 in/out 未用于推断 ERC' : ercPins + ' 个引脚均未声明 ERC 类型，结果为 unknown'),
       ercErrors.length ? 'error' : (typedPins ? 'pass' : 'info'));
@@ -2089,7 +2089,7 @@ window.EVSE_GEO = (function () {
       } else if (e.status === 'assumption' && hasRatings) ratingAssumed.push(d.id);
       else ratingUnknown.push(d.id);
     });
-    add('B', 'B06', '器件额定值与来源证据绑定', ratingErrors.length ? false : (ratingUnknown.length || ratingAssumed.length ? null : true),
+    add('B', 'B07', '器件额定值与来源证据绑定', ratingErrors.length ? false : (ratingUnknown.length || ratingAssumed.length ? null : true),
       ratingErrors.length ? ratingErrors.slice(0, 8).join('；') + (ratingErrors.length > 8 ? ' …' : '')
         : ('真实器件 ' + ratingDevices.length + ' 个；来源核验 ' + ratingVerified + ' 个；假设 ' + ratingAssumed.length + ' 个；未知 ' + ratingUnknown.length + ' 个。假设和未知均不表示满足选型要求'),
       ratingErrors.length ? 'error' : (ratingUnknown.length || ratingAssumed.length ? 'info' : 'pass'));
@@ -2108,7 +2108,7 @@ window.EVSE_GEO = (function () {
         ((cls === 'DC' || cls === 'ESS') && (ka === 'AC' || kb === 'AC'));
       if (isACDC || classConflict) domainMismatch.push((n.name || n.id) + ': ' + n.a.d + '/' + ka + ' ↔ ' + n.b.d + '/' + kb + '（网类 ' + cls + '）');
     });
-    add('B', 'B07', '交流与直流高压域不直接跨接', domainMismatch.length === 0,
+    add('B', 'B08', '交流与直流高压域不直接跨接', domainMismatch.length === 0,
       domainMismatch.length ? domainMismatch.slice(0, 10).join('；') + (domainMismatch.length > 10 ? ' …' : '') : '未发现明确 AC↔DC/ESS 直接跨接；变换器隔离/耐压仍需额定值与资料核验', domainMismatch.length ? 'warn' : 'info');
 
     /* --- C 制图规范 --- */

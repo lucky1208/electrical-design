@@ -1,0 +1,23 @@
+const path = require('node:path');
+const fs = require('node:fs');
+const ROOT = path.join(__dirname, '..');
+global.window = global;
+['evse-core.js','evse-mwess-core.js','evse-starring-core.js','evse-vendor-kb.js','evse-source.js','evse-geo.js','evse-labelfix.js'].forEach(f => require(path.join(ROOT, f)));
+const d = window.EVSE_GEO.generate({ family: 'starring' });
+fs.writeFileSync(path.join(__dirname, '_starring_design.json'), JSON.stringify({ sheets: d.sheets, devices: d.devices.map(x=>({id:x.id,sheet:x.sheet,x:x.x,y:x.y,tag:x.tag,w:x.sym.w,h:x.sym.h,xref:!!x.xref})), nets: d.nets, wires: d.wires, hops: d.hops, audit: { grade: d.audit.grade, blocking: (d.audit.blocking||[]).map(b=>b.id), items: d.audit.items.filter(i=>i.ok===false).map(i=>({id:i.id,level:i.level,detail:i.detail})) } }));
+const byId = {}; d.devices.forEach(x => byId[x.id] = x);
+const unrouted = d.nets.filter(n => n.err);
+console.log('unrouted=' + unrouted.length);
+const bySheet = {};
+unrouted.forEach(n => { const s = byId[n.a.d] ? byId[n.a.d].sheet : '?'; bySheet[s] = (bySheet[s]||0)+1; });
+console.log('by sheet:', JSON.stringify(bySheet));
+// group by endpoint device
+const byDev = {};
+unrouted.forEach(n => { byDev[n.a.d]=(byDev[n.a.d]||0)+1; byDev[n.b.d]=(byDev[n.b.d]||0)+1; });
+const top = Object.keys(byDev).sort((a,b)=>byDev[b]-byDev[a]).slice(0,15);
+console.log('top devices:', top.map(k=>k+'='+byDev[k]).join(', '));
+console.log('--- unrouted list ---');
+unrouted.forEach(n => console.log(n.id, '['+n.cls+']', n.name, '::', n.a.d+':'+n.a.p, '->', n.b.d+':'+n.b.p, '(sheet '+(byId[n.a.d]?byId[n.a.d].sheet:'?')+')'));
+console.log('--- C03 detail ---');
+const c03 = d.audit.items.find(i=>i.id==='C03');
+console.log(c03 ? c03.detail : 'none');

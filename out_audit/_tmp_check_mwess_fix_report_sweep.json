@@ -1,0 +1,2167 @@
+{
+  "mode": "sweep",
+  "startedAt": "2026-11-15T03:13:31.874Z",
+  "mwessVersion": "1.2.0",
+  "sweep": [
+    {
+      "input": {
+        "acdcCount": 2,
+        "acdcKw": 40
+      },
+      "locked": {
+        "acdcCount": 2,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800
+      },
+      "devices": 737,
+      "nets": 1061,
+      "endpointErrors": 0,
+      "danglingNonBus": 0,
+      "danglingBusTaps": 0,
+      "coilBad": 0,
+      "xrefProblems": 0,
+      "ALL_FIX_OK": true,
+      "detail": {
+        "ep": [],
+        "dang": [],
+        "btap": [],
+        "coilBad": [],
+        "xr": [],
+        "fix": {
+          "K0_do": true,
+          "K0_a2_wbt1": true,
+          "safe0_feed": {
+            "wbt1_to_sr1_5": true,
+            "wbt2_to_sr1_5": true,
+            "sr1_6_to_safe0": true
+          },
+          "safetyChain": {
+            "feed_SB1": true,
+            "SB1_to_SQ1": true,
+            "SQ1_to_SR1A1": true,
+            "SR1A2_return": true,
+            "ch1_feed": true,
+            "ch1_out": true,
+            "ch2_feed": true,
+            "ch2_out": true
+          },
+          "safetyEnable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "KMN": [
+            {
+              "cab": 1,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            },
+            {
+              "cab": 2,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            }
+          ],
+          "FB": [
+            {
+              "cab": 1,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            }
+          ],
+          "RCM2": {
+            "phases": true,
+            "alm_di": true,
+            "alm_trip": true,
+            "aux": true
+          },
+          "PJ3": {
+            "phases": true,
+            "rs485": true
+          },
+          "RI2": {
+            "bus": true,
+            "pe": true,
+            "alm": true,
+            "aux": true,
+            "rs485": true
+          },
+          "QF_trip": {
+            "qf1": true,
+            "qf2": true
+          },
+          "PG_gunSide": [
+            {
+              "gun": 1,
+              "vp": true,
+              "vn": true
+            },
+            {
+              "gun": 2,
+              "vp": true,
+              "vn": true
+            }
+          ],
+          "MF1_do": true,
+          "T_independent": {
+            "fut1": true,
+            "fut2": true,
+            "no_jumper": true,
+            "pe": true
+          },
+          "FL_2p": true,
+          "selfNets": 0,
+          "pmSpec": [],
+          "precharge": [
+            true,
+            true
+          ],
+          "gunChain": [
+            true,
+            true
+          ],
+          "busPolarityBad": 0
+        }
+      }
+    },
+    {
+      "input": {
+        "acdcCount": 2,
+        "acdcKw": 80
+      },
+      "locked": {
+        "acdcCount": 2,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800
+      },
+      "devices": 737,
+      "nets": 1061,
+      "endpointErrors": 0,
+      "danglingNonBus": 0,
+      "danglingBusTaps": 0,
+      "coilBad": 0,
+      "xrefProblems": 0,
+      "ALL_FIX_OK": true,
+      "detail": {
+        "ep": [],
+        "dang": [],
+        "btap": [],
+        "coilBad": [],
+        "xr": [],
+        "fix": {
+          "K0_do": true,
+          "K0_a2_wbt1": true,
+          "safe0_feed": {
+            "wbt1_to_sr1_5": true,
+            "wbt2_to_sr1_5": true,
+            "sr1_6_to_safe0": true
+          },
+          "safetyChain": {
+            "feed_SB1": true,
+            "SB1_to_SQ1": true,
+            "SQ1_to_SR1A1": true,
+            "SR1A2_return": true,
+            "ch1_feed": true,
+            "ch1_out": true,
+            "ch2_feed": true,
+            "ch2_out": true
+          },
+          "safetyEnable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "KMN": [
+            {
+              "cab": 1,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            },
+            {
+              "cab": 2,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            }
+          ],
+          "FB": [
+            {
+              "cab": 1,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            }
+          ],
+          "RCM2": {
+            "phases": true,
+            "alm_di": true,
+            "alm_trip": true,
+            "aux": true
+          },
+          "PJ3": {
+            "phases": true,
+            "rs485": true
+          },
+          "RI2": {
+            "bus": true,
+            "pe": true,
+            "alm": true,
+            "aux": true,
+            "rs485": true
+          },
+          "QF_trip": {
+            "qf1": true,
+            "qf2": true
+          },
+          "PG_gunSide": [
+            {
+              "gun": 1,
+              "vp": true,
+              "vn": true
+            },
+            {
+              "gun": 2,
+              "vp": true,
+              "vn": true
+            }
+          ],
+          "MF1_do": true,
+          "T_independent": {
+            "fut1": true,
+            "fut2": true,
+            "no_jumper": true,
+            "pe": true
+          },
+          "FL_2p": true,
+          "selfNets": 0,
+          "pmSpec": [],
+          "precharge": [
+            true,
+            true
+          ],
+          "gunChain": [
+            true,
+            true
+          ],
+          "busPolarityBad": 0
+        }
+      }
+    },
+    {
+      "input": {
+        "acdcCount": 2,
+        "acdcKw": 160
+      },
+      "locked": {
+        "acdcCount": 2,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800
+      },
+      "devices": 737,
+      "nets": 1061,
+      "endpointErrors": 0,
+      "danglingNonBus": 0,
+      "danglingBusTaps": 0,
+      "coilBad": 0,
+      "xrefProblems": 0,
+      "ALL_FIX_OK": true,
+      "detail": {
+        "ep": [],
+        "dang": [],
+        "btap": [],
+        "coilBad": [],
+        "xr": [],
+        "fix": {
+          "K0_do": true,
+          "K0_a2_wbt1": true,
+          "safe0_feed": {
+            "wbt1_to_sr1_5": true,
+            "wbt2_to_sr1_5": true,
+            "sr1_6_to_safe0": true
+          },
+          "safetyChain": {
+            "feed_SB1": true,
+            "SB1_to_SQ1": true,
+            "SQ1_to_SR1A1": true,
+            "SR1A2_return": true,
+            "ch1_feed": true,
+            "ch1_out": true,
+            "ch2_feed": true,
+            "ch2_out": true
+          },
+          "safetyEnable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "KMN": [
+            {
+              "cab": 1,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            },
+            {
+              "cab": 2,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            }
+          ],
+          "FB": [
+            {
+              "cab": 1,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            }
+          ],
+          "RCM2": {
+            "phases": true,
+            "alm_di": true,
+            "alm_trip": true,
+            "aux": true
+          },
+          "PJ3": {
+            "phases": true,
+            "rs485": true
+          },
+          "RI2": {
+            "bus": true,
+            "pe": true,
+            "alm": true,
+            "aux": true,
+            "rs485": true
+          },
+          "QF_trip": {
+            "qf1": true,
+            "qf2": true
+          },
+          "PG_gunSide": [
+            {
+              "gun": 1,
+              "vp": true,
+              "vn": true
+            },
+            {
+              "gun": 2,
+              "vp": true,
+              "vn": true
+            }
+          ],
+          "MF1_do": true,
+          "T_independent": {
+            "fut1": true,
+            "fut2": true,
+            "no_jumper": true,
+            "pe": true
+          },
+          "FL_2p": true,
+          "selfNets": 0,
+          "pmSpec": [],
+          "precharge": [
+            true,
+            true
+          ],
+          "gunChain": [
+            true,
+            true
+          ],
+          "busPolarityBad": 0
+        }
+      }
+    },
+    {
+      "input": {
+        "acdcCount": 4,
+        "acdcKw": 40
+      },
+      "locked": {
+        "acdcCount": 4,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800
+      },
+      "devices": 784,
+      "nets": 1123,
+      "endpointErrors": 0,
+      "danglingNonBus": 0,
+      "danglingBusTaps": 0,
+      "coilBad": 0,
+      "xrefProblems": 0,
+      "ALL_FIX_OK": true,
+      "detail": {
+        "ep": [],
+        "dang": [],
+        "btap": [],
+        "coilBad": [],
+        "xr": [],
+        "fix": {
+          "K0_do": true,
+          "K0_a2_wbt1": true,
+          "safe0_feed": {
+            "wbt1_to_sr1_5": true,
+            "wbt2_to_sr1_5": true,
+            "sr1_6_to_safe0": true
+          },
+          "safetyChain": {
+            "feed_SB1": true,
+            "SB1_to_SQ1": true,
+            "SQ1_to_SR1A1": true,
+            "SR1A2_return": true,
+            "ch1_feed": true,
+            "ch1_out": true,
+            "ch2_feed": true,
+            "ch2_out": true
+          },
+          "safetyEnable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "KMN": [
+            {
+              "cab": 1,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            },
+            {
+              "cab": 2,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            }
+          ],
+          "FB": [
+            {
+              "cab": 1,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            }
+          ],
+          "RCM2": {
+            "phases": true,
+            "alm_di": true,
+            "alm_trip": true,
+            "aux": true
+          },
+          "PJ3": {
+            "phases": true,
+            "rs485": true
+          },
+          "RI2": {
+            "bus": true,
+            "pe": true,
+            "alm": true,
+            "aux": true,
+            "rs485": true
+          },
+          "QF_trip": {
+            "qf1": true,
+            "qf2": true
+          },
+          "PG_gunSide": [
+            {
+              "gun": 1,
+              "vp": true,
+              "vn": true
+            },
+            {
+              "gun": 2,
+              "vp": true,
+              "vn": true
+            }
+          ],
+          "MF1_do": true,
+          "T_independent": {
+            "fut1": true,
+            "fut2": true,
+            "no_jumper": true,
+            "pe": true
+          },
+          "FL_2p": true,
+          "selfNets": 0,
+          "pmSpec": [],
+          "precharge": [
+            true,
+            true
+          ],
+          "gunChain": [
+            true,
+            true
+          ],
+          "busPolarityBad": 0
+        }
+      }
+    },
+    {
+      "input": {
+        "acdcCount": 4,
+        "acdcKw": 80
+      },
+      "locked": {
+        "acdcCount": 4,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800
+      },
+      "devices": 784,
+      "nets": 1123,
+      "endpointErrors": 0,
+      "danglingNonBus": 0,
+      "danglingBusTaps": 0,
+      "coilBad": 0,
+      "xrefProblems": 0,
+      "ALL_FIX_OK": true,
+      "detail": {
+        "ep": [],
+        "dang": [],
+        "btap": [],
+        "coilBad": [],
+        "xr": [],
+        "fix": {
+          "K0_do": true,
+          "K0_a2_wbt1": true,
+          "safe0_feed": {
+            "wbt1_to_sr1_5": true,
+            "wbt2_to_sr1_5": true,
+            "sr1_6_to_safe0": true
+          },
+          "safetyChain": {
+            "feed_SB1": true,
+            "SB1_to_SQ1": true,
+            "SQ1_to_SR1A1": true,
+            "SR1A2_return": true,
+            "ch1_feed": true,
+            "ch1_out": true,
+            "ch2_feed": true,
+            "ch2_out": true
+          },
+          "safetyEnable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "KMN": [
+            {
+              "cab": 1,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            },
+            {
+              "cab": 2,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            }
+          ],
+          "FB": [
+            {
+              "cab": 1,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            }
+          ],
+          "RCM2": {
+            "phases": true,
+            "alm_di": true,
+            "alm_trip": true,
+            "aux": true
+          },
+          "PJ3": {
+            "phases": true,
+            "rs485": true
+          },
+          "RI2": {
+            "bus": true,
+            "pe": true,
+            "alm": true,
+            "aux": true,
+            "rs485": true
+          },
+          "QF_trip": {
+            "qf1": true,
+            "qf2": true
+          },
+          "PG_gunSide": [
+            {
+              "gun": 1,
+              "vp": true,
+              "vn": true
+            },
+            {
+              "gun": 2,
+              "vp": true,
+              "vn": true
+            }
+          ],
+          "MF1_do": true,
+          "T_independent": {
+            "fut1": true,
+            "fut2": true,
+            "no_jumper": true,
+            "pe": true
+          },
+          "FL_2p": true,
+          "selfNets": 0,
+          "pmSpec": [],
+          "precharge": [
+            true,
+            true
+          ],
+          "gunChain": [
+            true,
+            true
+          ],
+          "busPolarityBad": 0
+        }
+      }
+    },
+    {
+      "input": {
+        "acdcCount": 4,
+        "acdcKw": 160
+      },
+      "locked": {
+        "acdcCount": 4,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800
+      },
+      "devices": 784,
+      "nets": 1123,
+      "endpointErrors": 0,
+      "danglingNonBus": 0,
+      "danglingBusTaps": 0,
+      "coilBad": 0,
+      "xrefProblems": 0,
+      "ALL_FIX_OK": true,
+      "detail": {
+        "ep": [],
+        "dang": [],
+        "btap": [],
+        "coilBad": [],
+        "xr": [],
+        "fix": {
+          "K0_do": true,
+          "K0_a2_wbt1": true,
+          "safe0_feed": {
+            "wbt1_to_sr1_5": true,
+            "wbt2_to_sr1_5": true,
+            "sr1_6_to_safe0": true
+          },
+          "safetyChain": {
+            "feed_SB1": true,
+            "SB1_to_SQ1": true,
+            "SQ1_to_SR1A1": true,
+            "SR1A2_return": true,
+            "ch1_feed": true,
+            "ch1_out": true,
+            "ch2_feed": true,
+            "ch2_out": true
+          },
+          "safetyEnable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "KMN": [
+            {
+              "cab": 1,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            },
+            {
+              "cab": 2,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            }
+          ],
+          "FB": [
+            {
+              "cab": 1,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            }
+          ],
+          "RCM2": {
+            "phases": true,
+            "alm_di": true,
+            "alm_trip": true,
+            "aux": true
+          },
+          "PJ3": {
+            "phases": true,
+            "rs485": true
+          },
+          "RI2": {
+            "bus": true,
+            "pe": true,
+            "alm": true,
+            "aux": true,
+            "rs485": true
+          },
+          "QF_trip": {
+            "qf1": true,
+            "qf2": true
+          },
+          "PG_gunSide": [
+            {
+              "gun": 1,
+              "vp": true,
+              "vn": true
+            },
+            {
+              "gun": 2,
+              "vp": true,
+              "vn": true
+            }
+          ],
+          "MF1_do": true,
+          "T_independent": {
+            "fut1": true,
+            "fut2": true,
+            "no_jumper": true,
+            "pe": true
+          },
+          "FL_2p": true,
+          "selfNets": 0,
+          "pmSpec": [],
+          "precharge": [
+            true,
+            true
+          ],
+          "gunChain": [
+            true,
+            true
+          ],
+          "busPolarityBad": 0
+        }
+      }
+    },
+    {
+      "input": {
+        "acdcCount": 6,
+        "acdcKw": 40
+      },
+      "locked": {
+        "acdcCount": 6,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800
+      },
+      "devices": 831,
+      "nets": 1185,
+      "endpointErrors": 0,
+      "danglingNonBus": 0,
+      "danglingBusTaps": 0,
+      "coilBad": 0,
+      "xrefProblems": 0,
+      "ALL_FIX_OK": true,
+      "detail": {
+        "ep": [],
+        "dang": [],
+        "btap": [],
+        "coilBad": [],
+        "xr": [],
+        "fix": {
+          "K0_do": true,
+          "K0_a2_wbt1": true,
+          "safe0_feed": {
+            "wbt1_to_sr1_5": true,
+            "wbt2_to_sr1_5": true,
+            "sr1_6_to_safe0": true
+          },
+          "safetyChain": {
+            "feed_SB1": true,
+            "SB1_to_SQ1": true,
+            "SQ1_to_SR1A1": true,
+            "SR1A2_return": true,
+            "ch1_feed": true,
+            "ch1_out": true,
+            "ch2_feed": true,
+            "ch2_out": true
+          },
+          "safetyEnable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "KMN": [
+            {
+              "cab": 1,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            },
+            {
+              "cab": 2,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            }
+          ],
+          "FB": [
+            {
+              "cab": 1,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            }
+          ],
+          "RCM2": {
+            "phases": true,
+            "alm_di": true,
+            "alm_trip": true,
+            "aux": true
+          },
+          "PJ3": {
+            "phases": true,
+            "rs485": true
+          },
+          "RI2": {
+            "bus": true,
+            "pe": true,
+            "alm": true,
+            "aux": true,
+            "rs485": true
+          },
+          "QF_trip": {
+            "qf1": true,
+            "qf2": true
+          },
+          "PG_gunSide": [
+            {
+              "gun": 1,
+              "vp": true,
+              "vn": true
+            },
+            {
+              "gun": 2,
+              "vp": true,
+              "vn": true
+            }
+          ],
+          "MF1_do": true,
+          "T_independent": {
+            "fut1": true,
+            "fut2": true,
+            "no_jumper": true,
+            "pe": true
+          },
+          "FL_2p": true,
+          "selfNets": 0,
+          "pmSpec": [],
+          "precharge": [
+            true,
+            true
+          ],
+          "gunChain": [
+            true,
+            true
+          ],
+          "busPolarityBad": 0
+        }
+      }
+    },
+    {
+      "input": {
+        "acdcCount": 6,
+        "acdcKw": 80
+      },
+      "locked": {
+        "acdcCount": 6,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800
+      },
+      "devices": 831,
+      "nets": 1185,
+      "endpointErrors": 0,
+      "danglingNonBus": 0,
+      "danglingBusTaps": 0,
+      "coilBad": 0,
+      "xrefProblems": 0,
+      "ALL_FIX_OK": true,
+      "detail": {
+        "ep": [],
+        "dang": [],
+        "btap": [],
+        "coilBad": [],
+        "xr": [],
+        "fix": {
+          "K0_do": true,
+          "K0_a2_wbt1": true,
+          "safe0_feed": {
+            "wbt1_to_sr1_5": true,
+            "wbt2_to_sr1_5": true,
+            "sr1_6_to_safe0": true
+          },
+          "safetyChain": {
+            "feed_SB1": true,
+            "SB1_to_SQ1": true,
+            "SQ1_to_SR1A1": true,
+            "SR1A2_return": true,
+            "ch1_feed": true,
+            "ch1_out": true,
+            "ch2_feed": true,
+            "ch2_out": true
+          },
+          "safetyEnable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "KMN": [
+            {
+              "cab": 1,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            },
+            {
+              "cab": 2,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            }
+          ],
+          "FB": [
+            {
+              "cab": 1,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            }
+          ],
+          "RCM2": {
+            "phases": true,
+            "alm_di": true,
+            "alm_trip": true,
+            "aux": true
+          },
+          "PJ3": {
+            "phases": true,
+            "rs485": true
+          },
+          "RI2": {
+            "bus": true,
+            "pe": true,
+            "alm": true,
+            "aux": true,
+            "rs485": true
+          },
+          "QF_trip": {
+            "qf1": true,
+            "qf2": true
+          },
+          "PG_gunSide": [
+            {
+              "gun": 1,
+              "vp": true,
+              "vn": true
+            },
+            {
+              "gun": 2,
+              "vp": true,
+              "vn": true
+            }
+          ],
+          "MF1_do": true,
+          "T_independent": {
+            "fut1": true,
+            "fut2": true,
+            "no_jumper": true,
+            "pe": true
+          },
+          "FL_2p": true,
+          "selfNets": 0,
+          "pmSpec": [],
+          "precharge": [
+            true,
+            true
+          ],
+          "gunChain": [
+            true,
+            true
+          ],
+          "busPolarityBad": 0
+        }
+      }
+    },
+    {
+      "input": {
+        "acdcCount": 6,
+        "acdcKw": 160
+      },
+      "locked": {
+        "acdcCount": 6,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800
+      },
+      "devices": 831,
+      "nets": 1185,
+      "endpointErrors": 0,
+      "danglingNonBus": 0,
+      "danglingBusTaps": 0,
+      "coilBad": 0,
+      "xrefProblems": 0,
+      "ALL_FIX_OK": true,
+      "detail": {
+        "ep": [],
+        "dang": [],
+        "btap": [],
+        "coilBad": [],
+        "xr": [],
+        "fix": {
+          "K0_do": true,
+          "K0_a2_wbt1": true,
+          "safe0_feed": {
+            "wbt1_to_sr1_5": true,
+            "wbt2_to_sr1_5": true,
+            "sr1_6_to_safe0": true
+          },
+          "safetyChain": {
+            "feed_SB1": true,
+            "SB1_to_SQ1": true,
+            "SQ1_to_SR1A1": true,
+            "SR1A2_return": true,
+            "ch1_feed": true,
+            "ch1_out": true,
+            "ch2_feed": true,
+            "ch2_out": true
+          },
+          "safetyEnable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "KMN": [
+            {
+              "cab": 1,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            },
+            {
+              "cab": 2,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            }
+          ],
+          "FB": [
+            {
+              "cab": 1,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            }
+          ],
+          "RCM2": {
+            "phases": true,
+            "alm_di": true,
+            "alm_trip": true,
+            "aux": true
+          },
+          "PJ3": {
+            "phases": true,
+            "rs485": true
+          },
+          "RI2": {
+            "bus": true,
+            "pe": true,
+            "alm": true,
+            "aux": true,
+            "rs485": true
+          },
+          "QF_trip": {
+            "qf1": true,
+            "qf2": true
+          },
+          "PG_gunSide": [
+            {
+              "gun": 1,
+              "vp": true,
+              "vn": true
+            },
+            {
+              "gun": 2,
+              "vp": true,
+              "vn": true
+            }
+          ],
+          "MF1_do": true,
+          "T_independent": {
+            "fut1": true,
+            "fut2": true,
+            "no_jumper": true,
+            "pe": true
+          },
+          "FL_2p": true,
+          "selfNets": 0,
+          "pmSpec": [],
+          "precharge": [
+            true,
+            true
+          ],
+          "gunChain": [
+            true,
+            true
+          ],
+          "busPolarityBad": 0
+        }
+      }
+    },
+    {
+      "input": {
+        "acdcCount": 6,
+        "dcdcKw": 40
+      },
+      "locked": {
+        "acdcCount": 6,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800
+      },
+      "devices": 831,
+      "nets": 1185,
+      "endpointErrors": 0,
+      "danglingNonBus": 0,
+      "danglingBusTaps": 0,
+      "coilBad": 0,
+      "xrefProblems": 0,
+      "ALL_FIX_OK": true,
+      "detail": {
+        "ep": [],
+        "dang": [],
+        "btap": [],
+        "coilBad": [],
+        "xr": [],
+        "fix": {
+          "K0_do": true,
+          "K0_a2_wbt1": true,
+          "safe0_feed": {
+            "wbt1_to_sr1_5": true,
+            "wbt2_to_sr1_5": true,
+            "sr1_6_to_safe0": true
+          },
+          "safetyChain": {
+            "feed_SB1": true,
+            "SB1_to_SQ1": true,
+            "SQ1_to_SR1A1": true,
+            "SR1A2_return": true,
+            "ch1_feed": true,
+            "ch1_out": true,
+            "ch2_feed": true,
+            "ch2_out": true
+          },
+          "safetyEnable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "KMN": [
+            {
+              "cab": 1,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            },
+            {
+              "cab": 2,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            }
+          ],
+          "FB": [
+            {
+              "cab": 1,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            }
+          ],
+          "RCM2": {
+            "phases": true,
+            "alm_di": true,
+            "alm_trip": true,
+            "aux": true
+          },
+          "PJ3": {
+            "phases": true,
+            "rs485": true
+          },
+          "RI2": {
+            "bus": true,
+            "pe": true,
+            "alm": true,
+            "aux": true,
+            "rs485": true
+          },
+          "QF_trip": {
+            "qf1": true,
+            "qf2": true
+          },
+          "PG_gunSide": [
+            {
+              "gun": 1,
+              "vp": true,
+              "vn": true
+            },
+            {
+              "gun": 2,
+              "vp": true,
+              "vn": true
+            }
+          ],
+          "MF1_do": true,
+          "T_independent": {
+            "fut1": true,
+            "fut2": true,
+            "no_jumper": true,
+            "pe": true
+          },
+          "FL_2p": true,
+          "selfNets": 0,
+          "pmSpec": [],
+          "precharge": [
+            true,
+            true
+          ],
+          "gunChain": [
+            true,
+            true
+          ],
+          "busPolarityBad": 0
+        }
+      }
+    },
+    {
+      "input": {
+        "acdcCount": 6,
+        "dcdcKw": 160
+      },
+      "locked": {
+        "acdcCount": 6,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800
+      },
+      "devices": 831,
+      "nets": 1185,
+      "endpointErrors": 0,
+      "danglingNonBus": 0,
+      "danglingBusTaps": 0,
+      "coilBad": 0,
+      "xrefProblems": 0,
+      "ALL_FIX_OK": true,
+      "detail": {
+        "ep": [],
+        "dang": [],
+        "btap": [],
+        "coilBad": [],
+        "xr": [],
+        "fix": {
+          "K0_do": true,
+          "K0_a2_wbt1": true,
+          "safe0_feed": {
+            "wbt1_to_sr1_5": true,
+            "wbt2_to_sr1_5": true,
+            "sr1_6_to_safe0": true
+          },
+          "safetyChain": {
+            "feed_SB1": true,
+            "SB1_to_SQ1": true,
+            "SQ1_to_SR1A1": true,
+            "SR1A2_return": true,
+            "ch1_feed": true,
+            "ch1_out": true,
+            "ch2_feed": true,
+            "ch2_out": true
+          },
+          "safetyEnable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "KMN": [
+            {
+              "cab": 1,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            },
+            {
+              "cab": 2,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            }
+          ],
+          "FB": [
+            {
+              "cab": 1,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            }
+          ],
+          "RCM2": {
+            "phases": true,
+            "alm_di": true,
+            "alm_trip": true,
+            "aux": true
+          },
+          "PJ3": {
+            "phases": true,
+            "rs485": true
+          },
+          "RI2": {
+            "bus": true,
+            "pe": true,
+            "alm": true,
+            "aux": true,
+            "rs485": true
+          },
+          "QF_trip": {
+            "qf1": true,
+            "qf2": true
+          },
+          "PG_gunSide": [
+            {
+              "gun": 1,
+              "vp": true,
+              "vn": true
+            },
+            {
+              "gun": 2,
+              "vp": true,
+              "vn": true
+            }
+          ],
+          "MF1_do": true,
+          "T_independent": {
+            "fut1": true,
+            "fut2": true,
+            "no_jumper": true,
+            "pe": true
+          },
+          "FL_2p": true,
+          "selfNets": 0,
+          "pmSpec": [],
+          "precharge": [
+            true,
+            true
+          ],
+          "gunChain": [
+            true,
+            true
+          ],
+          "busPolarityBad": 0
+        }
+      }
+    },
+    {
+      "input": {
+        "acdcCount": 6,
+        "gunCount": 4,
+        "dcdcCount": 12,
+        "essCab": 3,
+        "acIn": 3,
+        "busV": 750,
+        "essPack": 8,
+        "pmuCount": 1,
+        "dcuCount": 1,
+        "ccuCount": 1,
+        "gunA": 250,
+        "gunRated": 250
+      },
+      "locked": {
+        "acdcCount": 6,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800
+      },
+      "devices": 831,
+      "nets": 1185,
+      "endpointErrors": 0,
+      "danglingNonBus": 0,
+      "danglingBusTaps": 0,
+      "coilBad": 0,
+      "xrefProblems": 0,
+      "ALL_FIX_OK": true,
+      "detail": {
+        "ep": [],
+        "dang": [],
+        "btap": [],
+        "coilBad": [],
+        "xr": [],
+        "fix": {
+          "K0_do": true,
+          "K0_a2_wbt1": true,
+          "safe0_feed": {
+            "wbt1_to_sr1_5": true,
+            "wbt2_to_sr1_5": true,
+            "sr1_6_to_safe0": true
+          },
+          "safetyChain": {
+            "feed_SB1": true,
+            "SB1_to_SQ1": true,
+            "SQ1_to_SR1A1": true,
+            "SR1A2_return": true,
+            "ch1_feed": true,
+            "ch1_out": true,
+            "ch2_feed": true,
+            "ch2_out": true
+          },
+          "safetyEnable": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "KMN": [
+            {
+              "cab": 1,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            },
+            {
+              "cab": 2,
+              "sh_to_kmn": true,
+              "kmn_to_qfb": true,
+              "bcu_do": true,
+              "a2_safe0": true
+            }
+          ],
+          "FB": [
+            {
+              "cab": 1,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 1,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 1,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 2,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 3,
+              "inOk": true,
+              "outOk": true
+            },
+            {
+              "cab": 2,
+              "pack": 4,
+              "inOk": true,
+              "outOk": true
+            }
+          ],
+          "RCM2": {
+            "phases": true,
+            "alm_di": true,
+            "alm_trip": true,
+            "aux": true
+          },
+          "PJ3": {
+            "phases": true,
+            "rs485": true
+          },
+          "RI2": {
+            "bus": true,
+            "pe": true,
+            "alm": true,
+            "aux": true,
+            "rs485": true
+          },
+          "QF_trip": {
+            "qf1": true,
+            "qf2": true
+          },
+          "PG_gunSide": [
+            {
+              "gun": 1,
+              "vp": true,
+              "vn": true
+            },
+            {
+              "gun": 2,
+              "vp": true,
+              "vn": true
+            }
+          ],
+          "MF1_do": true,
+          "T_independent": {
+            "fut1": true,
+            "fut2": true,
+            "no_jumper": true,
+            "pe": true
+          },
+          "FL_2p": true,
+          "selfNets": 0,
+          "pmSpec": [],
+          "precharge": [
+            true,
+            true
+          ],
+          "gunChain": [
+            true,
+            true
+          ],
+          "busPolarityBad": 0
+        }
+      }
+    }
+  ],
+  "ALL_FIX_OK": true,
+  "finishedAt": "2026-11-15T03:13:33.442Z"
+}

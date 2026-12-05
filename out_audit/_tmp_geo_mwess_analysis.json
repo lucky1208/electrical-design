@@ -1,0 +1,1579 @@
+{
+ "family": "mwess",
+ "ms": 109645,
+ "counts": {
+  "devices": 785,
+  "nets": 1122,
+  "wires": 1085,
+  "unrouted": 37
+ },
+ "grade": "D",
+ "status": "BLOCKED",
+ "blocking": [
+  "B02",
+  "C03"
+ ],
+ "failingItems": [
+  {
+   "id": "B02",
+   "detail": "端子无法解析 0 条；无合法路径 37 条；未生成走线 37 条；其他网络错误 0 条"
+  },
+  {
+   "id": "C03",
+   "detail": "60 处交叉/端点接触需处理：端点接触 W-N151/W-N273a@616,3972、端点接触 W-N151/W-N274a@616,3990、端点接触 W-N165/W-N190@1771,2650、端点接触 W-N168/W-N190@1785,2950、端点接触 W-N226/W-N215@1526,416"
+  },
+  {
+   "id": "C08",
+   "detail": "18 段压住文字（需挤线或移动文字）"
+  }
+ ],
+ "viaHist": {
+  "shape": 824,
+  "shape-fan": 51,
+  "astar": 139,
+  "REPAIR-BODY": 12,
+  "EMERGENCY-ROUTE": 59
+ },
+ "errWire": {
+  "withErrAndWire": [],
+  "noErrNoWire": [],
+  "errNoWire": 37
+ },
+ "b02": {
+  "bySheet": {
+   "1": 5,
+   "2": 9,
+   "3": 8,
+   "4": 4,
+   "5": 4,
+   "6": 3,
+   "7": 4
+  },
+  "byCls": {
+   "AC": 4,
+   "PE": 6,
+   "COMM": 7,
+   "DC": 8,
+   "CTL": 11,
+   "SAF": 1
+  },
+  "byDev": {
+   "QS1": 1,
+   "WQA1": 1,
+   "QS2": 1,
+   "WQA2": 1,
+   "WBA2": 1,
+   "A6": 1,
+   "A5": 1,
+   "PE1": 2,
+   "D10": 1,
+   "WBCANM2": 7,
+   "D20": 1,
+   "D21": 2,
+   "D22": 3,
+   "WB1": 2,
+   "RI1": 2,
+   "KB13": 1,
+   "DCU1": 1,
+   "KC24": 1,
+   "DCU2": 3,
+   "KC25": 1,
+   "HG1": 1,
+   "RAIL1": 1,
+   "KGN1": 2,
+   "CCU1": 1,
+   "KF1": 3,
+   "KGP1": 2,
+   "KGN2": 2,
+   "CCU2": 1,
+   "KF2": 2,
+   "KGP2": 1,
+   "B14": 1,
+   "M14": 1,
+   "BCU1": 1,
+   "WBMU1": 1,
+   "TA1": 2,
+   "XR039A": 1,
+   "XR040A": 1,
+   "B24": 1,
+   "M24": 1,
+   "BCU2": 1,
+   "WBMU2": 1,
+   "TA2": 2,
+   "XR055A": 1,
+   "XR056A": 1,
+   "XR068A": 1,
+   "T1": 1,
+   "T2": 1,
+   "CMS": 1,
+   "WBCMS": 2,
+   "PMU2": 1,
+   "XR289B": 1
+  },
+  "byPair": {
+   "QS1↔WQA1": 1,
+   "QS2↔WQA2": 1,
+   "A6↔WBA2": 1,
+   "A5↔PE1": 1,
+   "D10↔WBCANM2": 1,
+   "D20↔WBCANM2": 1,
+   "D21↔WBCANM2": 2,
+   "D22↔WBCANM2": 3,
+   "RI1↔WB1": 2,
+   "DCU1↔KB13": 1,
+   "DCU2↔KC24": 1,
+   "DCU2↔KC25": 1,
+   "HG1↔RAIL1": 1,
+   "CCU1↔KGN1": 1,
+   "KF1↔KGP1": 2,
+   "KF1↔KGN1": 1,
+   "CCU2↔KGN2": 1,
+   "KF2↔KGP2": 1,
+   "KF2↔KGN2": 1,
+   "B14↔M14": 1,
+   "BCU1↔WBMU1": 1,
+   "TA1↔XR039A": 1,
+   "TA1↔XR040A": 1,
+   "B24↔M24": 1,
+   "BCU2↔WBMU2": 1,
+   "TA2↔XR055A": 1,
+   "TA2↔XR056A": 1,
+   "DCU2↔XR068A": 1,
+   "T1↔T2": 1,
+   "CMS↔WBCMS": 1,
+   "PMU2↔WBCMS": 1,
+   "PE1↔XR289B": 1
+  },
+  "names": [
+   {
+    "id": "N009",
+    "name": "QS1-L1分配",
+    "cls": "AC",
+    "sheet": 1,
+    "a": "QS1:2",
+    "b": "WQA1:IN.L1",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     680,
+     280
+    ],
+    "bXY": [
+     1340,
+     700
+    ]
+   },
+   {
+    "id": "N021",
+    "name": "QS2-L1分配",
+    "cls": "AC",
+    "sheet": 1,
+    "a": "QS2:2",
+    "b": "WQA2:IN.L1",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     680,
+     1240
+    ],
+    "bXY": [
+     1340,
+     1800
+    ]
+   },
+   {
+    "id": "N072",
+    "name": "A6-L2",
+    "cls": "AC",
+    "sheet": 1,
+    "a": "WBA2:A6.L2",
+    "b": "A6:L2",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     1480,
+     1240
+    ],
+    "bXY": [
+     5440,
+     1840
+    ]
+   },
+   {
+    "id": "N140",
+    "name": "PE-A5",
+    "cls": "PE",
+    "sheet": 1,
+    "a": "A5:PE",
+    "b": "PE1:MOD5.PE",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     5020,
+     1840
+    ],
+    "bXY": [
+     1480,
+     3500
+    ]
+   },
+   {
+    "id": "N171",
+    "name": "D10-PE",
+    "cls": "PE",
+    "sheet": 2,
+    "a": "D10:PE",
+    "b": "WBCANM2:D10.PE",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     1548,
+     2976
+    ],
+    "bXY": [
+     108,
+     4516
+    ]
+   },
+   {
+    "id": "N201",
+    "name": "D20-PE",
+    "cls": "PE",
+    "sheet": 2,
+    "a": "D20:PE",
+    "b": "WBCANM2:D20.PE",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     2188,
+     2396
+    ],
+    "bXY": [
+     108,
+     4516
+    ]
+   },
+   {
+    "id": "N203",
+    "name": "D21-CANL",
+    "cls": "COMM",
+    "sheet": 2,
+    "a": "D21:CANL",
+    "b": "WBCANM2:D21.CANL",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     2188,
+     2676
+    ],
+    "bXY": [
+     108,
+     4516
+    ]
+   },
+   {
+    "id": "N204",
+    "name": "D21-PE",
+    "cls": "PE",
+    "sheet": 2,
+    "a": "D21:PE",
+    "b": "WBCANM2:D21.PE",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     2188,
+     2676
+    ],
+    "bXY": [
+     108,
+     4516
+    ]
+   },
+   {
+    "id": "N205",
+    "name": "D22-CANH",
+    "cls": "COMM",
+    "sheet": 2,
+    "a": "D22:CANH",
+    "b": "WBCANM2:D22.CANH",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     2188,
+     2976
+    ],
+    "bXY": [
+     108,
+     4516
+    ]
+   },
+   {
+    "id": "N206",
+    "name": "D22-CANL",
+    "cls": "COMM",
+    "sheet": 2,
+    "a": "D22:CANL",
+    "b": "WBCANM2:D22.CANL",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     2188,
+     2976
+    ],
+    "bXY": [
+     108,
+     4516
+    ]
+   },
+   {
+    "id": "N207",
+    "name": "D22-PE",
+    "cls": "PE",
+    "sheet": 2,
+    "a": "D22:PE",
+    "b": "WBCANM2:D22.PE",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     2188,
+     2976
+    ],
+    "bXY": [
+     108,
+     4516
+    ]
+   },
+   {
+    "id": "N267",
+    "name": "母线1+→RI1",
+    "cls": "DC",
+    "sheet": 2,
+    "a": "WB1:RI1.B+",
+    "b": "RI1:DC+",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     628,
+     176
+    ],
+    "bXY": [
+     1588,
+     3896
+    ]
+   },
+   {
+    "id": "N268",
+    "name": "母线1-→RI1",
+    "cls": "DC",
+    "sheet": 2,
+    "a": "WB1:RI1.B-",
+    "b": "RI1:DC-",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     628,
+     176
+    ],
+    "bXY": [
+     1588,
+     3896
+    ]
+   },
+   {
+    "id": "N282",
+    "name": "KB13-coil+",
+    "cls": "CTL",
+    "sheet": 7,
+    "a": "KB13:A1",
+    "b": "DCU1:DO_KB3",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     2080,
+     434
+    ],
+    "bXY": [
+     260,
+     194
+    ]
+   },
+   {
+    "id": "N304",
+    "name": "KC24-coil+",
+    "cls": "CTL",
+    "sheet": 7,
+    "a": "KC24:A1",
+    "b": "DCU2:DO_KC4",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     3060,
+     1534
+    ],
+    "bXY": [
+     700,
+     194
+    ]
+   },
+   {
+    "id": "N305",
+    "name": "KC25-coil+",
+    "cls": "CTL",
+    "sheet": 7,
+    "a": "KC25:A1",
+    "b": "DCU2:DO_KC5",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     3320,
+     1534
+    ],
+    "bXY": [
+     700,
+     194
+    ]
+   },
+   {
+    "id": "N321",
+    "name": "霍尔1出→轨-回流",
+    "cls": "DC",
+    "sheet": 3,
+    "a": "HG1:P2",
+    "b": "RAIL1:OUT.N",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     460,
+     1440
+    ],
+    "bXY": [
+     200,
+     180
+    ]
+   },
+   {
+    "id": "N326",
+    "name": "G1-KGN线圈+",
+    "cls": "CTL",
+    "sheet": 3,
+    "a": "KGN1:A1",
+    "b": "CCU1:DO_KGN",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     760,
+     1440
+    ],
+    "bXY": [
+     1420,
+     1240
+    ]
+   },
+   {
+    "id": "N337",
+    "name": "KF1-KGP进",
+    "cls": "DC",
+    "sheet": 3,
+    "a": "KF1:1",
+    "b": "KGP1:1",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     240,
+     1240
+    ],
+    "bXY": [
+     460,
+     1240
+    ]
+   },
+   {
+    "id": "N338",
+    "name": "KF1-KGP出",
+    "cls": "DC",
+    "sheet": 3,
+    "a": "KF1:2",
+    "b": "KGP1:2",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     240,
+     1240
+    ],
+    "bXY": [
+     460,
+     1240
+    ]
+   },
+   {
+    "id": "N340",
+    "name": "KF1-KGN出",
+    "cls": "DC",
+    "sheet": 3,
+    "a": "KF1:4",
+    "b": "KGN1:2",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     240,
+     1240
+    ],
+    "bXY": [
+     760,
+     1440
+    ]
+   },
+   {
+    "id": "N357",
+    "name": "G2-KGN线圈+",
+    "cls": "CTL",
+    "sheet": 3,
+    "a": "KGN2:A1",
+    "b": "CCU2:DO_KGN",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     1680,
+     1920
+    ],
+    "bXY": [
+     2340,
+     1720
+    ]
+   },
+   {
+    "id": "N368",
+    "name": "KF2-KGP进",
+    "cls": "DC",
+    "sheet": 3,
+    "a": "KF2:1",
+    "b": "KGP2:1",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     1160,
+     1720
+    ],
+    "bXY": [
+     1400,
+     1720
+    ]
+   },
+   {
+    "id": "N371",
+    "name": "KF2-KGN出",
+    "cls": "DC",
+    "sheet": 3,
+    "a": "KF2:4",
+    "b": "KGN2:2",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     1160,
+     1720
+    ],
+    "bXY": [
+     1680,
+     1920
+    ]
+   },
+   {
+    "id": "N388",
+    "name": "BMU14-采-",
+    "cls": "CTL",
+    "sheet": 4,
+    "a": "B14:T2",
+    "b": "M14:B-",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     1188,
+     1300
+    ],
+    "bXY": [
+     1188,
+     1540
+    ]
+   },
+   {
+    "id": "N392",
+    "name": "BCU1-CANL",
+    "cls": "COMM",
+    "sheet": 4,
+    "a": "BCU1:CAN_BMU_L",
+    "b": "WBMU1:BCU.CANL",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     708,
+     960
+    ],
+    "bXY": [
+     548,
+     1780
+    ]
+   },
+   {
+    "id": "N412a",
+    "name": "ES1-PMU2-支路电流+/1",
+    "cls": "CTL",
+    "sheet": 4,
+    "a": "TA1:I+",
+    "b": "XR039A:1",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     1448,
+     200
+    ],
+    "bXY": [
+     1602,
+     237
+    ]
+   },
+   {
+    "id": "N413a",
+    "name": "ES1-PMU2-支路电流-/1",
+    "cls": "CTL",
+    "sheet": 4,
+    "a": "TA1:I-",
+    "b": "XR040A:1",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     1448,
+     200
+    ],
+    "bXY": [
+     1602,
+     353
+    ]
+   },
+   {
+    "id": "N458",
+    "name": "BMU24-采-",
+    "cls": "CTL",
+    "sheet": 5,
+    "a": "B24:T2",
+    "b": "M24:B-",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     1188,
+     1300
+    ],
+    "bXY": [
+     1188,
+     1540
+    ]
+   },
+   {
+    "id": "N462",
+    "name": "BCU2-CANL",
+    "cls": "COMM",
+    "sheet": 5,
+    "a": "BCU2:CAN_BMU_L",
+    "b": "WBMU2:BCU.CANL",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     708,
+     960
+    ],
+    "bXY": [
+     548,
+     1780
+    ]
+   },
+   {
+    "id": "N482a",
+    "name": "ES2-PMU2-支路电流+/1",
+    "cls": "CTL",
+    "sheet": 5,
+    "a": "TA2:I+",
+    "b": "XR055A:1",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     1448,
+     200
+    ],
+    "bXY": [
+     1602,
+     237
+    ]
+   },
+   {
+    "id": "N483a",
+    "name": "ES2-PMU2-支路电流-/1",
+    "cls": "CTL",
+    "sheet": 5,
+    "a": "TA2:I-",
+    "b": "XR056A:1",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     1448,
+     200
+    ],
+    "bXY": [
+     1602,
+     353
+    ]
+   },
+   {
+    "id": "N533a",
+    "name": "DCU2-安全使能/1",
+    "cls": "SAF",
+    "sheet": 7,
+    "a": "DCU2:EN_SAFE",
+    "b": "XR068A:1",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     700,
+     194
+    ],
+    "bXY": [
+     554,
+     470
+    ]
+   },
+   {
+    "id": "N544",
+    "name": "T1并N→T2",
+    "cls": "AC",
+    "sheet": 6,
+    "a": "T1:N",
+    "b": "T2:N",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     1500,
+     308
+    ],
+    "bXY": [
+     1900,
+     268
+    ]
+   },
+   {
+    "id": "N553",
+    "name": "CMS-CANH",
+    "cls": "COMM",
+    "sheet": 6,
+    "a": "CMS:CAN_H",
+    "b": "WBCMS:CMS.CANH",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     300,
+     308
+    ],
+    "bXY": [
+     300,
+     2128
+    ]
+   },
+   {
+    "id": "N557",
+    "name": "PMU2-CMS-CANH",
+    "cls": "COMM",
+    "sheet": 6,
+    "a": "PMU2:CAN_CMS_H",
+    "b": "WBCMS:PMU2.CANH",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     940,
+     968
+    ],
+    "bXY": [
+     300,
+     2128
+    ]
+   },
+   {
+    "id": "N827b",
+    "name": "CCU2-PE/2",
+    "cls": "PE",
+    "sheet": 1,
+    "a": "XR289B:1",
+    "b": "PE1:GUNCCU2.PE",
+    "err": "ROUTE_NO_CLEAR_PATH",
+    "aXY": [
+     2777,
+     3548
+    ],
+    "bXY": [
+     1480,
+     3500
+    ]
+   }
+  ]
+ },
+ "c03": {
+  "stats": {
+   "pairs": 8641,
+   "distinctNet": 6906,
+   "interiorMissing": 0,
+   "endpointMissing": 60,
+   "bySheet": {
+    "2": 16,
+    "3": 8,
+    "4": 10,
+    "5": 10,
+    "6": 14,
+    "7": 2
+   }
+  },
+  "missing": [
+   {
+    "sheet": 2,
+    "x": 616,
+    "y": 3972,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N151",
+    "b": "W-N273a",
+    "na": "N151",
+    "nb": "N273a",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 616,
+    "y": 3990,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N151",
+    "b": "W-N274a",
+    "na": "N151",
+    "nb": "N274a",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1771,
+    "y": 2650,
+    "interior": false,
+    "interiorV": false,
+    "interiorH": false,
+    "a": "W-N165",
+    "b": "W-N190",
+    "na": "N165",
+    "nb": "N190",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1785,
+    "y": 2950,
+    "interior": false,
+    "interiorV": false,
+    "interiorH": false,
+    "a": "W-N168",
+    "b": "W-N190",
+    "na": "N168",
+    "nb": "N190",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1526,
+    "y": 416,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N226",
+    "b": "W-N215",
+    "na": "N226",
+    "nb": "N215",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1526,
+    "y": 438,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N226",
+    "b": "W-N216",
+    "na": "N226",
+    "nb": "N216",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1526,
+    "y": 716,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N226",
+    "b": "W-N217",
+    "na": "N226",
+    "nb": "N217",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1526,
+    "y": 738,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N226",
+    "b": "W-N218",
+    "na": "N226",
+    "nb": "N218",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1526,
+    "y": 996,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N226",
+    "b": "W-N219",
+    "na": "N226",
+    "nb": "N219",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1526,
+    "y": 1018,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N226",
+    "b": "W-N220",
+    "na": "N226",
+    "nb": "N220",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1526,
+    "y": 1296,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N226",
+    "b": "W-N221",
+    "na": "N226",
+    "nb": "N221",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1526,
+    "y": 1318,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N226",
+    "b": "W-N222",
+    "na": "N226",
+    "nb": "N222",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1526,
+    "y": 1576,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N226",
+    "b": "W-N223",
+    "na": "N226",
+    "nb": "N223",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1526,
+    "y": 1598,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N226",
+    "b": "W-N224",
+    "na": "N226",
+    "nb": "N224",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 1526,
+    "y": 1876,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N226",
+    "b": "W-N225",
+    "na": "N226",
+    "nb": "N225",
+    "endInfo": []
+   },
+   {
+    "sheet": 2,
+    "x": 2166,
+    "y": 438,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N239",
+    "b": "W-N240",
+    "na": "N239",
+    "nb": "N240",
+    "endInfo": []
+   },
+   {
+    "sheet": 3,
+    "x": 1606,
+    "y": 1303,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N322",
+    "b": "W-N332",
+    "na": "N322",
+    "nb": "N332",
+    "endInfo": []
+   },
+   {
+    "sheet": 3,
+    "x": 1658,
+    "y": 1778,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N348",
+    "b": "W-N346",
+    "na": "N348",
+    "nb": "N346",
+    "endInfo": []
+   },
+   {
+    "sheet": 3,
+    "x": 1818,
+    "y": 1778,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N349",
+    "b": "W-N347",
+    "na": "N349",
+    "nb": "N347",
+    "endInfo": []
+   },
+   {
+    "sheet": 3,
+    "x": 2318,
+    "y": 1904,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N364",
+    "b": "W-N535a",
+    "na": "N364",
+    "nb": "N535a",
+    "endInfo": []
+   },
+   {
+    "sheet": 4,
+    "x": 766,
+    "y": 1618,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N381",
+    "b": "W-N382",
+    "na": "N381",
+    "nb": "N382",
+    "endInfo": []
+   },
+   {
+    "sheet": 4,
+    "x": 326,
+    "y": 1378,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N393",
+    "b": "W-N401",
+    "na": "N393",
+    "nb": "N401",
+    "endInfo": []
+   },
+   {
+    "sheet": 4,
+    "x": 1576,
+    "y": 278,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N409",
+    "b": "W-N410a",
+    "na": "N409",
+    "nb": "N410a",
+    "endInfo": []
+   },
+   {
+    "sheet": 4,
+    "x": 1576,
+    "y": 298,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N409",
+    "b": "W-N411a",
+    "na": "N409",
+    "nb": "N411a",
+    "endInfo": []
+   },
+   {
+    "sheet": 4,
+    "x": 1466,
+    "y": 1158,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N427",
+    "b": "W-N433a",
+    "na": "N427",
+    "nb": "N433a",
+    "endInfo": []
+   },
+   {
+    "sheet": 4,
+    "x": 1466,
+    "y": 1598,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N429",
+    "b": "W-N434a",
+    "na": "N429",
+    "nb": "N434a",
+    "endInfo": []
+   },
+   {
+    "sheet": 4,
+    "x": 1466,
+    "y": 1618,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N429",
+    "b": "W-N435a",
+    "na": "N429",
+    "nb": "N435a",
+    "endInfo": []
+   },
+   {
+    "sheet": 4,
+    "x": 1634,
+    "y": 1358,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N444",
+    "b": "W-N442",
+    "na": "N444",
+    "nb": "N442",
+    "endInfo": []
+   },
+   {
+    "sheet": 4,
+    "x": 1634,
+    "y": 1378,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N444",
+    "b": "W-N443",
+    "na": "N444",
+    "nb": "N443",
+    "endInfo": []
+   },
+   {
+    "sheet": 4,
+    "x": 920,
+    "y": 1128,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N444",
+    "b": "W-N537a",
+    "na": "N444",
+    "nb": "N537a",
+    "endInfo": []
+   },
+   {
+    "sheet": 5,
+    "x": 766,
+    "y": 1618,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N451",
+    "b": "W-N452",
+    "na": "N451",
+    "nb": "N452",
+    "endInfo": []
+   },
+   {
+    "sheet": 5,
+    "x": 326,
+    "y": 1378,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N463",
+    "b": "W-N471",
+    "na": "N463",
+    "nb": "N471",
+    "endInfo": []
+   },
+   {
+    "sheet": 5,
+    "x": 1576,
+    "y": 278,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N479",
+    "b": "W-N480a",
+    "na": "N479",
+    "nb": "N480a",
+    "endInfo": []
+   },
+   {
+    "sheet": 5,
+    "x": 1576,
+    "y": 298,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N479",
+    "b": "W-N481a",
+    "na": "N479",
+    "nb": "N481a",
+    "endInfo": []
+   },
+   {
+    "sheet": 5,
+    "x": 1466,
+    "y": 1158,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N497",
+    "b": "W-N503a",
+    "na": "N497",
+    "nb": "N503a",
+    "endInfo": []
+   },
+   {
+    "sheet": 5,
+    "x": 1466,
+    "y": 1598,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N499",
+    "b": "W-N504a",
+    "na": "N499",
+    "nb": "N504a",
+    "endInfo": []
+   },
+   {
+    "sheet": 5,
+    "x": 1466,
+    "y": 1618,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N499",
+    "b": "W-N505a",
+    "na": "N499",
+    "nb": "N505a",
+    "endInfo": []
+   },
+   {
+    "sheet": 5,
+    "x": 1634,
+    "y": 1358,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N514",
+    "b": "W-N512",
+    "na": "N514",
+    "nb": "N512",
+    "endInfo": []
+   },
+   {
+    "sheet": 5,
+    "x": 1634,
+    "y": 1378,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N514",
+    "b": "W-N513",
+    "na": "N514",
+    "nb": "N513",
+    "endInfo": []
+   },
+   {
+    "sheet": 5,
+    "x": 920,
+    "y": 1128,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N514",
+    "b": "W-N538a",
+    "na": "N514",
+    "nb": "N538a",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 1478,
+    "y": 386,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N542",
+    "b": "W-N543",
+    "na": "N542",
+    "nb": "N543",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 270,
+    "y": 1128,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N556",
+    "b": "W-N560",
+    "na": "N556",
+    "nb": "N560",
+    "endInfo": []
+   },
+   {
+    "sheet": 7,
+    "x": 225,
+    "y": 355,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N564a",
+    "b": "W-N563a",
+    "na": "N564a",
+    "nb": "N563a",
+    "endInfo": []
+   },
+   {
+    "sheet": 7,
+    "x": 665,
+    "y": 355,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N566a",
+    "b": "W-N565a",
+    "na": "N566a",
+    "nb": "N565a",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 498,
+    "y": 1073,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N567",
+    "b": "W-N530",
+    "na": "N567",
+    "nb": "N530",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 498,
+    "y": 1095,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N567",
+    "b": "W-N092b",
+    "na": "N567",
+    "nb": "N092b",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 498,
+    "y": 1139,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N567",
+    "b": "W-N411b",
+    "na": "N567",
+    "nb": "N411b",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 498,
+    "y": 1161,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N567",
+    "b": "W-N480b",
+    "na": "N567",
+    "nb": "N480b",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 918,
+    "y": 1084,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N568",
+    "b": "W-N558",
+    "na": "N568",
+    "nb": "N558",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 918,
+    "y": 1106,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N568",
+    "b": "W-N561",
+    "na": "N568",
+    "nb": "N561",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 918,
+    "y": 1150,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N568",
+    "b": "W-N579b",
+    "na": "N568",
+    "nb": "N579b",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 918,
+    "y": 1172,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N568",
+    "b": "W-N580b",
+    "na": "N568",
+    "nb": "N580b",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 1138,
+    "y": 1095,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N570",
+    "b": "W-N093b",
+    "na": "N570",
+    "nb": "N093b",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 1138,
+    "y": 1117,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N570",
+    "b": "W-N412b",
+    "na": "N570",
+    "nb": "N412b",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 1138,
+    "y": 1161,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N570",
+    "b": "W-N482b",
+    "na": "N570",
+    "nb": "N482b",
+    "endInfo": []
+   },
+   {
+    "sheet": 6,
+    "x": 1138,
+    "y": 1183,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N570",
+    "b": "W-N483b",
+    "na": "N570",
+    "nb": "N483b",
+    "endInfo": []
+   },
+   {
+    "sheet": 3,
+    "x": 2305,
+    "y": 1838,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N574a",
+    "b": "W-N573a",
+    "na": "N574a",
+    "nb": "N573a",
+    "endInfo": []
+   },
+   {
+    "sheet": 3,
+    "x": 738,
+    "y": 1298,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N317",
+    "b": "W-N315",
+    "na": "N317",
+    "nb": "N315",
+    "endInfo": []
+   },
+   {
+    "sheet": 3,
+    "x": 898,
+    "y": 1298,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N318",
+    "b": "W-N316",
+    "na": "N318",
+    "nb": "N316",
+    "endInfo": []
+   },
+   {
+    "sheet": 3,
+    "x": 2526,
+    "y": 1783,
+    "interior": false,
+    "interiorV": true,
+    "interiorH": false,
+    "a": "W-N356",
+    "b": "W-N363",
+    "na": "N356",
+    "nb": "N363",
+    "endInfo": []
+   }
+  ]
+ },
+ "c05": [],
+ "c14": []
+}

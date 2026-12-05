@@ -1,0 +1,995 @@
+{
+  "mode": "fast",
+  "startedAt": "2026-11-15T03:12:59.389Z",
+  "mwessVersion": "1.2.0",
+  "buildMs": 87,
+  "simpleRouteErr": [],
+  "structural": {
+    "label": "build v1.2.0",
+    "devices": 831,
+    "realDevices": 217,
+    "xrefDevices": 614,
+    "nets": 1185,
+    "endpointErrors": [],
+    "danglingNonBus": [],
+    "danglingBusTaps": [],
+    "pinReuse": [
+      {
+        "pin": "FV1:L1",
+        "count": 2,
+        "nets": [
+          "N034(SPD1-L1)",
+          "N089(PEC1-L)"
+        ]
+      },
+      {
+        "pin": "FV1:N",
+        "count": 2,
+        "nets": [
+          "N040(SPD1-N)",
+          "N090(PEC1-N)"
+        ]
+      },
+      {
+        "pin": "PEC1:AO",
+        "count": 2,
+        "nets": [
+          "N092a(PEC1-AO→PMU1/1)",
+          "N093a(PEC1-AO→PMU2/1)"
+        ]
+      },
+      {
+        "pin": "RCM1:ALM",
+        "count": 2,
+        "nets": [
+          "N126a(RCM1-ALM/1)",
+          "N127(RCM1-ALM→QF1脱扣)"
+        ]
+      },
+      {
+        "pin": "RCM2:ALM",
+        "count": 2,
+        "nets": [
+          "N148a(RCM2-ALM/1)",
+          "N149(RCM2-ALM→QF2脱扣)"
+        ]
+      },
+      {
+        "pin": "KGP1:1",
+        "count": 2,
+        "nets": [
+          "N345(熔断器1→主正)",
+          "N368(KF1-KGP进)"
+        ]
+      },
+      {
+        "pin": "KGP1:2",
+        "count": 3,
+        "nets": [
+          "N346(主正1→电表I+)",
+          "N348(电表1电压采样+)",
+          "N369(KF1-KGP出)"
+        ]
+      },
+      {
+        "pin": "KGN1:1",
+        "count": 3,
+        "nets": [
+          "N349(电表1电压采样-)",
+          "N350(枪1-→主负)",
+          "N370(KF1-KGN进)"
+        ]
+      },
+      {
+        "pin": "KGN1:2",
+        "count": 2,
+        "nets": [
+          "N351(主负1→霍尔进)",
+          "N371(KF1-KGN出)"
+        ]
+      },
+      {
+        "pin": "KGP2:1",
+        "count": 2,
+        "nets": [
+          "N376(熔断器2→主正)",
+          "N399(KF2-KGP进)"
+        ]
+      },
+      {
+        "pin": "KGP2:2",
+        "count": 3,
+        "nets": [
+          "N377(主正2→电表I+)",
+          "N379(电表2电压采样+)",
+          "N400(KF2-KGP出)"
+        ]
+      },
+      {
+        "pin": "KGN2:1",
+        "count": 3,
+        "nets": [
+          "N380(电表2电压采样-)",
+          "N381(枪2-→主负)",
+          "N401(KF2-KGN进)"
+        ]
+      },
+      {
+        "pin": "KGN2:2",
+        "count": 2,
+        "nets": [
+          "N382(主负2→霍尔进)",
+          "N402(KF2-KGN出)"
+        ]
+      },
+      {
+        "pin": "B14:P",
+        "count": 2,
+        "nets": [
+          "N430(簇1-4+→熔断)",
+          "N456(ES1-V采样)"
+        ]
+      },
+      {
+        "pin": "KMP1:1",
+        "count": 2,
+        "nets": [
+          "N431(熔断1-4→主正)",
+          "N451(ES1-预充并接)"
+        ]
+      },
+      {
+        "pin": "ES1N:B-",
+        "count": 2,
+        "nets": [
+          "N442(ES1-负进线)",
+          "N455a(储能柜1-→母线1/1)"
+        ]
+      },
+      {
+        "pin": "FU1:1",
+        "count": 2,
+        "nets": [
+          "N443(ES1-主正→熔断)",
+          "N453(ES1-R→熔断节点)"
+        ]
+      },
+      {
+        "pin": "ES1A:B+",
+        "count": 2,
+        "nets": [
+          "N446(ES1-Hall出→正进线)",
+          "N454a(储能柜1+→母线1/1)"
+        ]
+      },
+      {
+        "pin": "TA1:I+",
+        "count": 2,
+        "nets": [
+          "N447a(ES1-PMU1-支路电流+/1)",
+          "N449a(ES1-PMU2-支路电流+/1)"
+        ]
+      },
+      {
+        "pin": "TA1:I-",
+        "count": 2,
+        "nets": [
+          "N448a(ES1-PMU1-支路电流-/1)",
+          "N450a(ES1-PMU2-支路电流-/1)"
+        ]
+      },
+      {
+        "pin": "B24:P",
+        "count": 2,
+        "nets": [
+          "N505(簇2-4+→熔断)",
+          "N531(ES2-V采样)"
+        ]
+      },
+      {
+        "pin": "KMP2:1",
+        "count": 2,
+        "nets": [
+          "N506(熔断2-4→主正)",
+          "N526(ES2-预充并接)"
+        ]
+      },
+      {
+        "pin": "ES2N:B-",
+        "count": 2,
+        "nets": [
+          "N517(ES2-负进线)",
+          "N530a(储能柜2-→母线2/1)"
+        ]
+      },
+      {
+        "pin": "FU2:1",
+        "count": 2,
+        "nets": [
+          "N518(ES2-主正→熔断)",
+          "N528(ES2-R→熔断节点)"
+        ]
+      },
+      {
+        "pin": "ES2A:B+",
+        "count": 2,
+        "nets": [
+          "N521(ES2-Hall出→正进线)",
+          "N529a(储能柜2+→母线2/1)"
+        ]
+      },
+      {
+        "pin": "TA2:I+",
+        "count": 2,
+        "nets": [
+          "N522a(ES2-PMU1-支路电流+/1)",
+          "N524a(ES2-PMU2-支路电流+/1)"
+        ]
+      },
+      {
+        "pin": "TA2:I-",
+        "count": 2,
+        "nets": [
+          "N523a(ES2-PMU1-支路电流-/1)",
+          "N525a(ES2-PMU2-支路电流-/1)"
+        ]
+      },
+      {
+        "pin": "SR1:5",
+        "count": 2,
+        "nets": [
+          "N570(T1-0V→SR1硬切进)",
+          "N571(T2-0V→SR1硬切进)"
+        ]
+      },
+      {
+        "pin": "XT5:L",
+        "count": 2,
+        "nets": [
+          "N585(控制AC→FUT1)",
+          "N587(控制AC→FUT2)"
+        ]
+      },
+      {
+        "pin": "XT5:N",
+        "count": 2,
+        "nets": [
+          "N589(控制AC→T1-N)",
+          "N590(控制AC→T2-N)"
+        ]
+      }
+    ],
+    "xref": {
+      "pairs": 307,
+      "problems": []
+    },
+    "coils": [
+      {
+        "dev": "K0",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_BLEED"
+        ],
+        "a2": [
+          "WBT1:K0.V-"
+        ],
+        "hardCut": false,
+        "a2ok": true
+      },
+      {
+        "dev": "KA11",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KA1"
+        ],
+        "a2": [
+          "WBSAFE0:KA11.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KB11",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KB1"
+        ],
+        "a2": [
+          "WBSAFE0:KB11.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KA12",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KA2"
+        ],
+        "a2": [
+          "WBSAFE0:KA12.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KB12",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KB2"
+        ],
+        "a2": [
+          "WBSAFE0:KB12.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KA13",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KA3"
+        ],
+        "a2": [
+          "WBSAFE0:KA13.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KB13",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KB3"
+        ],
+        "a2": [
+          "WBSAFE0:KB13.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC11",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KC1"
+        ],
+        "a2": [
+          "WBSAFE0:KC11.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC12",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KC2"
+        ],
+        "a2": [
+          "WBSAFE0:KC12.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC13",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KC3"
+        ],
+        "a2": [
+          "WBSAFE0:KC13.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC14",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KC4"
+        ],
+        "a2": [
+          "WBSAFE0:KC14.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC15",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KC5"
+        ],
+        "a2": [
+          "WBSAFE0:KC15.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC16",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KC6"
+        ],
+        "a2": [
+          "WBSAFE0:KC16.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC17",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KC7"
+        ],
+        "a2": [
+          "WBSAFE0:KC17.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC18",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KC8"
+        ],
+        "a2": [
+          "WBSAFE0:KC18.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC19",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KC9"
+        ],
+        "a2": [
+          "WBSAFE0:KC19.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC110",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KC10"
+        ],
+        "a2": [
+          "WBSAFE0:KC110.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC111",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KC11"
+        ],
+        "a2": [
+          "WBSAFE0:KC111.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC112",
+        "closed": true,
+        "a1": [
+          "DCU1:DO_KC12"
+        ],
+        "a2": [
+          "WBSAFE0:KC112.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KA21",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KA1"
+        ],
+        "a2": [
+          "WBSAFE0:KA21.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KB21",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KB1"
+        ],
+        "a2": [
+          "WBSAFE0:KB21.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KA22",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KA2"
+        ],
+        "a2": [
+          "WBSAFE0:KA22.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KB22",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KB2"
+        ],
+        "a2": [
+          "WBSAFE0:KB22.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KA23",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KA3"
+        ],
+        "a2": [
+          "WBSAFE0:KA23.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KB23",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KB3"
+        ],
+        "a2": [
+          "WBSAFE0:KB23.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC21",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KC1"
+        ],
+        "a2": [
+          "WBSAFE0:KC21.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC22",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KC2"
+        ],
+        "a2": [
+          "WBSAFE0:KC22.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC23",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KC3"
+        ],
+        "a2": [
+          "WBSAFE0:KC23.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC24",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KC4"
+        ],
+        "a2": [
+          "WBSAFE0:KC24.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC25",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KC5"
+        ],
+        "a2": [
+          "WBSAFE0:KC25.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC26",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KC6"
+        ],
+        "a2": [
+          "WBSAFE0:KC26.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC27",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KC7"
+        ],
+        "a2": [
+          "WBSAFE0:KC27.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC28",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KC8"
+        ],
+        "a2": [
+          "WBSAFE0:KC28.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC29",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KC9"
+        ],
+        "a2": [
+          "WBSAFE0:KC29.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC210",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KC10"
+        ],
+        "a2": [
+          "WBSAFE0:KC210.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC211",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KC11"
+        ],
+        "a2": [
+          "WBSAFE0:KC211.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KC212",
+        "closed": true,
+        "a1": [
+          "DCU2:DO_KC12"
+        ],
+        "a2": [
+          "WBSAFE0:KC212.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KGP1",
+        "closed": true,
+        "a1": [
+          "CCU1:DO_KGP"
+        ],
+        "a2": [
+          "WBSAFE0:KGP1.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KGN1",
+        "closed": true,
+        "a1": [
+          "CCU1:DO_KGN"
+        ],
+        "a2": [
+          "WBSAFE0:KGN1.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KGP2",
+        "closed": true,
+        "a1": [
+          "CCU2:DO_KGP"
+        ],
+        "a2": [
+          "WBSAFE0:KGP2.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KGN2",
+        "closed": true,
+        "a1": [
+          "CCU2:DO_KGN"
+        ],
+        "a2": [
+          "WBSAFE0:KGN2.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KMP1",
+        "closed": true,
+        "a1": [
+          "BCU1:DO_KM"
+        ],
+        "a2": [
+          "WBSAFE0:KMP1.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KMN1",
+        "closed": true,
+        "a1": [
+          "BCU1:DO_KMN"
+        ],
+        "a2": [
+          "WBSAFE0:KMN1.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KMR1",
+        "closed": true,
+        "a1": [
+          "BCU1:DO_PRE"
+        ],
+        "a2": [
+          "WBSAFE0:KMR1.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KMP2",
+        "closed": true,
+        "a1": [
+          "BCU2:DO_KM"
+        ],
+        "a2": [
+          "WBSAFE0:KMP2.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KMN2",
+        "closed": true,
+        "a1": [
+          "BCU2:DO_KMN"
+        ],
+        "a2": [
+          "WBSAFE0:KMN2.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "KMR2",
+        "closed": true,
+        "a1": [
+          "BCU2:DO_PRE"
+        ],
+        "a2": [
+          "WBSAFE0:KMR2.V-"
+        ],
+        "hardCut": true,
+        "a2ok": true
+      },
+      {
+        "dev": "SR1",
+        "closed": true,
+        "a1": [
+          "SQ1:12"
+        ],
+        "a2": [
+          "WBT1:SR1.V-"
+        ],
+        "hardCut": false,
+        "a2ok": true
+      }
+    ],
+    "coilBad": [],
+    "fix": {
+      "K0_do": true,
+      "K0_a2_wbt1": true,
+      "safe0_feed": {
+        "wbt1_to_sr1_5": true,
+        "wbt2_to_sr1_5": true,
+        "sr1_6_to_safe0": true
+      },
+      "safetyChain": {
+        "feed_SB1": true,
+        "SB1_to_SQ1": true,
+        "SQ1_to_SR1A1": true,
+        "SR1A2_return": true,
+        "ch1_feed": true,
+        "ch1_out": true,
+        "ch2_feed": true,
+        "ch2_out": true
+      },
+      "safetyEnable": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "KMN": [
+        {
+          "cab": 1,
+          "sh_to_kmn": true,
+          "kmn_to_qfb": true,
+          "bcu_do": true,
+          "a2_safe0": true
+        },
+        {
+          "cab": 2,
+          "sh_to_kmn": true,
+          "kmn_to_qfb": true,
+          "bcu_do": true,
+          "a2_safe0": true
+        }
+      ],
+      "FB": [
+        {
+          "cab": 1,
+          "pack": 1,
+          "inOk": true,
+          "outOk": true
+        },
+        {
+          "cab": 1,
+          "pack": 2,
+          "inOk": true,
+          "outOk": true
+        },
+        {
+          "cab": 1,
+          "pack": 3,
+          "inOk": true,
+          "outOk": true
+        },
+        {
+          "cab": 1,
+          "pack": 4,
+          "inOk": true,
+          "outOk": true
+        },
+        {
+          "cab": 2,
+          "pack": 1,
+          "inOk": true,
+          "outOk": true
+        },
+        {
+          "cab": 2,
+          "pack": 2,
+          "inOk": true,
+          "outOk": true
+        },
+        {
+          "cab": 2,
+          "pack": 3,
+          "inOk": true,
+          "outOk": true
+        },
+        {
+          "cab": 2,
+          "pack": 4,
+          "inOk": true,
+          "outOk": true
+        }
+      ],
+      "RCM2": {
+        "phases": true,
+        "alm_di": true,
+        "alm_trip": true,
+        "aux": true
+      },
+      "PJ3": {
+        "phases": true,
+        "rs485": true
+      },
+      "RI2": {
+        "bus": true,
+        "pe": true,
+        "alm": true,
+        "aux": true,
+        "rs485": true
+      },
+      "QF_trip": {
+        "qf1": true,
+        "qf2": true
+      },
+      "PG_gunSide": [
+        {
+          "gun": 1,
+          "vp": true,
+          "vn": true
+        },
+        {
+          "gun": 2,
+          "vp": true,
+          "vn": true
+        }
+      ],
+      "MF1_do": true,
+      "T_independent": {
+        "fut1": true,
+        "fut2": true,
+        "no_jumper": true,
+        "pe": true
+      },
+      "FL_2p": true,
+      "selfNets": 0,
+      "pmSpec": [],
+      "precharge": [
+        true,
+        true
+      ],
+      "gunChain": [
+        true,
+        true
+      ],
+      "busPolarityBad": 0
+    }
+  },
+  "ALL_FIX_OK": true,
+  "finishedAt": "2026-11-15T03:12:59.602Z"
+}

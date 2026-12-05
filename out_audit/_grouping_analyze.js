@@ -1,0 +1,16 @@
+const path = require('node:path');
+const fs = require('node:fs');
+const ROOT = path.join(__dirname, '..');
+global.window = global;
+['evse-core.js','evse-mwess-core.js','evse-starring-core.js','evse-grouping-core.js','evse-vendor-kb.js','evse-source.js','evse-geo.js','evse-labelfix.js'].forEach(f => require(path.join(ROOT, f)));
+const cfg = process.argv[2] ? JSON.parse(process.argv[2]) : { family: 'grouping' };
+const d = window.EVSE_GEO.generate(cfg);
+fs.writeFileSync(path.join(__dirname, '_grouping_design.json'), JSON.stringify({ sheets: d.sheets, devices: d.devices.map(x=>({id:x.id,sheet:x.sheet,x:x.x,y:x.y,tag:x.tag,w:x.sym.w,h:x.sym.h,xref:!!x.xref})), nets: d.nets, wires: d.wires, audit: { grade: d.audit.grade, blocking: (d.audit.blocking||[]).map(b=>b.id), items: d.audit.items.filter(i=>i.ok===false).map(i=>({id:i.id,level:i.level,detail:i.detail})) } }));
+const byId = {}; d.devices.forEach(x => byId[x.id] = x);
+const unrouted = d.nets.filter(n => n.err);
+console.log('config=' + JSON.stringify(cfg));
+console.log('devices=' + d.devices.length, 'nets=' + d.nets.length, 'wires=' + d.wires.length, 'unrouted=' + unrouted.length);
+console.log('blocking=' + JSON.stringify((d.audit.blocking||[]).map(b=>b.id)));
+unrouted.forEach(n => console.log(' ', n.id, '['+n.cls+']', n.name, '::', n.a.d+':'+n.a.p, '->', n.b.d+':'+n.b.p, '(sh '+(byId[n.a.d]?byId[n.a.d].sheet:'?')+')'));
+const c03 = d.audit.items.find(i=>i.id==='C03');
+console.log('C03:', c03 ? c03.detail : 'none');
