@@ -7,14 +7,14 @@
  *
  * 系统构成（默认档位）
  *   充电主机：CMS + 2×PMU + 2×DCU + 6×AC/DC(80kW)
- *             + 24×双向DC/DC(80kW) + 功率投切接触器矩阵 + 液冷 + 保护
+ *             + 24×NIUERA XED40MHG-FAC 单向DC/DC(40kW) + 功率投切接触器矩阵 + 液冷 + 保护
  *   充电终端：2×CCU + 2×液冷枪(1500V/1500A)
  *   储能柜×2：151.5kWh 电池簇 + BCU/BMU + 预充 + 分流器 + 液冷 + 消防
  *
  * 关键拓扑（3.1）
  *   6×AC/DC 直流侧并成 3 组(160kW) → DCU "3进2出" 投切 → 枪 / 直流母线
  *   两路直流母线，各接 1 个储能柜 + 12×DC/DC 母线侧
- *   24×DC/DC 车辆侧并成 12 组(160kW) → DCU "12进1出" 投切 → 枪（可逆放）
+ *   24×DC/DC 车辆侧并成 12 组(80kW) → DCU "12进1出" 投切 → 枪（单向输出）
  * ============================================================ */
 window.EVSE_MWESS = (function () {
   'use strict';
@@ -35,7 +35,8 @@ window.EVSE_MWESS = (function () {
       name: '兆瓦极充 · 储能系统',
       acdcKw: 80,          // 单台 AC/DC
       acdcCount: 6,        // 2~6
-      dcdcKw: 80,          // 单台双向 DC/DC
+      dcdcKw: 40,          // 单台 NIUERA XED40MHG-FAC 单向 DC/DC
+      dcdcDirection: 'unidirectional', // unidirectional | bidirectional
       dcdcCount: 24,
       acIn: 2,             // 路三相交流进线
       gunCount: 2,
@@ -55,7 +56,8 @@ window.EVSE_MWESS = (function () {
     const p = Object.assign(defaults(), par || {});
     const num = function (v, fallback) { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : fallback; };
     p.acdcKw = Math.max(20, Math.min(160, Math.round(num(p.acdcKw, 80))));
-    p.dcdcKw = Math.max(20, Math.min(160, Math.round(num(p.dcdcKw, 80))));
+    p.dcdcKw = Math.max(20, Math.min(160, Math.round(num(p.dcdcKw, 40))));
+    p.dcdcDirection = p.dcdcDirection === 'bidirectional' ? 'bidirectional' : 'unidirectional';
     const acdcChoices = [2, 4, 6];
     p.acdcCount = acdcChoices.reduce(function (best, n) {
       return Math.abs(n - num(p.acdcCount, 6)) < Math.abs(best - num(p.acdcCount, 6)) ? n : best;
@@ -86,46 +88,67 @@ window.EVSE_MWESS = (function () {
     ercType: ercType || 'unclassified', ercStatus: ercType ? (ercStatus || 'modeled') : 'unknown', ercSourceId: ercSourceId || null
   });
 
-  /* ---- 80kW 液冷 AC/DC 模块 ---- */
+  /* ---- EVR2000-80000D 80kW 液冷 AC/DC 模块 ----
+   * 接口严格按《EVR2000-80000D 系列模块用户手册》表4-1：
+   * 1~3 为三相交流输入、4 为 PE；1/2 为 OUT-、3/4 为 OUT+；
+   * 5/6 为 CAN+ / CAN-；7~10 空针；11/12 为 STOP+ / STOP-。
+   * 注意：模块没有 N 端子，STOP+ 要求 9~15V 使能电压。 */
   S.acdcMod = function (tag, kw) {
     const C = CORE();
     return C.makeBox({
       w: 132, minH: 104, glyph: 'acdc', title: 'AC/DC 模块', sub: kw + 'kW 液冷',
-      top: ['L1', 'L2', 'L3', 'N'].map(n => ({ n, name: n, k: 'AC', t: 'in' })),
+      top: [
+        { n: 'L1', name: '1 L1', k: 'AC', t: 'in' },
+        { n: 'L2', name: '2 L2', k: 'AC', t: 'in' },
+        { n: 'L3', name: '3 L3', k: 'AC', t: 'in' },
+        { n: 'PE', name: '4 PE', k: 'PE', t: 'in' }
+      ],
       bottom: [
-        { n: 'DC+', name: 'DC+', k: 'DC', t: 'out' },
-        { n: 'DC-', name: 'DC-', k: 'DC', t: 'out' },
-        { n: 'PE', name: 'PE', k: 'PE', t: 'in' }
+        { n: 'OUT-1', name: '1 OUT-', k: 'DC', t: 'out' },
+        { n: 'OUT-2', name: '2 OUT-', k: 'DC', t: 'out' },
+        { n: 'OUT+1', name: '3 OUT+', k: 'DC', t: 'out' },
+        { n: 'OUT+2', name: '4 OUT+', k: 'DC', t: 'out' }
       ],
       right: [
-        { n: 'CANH', name: 'CANH', k: 'COMM', t: 'bi' },
-        { n: 'CANL', name: 'CANL', k: 'COMM', t: 'bi' }
+        { n: 'CANH', name: '5 CAN+ / CANH', k: 'COMM', t: 'bi' },
+        { n: 'CANL', name: '6 CAN- / CANL', k: 'COMM', t: 'bi' },
+        { n: 'STOP+', name: '11 STOP+ (9~15V)', k: 'SAF', t: 'in' },
+        { n: 'STOP-', name: '12 STOP-', k: 'SAF', t: 'in' }
       ],
       tpitch: 26, bpitch: 44
     });
   };
 
-  /* ---- 80kW 液冷双向 DC/DC 模块 ----
-   * 母线侧 B+/B-（接直流母线 / 储能柜）
-   * 车辆侧 V+/V-（经 DCU 投切到充电枪） */
-  S.dcdcMod = function (tag, kw) {
+  /* ---- NIUERA XED40MHG-FAC 40kW / 1500V 单向 DC/DC 模块 ----
+   * 手册 2.1.2：输入插座 1=DC-、2=DC+、3=PE；
+   * 输出插座 1=DC-、3=DC+、5/6=Drive in 地；11=CAN+、12=CAN-。
+   * 系统逻辑上 B+/B- 为输入母线侧，V+/V- 为输出车辆侧；该模块不是双向模块。 */
+  S.dcdcMod = function (tag, kw, direction) {
     const C = CORE();
+    const bi = direction === 'bidirectional';
     return C.makeBox({
-      w: 132, minH: 104, glyph: 'dcdc', title: '双向 DC/DC', sub: kw + 'kW 液冷',
+      w: 132, minH: bi ? 104 : 116, glyph: 'dcdc', title: bi ? '双向 DC/DC' : '单向 DC/DC', sub: bi ? (kw + 'kW · 双向型号待确认') : (kw + 'kW · XED40MHG-FAC'),
       left: [
-        { n: 'B+', name: 'B+', k: 'ESS', t: 'bi' },
-        { n: 'B-', name: 'B-', k: 'ESS', t: 'bi' }
+        { n: 'B+', name: bi ? 'B+' : '2 IN+', k: 'ESS', t: bi ? 'bi' : 'in' },
+        { n: 'B-', name: bi ? 'B-' : '1 IN-', k: 'ESS', t: bi ? 'bi' : 'in' }
       ],
       right: [
-        { n: 'V+', name: 'V+', k: 'DC', t: 'bi' },
-        { n: 'V-', name: 'V-', k: 'DC', t: 'bi' }
-      ],
-      bottom: [
+        { n: 'V+', name: bi ? 'V+' : '3 OUT+', k: 'DC', t: bi ? 'bi' : 'out' },
+        { n: 'V-', name: bi ? 'V-' : '1 OUT-', k: 'DC', t: bi ? 'bi' : 'out' }
+      ].concat(bi ? [] : [
+        { n: 'CANH', name: '11 CAN+ / CANH', k: 'COMM', t: 'bi' },
+        { n: 'CANL', name: '12 CAN- / CANL', k: 'COMM', t: 'bi' }
+      ]),
+      bottom: bi ? [
         { n: 'CANH', name: 'CANH', k: 'COMM', t: 'bi' },
         { n: 'CANL', name: 'CANL', k: 'COMM', t: 'bi' },
         { n: 'PE', name: 'PE', k: 'PE', t: 'in' }
+      ] : [
+        { n: 'PE', name: '3 IN PE', k: 'PE', t: 'in' },
+        { n: 'DRIVE_IN', name: '5 Drive in', k: 'PE', t: 'in' },
+        { n: 'DRIVE_IN-', name: '6 Drive in-', k: 'PE', t: 'in' }
       ],
-      bpitch: 40, pitch: 22
+      bpitch: bi ? 40 : 42, pitch: 22
     });
   };
 
@@ -506,6 +529,7 @@ window.EVSE_MWESS = (function () {
     /* 预断路分配排：QS 输出节点 = QF 输入 + EMC 前置。旧版 QS 每极挂 2 条网，布线失败。 */
     const ACBARS = [{ name: 'L1', k: 'AC' }, { name: 'L2', k: 'AC' }, { name: 'L3', k: 'AC' }, { name: 'N', k: 'AC' }];
     const PHASES = ['L1', 'L2', 'L3', 'N'];
+    const MODULE_AC_PHASES = ['L1', 'L2', 'L3'];
     for (let r = 1; r <= p.acIn; r++) {
       dev({
         id: 'WQA' + r, sheet: SH.AC, tag: 'WQA' + r, name: '预断路分配排 ' + r, spec: 'AC 380V 3P+N',
@@ -528,7 +552,7 @@ window.EVSE_MWESS = (function () {
     for (let r = 1; r <= p.acIn; r++) {
       const wbaTaps = [{ id: 'IN', wires: PHASES, side: 'N', label: 'QF' + r, gap: 64 }];
       for (let i = 1; i <= acdc; i++) {
-        if (((i - 1) % 2) + 1 === r) wbaTaps.push({ id: 'A' + i, wires: PHASES, side: 'S', label: 'A' + i, gap: 64 });
+        if (((i - 1) % 2) + 1 === r) wbaTaps.push({ id: 'A' + i, wires: MODULE_AC_PHASES, side: 'S', label: 'A' + i, gap: 64 });
       }
       wbaTaps.push({ id: 'FV', wires: PHASES, side: 'S', label: 'SPD' + r, gap: 64 });
       /* 两路进线均配置剩余电流监测与交流计量（P1-4） */
@@ -549,7 +573,7 @@ window.EVSE_MWESS = (function () {
     }
 
     /* ---------- 页1：AC/DC 模块 + 直流侧 3 组汇流 ----------
-     * 模块拓扑是“上进下出”：顶部 L1~N、底部 DC±/PE、右侧 CAN。
+     * 模块拓扑是“上进下出”：顶部 L1~L3+PE、底部双端子 DC±、右侧 CAN/STOP。
      * 页1分区（左右流）：进线列 → WBA 母排（上）→ 计量列 → 模块阵列（右，行=WA组）→ 每行 WA 汇流 → 底部 PE/CAN。
      * 模块列与 RCM/PJ 列之间留 220 宽垂直走廊，保证每相抽头到模块顶部都有独立车道。 */
     for (let i = 1; i <= acdc; i++) {
@@ -558,7 +582,7 @@ window.EVSE_MWESS = (function () {
         sym: S.acdcMod('A' + i, p.acdcKw), x: 2390 + ((i - 1) % 2) * 200, y: 340 + Math.floor((i - 1) / 2) * 230
       });
       const inR = ((i - 1) % 2) + 1;   // 奇数模块挂进线1，偶数挂进线2
-      PHASES.forEach(function (ph) {
+      MODULE_AC_PHASES.forEach(function (ph) {
         net(pin('WBA' + inR, 'A' + i + '.' + ph), pin('A' + i, ph), 'AC', { name: 'A' + i + '-' + ph });
       });
     }
@@ -594,8 +618,10 @@ window.EVSE_MWESS = (function () {
     for (let g = 1; g <= grpA; g++) {
       const a1 = 2 * g - 1, a2 = 2 * g;
       const waTaps = [
-        { id: 'M1', wires: ['DC+', 'DC-'], side: 'S', label: 'A' + a1, gap: 90 },
-        { id: 'M2', wires: ['DC+', 'DC-'], side: 'S', label: 'A' + a2, gap: 90 },
+        { id: 'M1A', wires: ['DC+', 'DC-'], side: 'S', label: 'A' + a1 + '端子1/3', gap: 90 },
+        { id: 'M1B', wires: ['DC+', 'DC-'], side: 'S', label: 'A' + a1 + '端子2/4', gap: 90 },
+        { id: 'M2A', wires: ['DC+', 'DC-'], side: 'S', label: 'A' + a2 + '端子1/3', gap: 90 },
+        { id: 'M2B', wires: ['DC+', 'DC-'], side: 'S', label: 'A' + a2 + '端子2/4', gap: 90 },
         { id: 'KA1', wires: ['DC+', 'DC-'], side: 'S', label: 'KA枪1', gap: 70 },
         { id: 'KA2', wires: ['DC+', 'DC-'], side: 'S', label: 'KA枪2', gap: 70 },
         { id: 'KB1', wires: ['DC+', 'DC-'], side: 'S', label: 'KB储1', gap: 70 },
@@ -608,10 +634,14 @@ window.EVSE_MWESS = (function () {
         sym: C.makeBus({ bars: [{ name: 'DC+', k: 'DC' }, { name: 'DC-', k: 'DC' }], taps: waTaps, dropPitch: 40 }),
         x: 2900, y: 440 + (g - 1) * 230
       });
-      net(pin('A' + a1, 'DC+'), pin('WA' + g, 'M1.DC+'), 'DC', { name: 'WA' + g + 'M1+' });
-      net(pin('A' + a1, 'DC-'), pin('WA' + g, 'M1.DC-'), 'DC', { name: 'WA' + g + 'M1-' });
-      net(pin('A' + a2, 'DC+'), pin('WA' + g, 'M2.DC+'), 'DC', { name: 'WA' + g + 'M2+' });
-      net(pin('A' + a2, 'DC-'), pin('WA' + g, 'M2.DC-'), 'DC', { name: 'WA' + g + 'M2-' });
+      net(pin('A' + a1, 'OUT+1'), pin('WA' + g, 'M1A.DC+'), 'DC', { name: 'WA' + g + 'M1-OUT+1' });
+      net(pin('A' + a1, 'OUT-1'), pin('WA' + g, 'M1A.DC-'), 'DC', { name: 'WA' + g + 'M1-OUT-1' });
+      net(pin('A' + a1, 'OUT+2'), pin('WA' + g, 'M1B.DC+'), 'DC', { name: 'WA' + g + 'M1-OUT+2' });
+      net(pin('A' + a1, 'OUT-2'), pin('WA' + g, 'M1B.DC-'), 'DC', { name: 'WA' + g + 'M1-OUT-2' });
+      net(pin('A' + a2, 'OUT+1'), pin('WA' + g, 'M2A.DC+'), 'DC', { name: 'WA' + g + 'M2-OUT+1' });
+      net(pin('A' + a2, 'OUT-1'), pin('WA' + g, 'M2A.DC-'), 'DC', { name: 'WA' + g + 'M2-OUT-1' });
+      net(pin('A' + a2, 'OUT+2'), pin('WA' + g, 'M2B.DC+'), 'DC', { name: 'WA' + g + 'M2-OUT+2' });
+      net(pin('A' + a2, 'OUT-2'), pin('WA' + g, 'M2B.DC-'), 'DC', { name: 'WA' + g + 'M2-OUT-2' });
     }
 
     /* ---------- 页1：交流侧安全 / 计量 / 接地（A01/A03/A04/A12） ---------- */
@@ -653,7 +683,7 @@ window.EVSE_MWESS = (function () {
       { id: 'RI1', wires: ['PE'], side: 'N', label: 'IMD', gap: 64 }
     ];
     for (let i = 1; i <= acdc; i++) peTaps.push({ id: 'MOD' + i, wires: ['PE'], side: 'N', label: 'A' + i, gap: 64 });
-    ['FV1', 'FV2', 'FE1', 'FE2', 'PEC', 'PMU1', 'PMU2', 'CMS', 'XT5', 'T1', 'T2', 'RI2', 'GUNCCU1', 'GUNCCU2', 'GUNXG1', 'GUNXG2',
+    ['FV1', 'FV2', 'FE1', 'FE2', 'PEC', 'PMU1', 'PMU2', 'CMS', 'XT5', 'T1', 'T2', 'T3', 'RI2', 'GUNCCU1', 'GUNCCU2', 'GUNXG1', 'GUNXG2',
       'ES1BCU', 'ES1XT', 'ES1FL', 'ES1LC', 'ES2BCU', 'ES2XT', 'ES2FL', 'ES2LC'].forEach(function (id) {
       peTaps.push({ id: id, wires: ['PE'], side: 'S', label: id.replace(/^ES[12]/, 'ES').replace(/^(GUNCCU|GUNXG|MOD|XT)/, ''), gap: 64 });
     });
@@ -671,8 +701,8 @@ window.EVSE_MWESS = (function () {
       const side = i <= 12 ? 1 : 2;    // 1~12 挂直流母线1，13~24 挂直流母线2
       const pos = ((i - 1) % 12) + 1;  // 第几排
       dev({
-        id: 'D' + i, sheet: SH.DC, tag: 'D' + i, name: '双向 DC/DC 模块', spec: p.dcdcKw + 'kW · 母线↔车辆 1500V',
-        sym: S.dcdcMod('D' + i, p.dcdcKw), x: 760 + (side - 1) * 320, y: 110 + (pos - 1) * 114
+        id: 'D' + i, sheet: SH.DC, tag: 'D' + i, name: p.dcdcDirection === 'bidirectional' ? '双向 DC/DC 模块' : 'NIUERA 单向 DC/DC 模块', spec: p.dcdcDirection === 'bidirectional' ? (p.dcdcKw + 'kW · 双向型号待确认 · 1500V') : (p.dcdcKw + 'kW · XED40MHG-FAC · 1500V'),
+        sym: S.dcdcMod('D' + i, p.dcdcKw, p.dcdcDirection), x: 760 + (side - 1) * 320, y: 110 + (pos - 1) * 114
       });
     }
     const canDTaps = [{ id: 'IN', wires: ['CANH', 'CANL'], side: 'N', label: 'AC/DC总线', gap: 54 }];
@@ -686,6 +716,11 @@ window.EVSE_MWESS = (function () {
       net(pin('D' + i, 'CANH'), pin('WBCANM2', 'D' + i + '.CANH'), 'COMM', { name: 'D' + i + '-CANH' });
       net(pin('D' + i, 'CANL'), pin('WBCANM2', 'D' + i + '.CANL'), 'COMM', { name: 'D' + i + '-CANL' });
       net(pin('D' + i, 'PE'), pin('WBCANM2', 'D' + i + '.PE'), 'PE', { name: 'D' + i + '-PE' });
+      if (p.dcdcDirection !== 'bidirectional') {
+        /* 单向型号手册输出插座 5/6 为 Drive in 地端，与模块 PE 同一保护接地节点。 */
+        net(pin('D' + i, 'DRIVE_IN'), pin('D' + i, 'PE'), 'PE', { name: 'D' + i + '-DriveIn-PE' });
+        net(pin('D' + i, 'DRIVE_IN-'), pin('D' + i, 'PE'), 'PE', { name: 'D' + i + '-DriveInMinus-PE' });
+      }
     }
     net(pin('PE1', 'MODX.PE'), pin('WBCANM2', 'PEMAIN.PE'), 'PE', { name: 'PE1→DC/DC PE 母排' });
     /* 直流母线：1 / 2，每路各接 12 台 DC/DC 母线侧 + 储能柜。
@@ -963,9 +998,12 @@ window.EVSE_MWESS = (function () {
     dev({ id: 'GW1', sheet: SH.CTL, tag: 'GW1', name: 'RS485 / Modbus 网关', spec: '5 路隔离 RS485 → LAN', sym: S.rtuGateway(), x: 850, y: 380 });
     dev({ id: 'T1', sheet: SH.CTL, tag: 'T1', name: '辅助电源 24V(控制)', spec: 'AC220→DC24V · 独立输入熔断', sym: C.makeBox({ w: 110, minH: 74, title: '辅助电源', sub: 'DC24V', left: [{ n: 'L', name: 'L', k: 'AC', t: 'in' }, { n: 'N', name: 'N', k: 'AC', t: 'in' }], right: [{ n: 'V+', name: 'V+', k: 'AUX', t: 'out' }, { n: 'V-', name: 'V-', k: 'AUX', t: 'out' }], bottom: [{ n: 'PE', name: 'PE', k: 'PE', t: 'in' }], pitch: 20, bpitch: 40 }), x: 700, y: 120 });
     dev({ id: 'T2', sheet: SH.CTL, tag: 'T2', name: '辅助电源 24V(主回路)', spec: 'AC220→DC24V · 独立输入熔断', sym: C.makeBox({ w: 110, minH: 74, title: '辅助电源', sub: 'DC24V 主', left: [{ n: 'L', name: 'L', k: 'AC', t: 'in' }, { n: 'N', name: 'N', k: 'AC', t: 'in' }], right: [{ n: 'V+', name: 'V+', k: 'AUX', t: 'out' }, { n: 'V-', name: 'V-', k: 'AUX', t: 'out' }], bottom: [{ n: 'PE', name: 'PE', k: 'PE', t: 'in' }], pitch: 20, bpitch: 40 }), x: 900, y: 120 });
+    /* EVR STOP+ 要求 9~15V，单独设置 12V 辅源，禁止把 24V 直接接入模块。 */
+    dev({ id: 'T3', sheet: SH.CTL, tag: 'T3', name: '模块使能辅助电源', spec: 'AC220→DC12V · STOP+ 9~15V（安全链切断策略待工程确认）', sym: C.makeBox({ w: 132, minH: 74, title: '辅助电源', sub: 'DC12V STOP', left: [{ n: 'L', name: 'L', k: 'AC', t: 'in' }, { n: 'N', name: 'N', k: 'AC', t: 'in' }], right: [{ n: 'V+', name: 'V+', k: 'SAF', t: 'out' }, { n: 'V-', name: 'V-', k: 'SAF', t: 'out' }], bottom: [{ n: 'PE', name: 'PE', k: 'PE', t: 'in' }], pitch: 20, bpitch: 40 }), x: 1100, y: 120 });
     /* 辅源输入熔断：XT5 各自取电，T1/T2 不再并接（P2） */
     dev({ id: 'FUT1', sheet: SH.CTL, tag: 'FUT1', name: 'T1 输入熔断器', spec: 'AC220V 辅源输入保护', sym: C.makeFuse({ k: 'AC' }), x: 600, y: 120 });
     dev({ id: 'FUT2', sheet: SH.CTL, tag: 'FUT2', name: 'T2 输入熔断器', spec: 'AC220V 辅源输入保护', sym: C.makeFuse({ k: 'AC' }), x: 820, y: 60 });
+    dev({ id: 'FUT3', sheet: SH.CTL, tag: 'FUT3', name: 'T3 输入熔断器', spec: 'AC220V / 12V STOP 辅源输入保护', sym: C.makeFuse({ k: 'AC' }), x: 1020, y: 60 });
 
     /* 24V 辅源分配母排：T1/T2 每个输出端子只接母排 IN；所有负载各自独立抽头。
      * 旧版几十条 net(T1:V±, 负载) 共享 T1 端子，是 MWESS 未布线失败的最大来源（约 70 条）。 */
@@ -1004,6 +1042,15 @@ window.EVSE_MWESS = (function () {
     });
     net(pin('T2', 'V+'), pin('WBT2', 'IN.V+'), 'AUX', { name: 'T2-24V+母排' });
     net(pin('T2', 'V-'), pin('WBT2', 'IN.V-'), 'AUX', { name: 'T2-24V-母排' });
+    const stopTaps = [{ id: 'IN', wires: ['STOP+', 'STOP-'], side: 'N', label: 'T3', gap: 68 }];
+    for (let i = 1; i <= acdc; i++) stopTaps.push({ id: 'A' + i, wires: ['STOP+', 'STOP-'], side: 'S', label: 'A' + i, gap: 48 });
+    dev({ id: 'WBSTOP', sheet: SH.CTL, tag: 'WBSTOP', name: 'AC/DC 模块 STOP 12V 使能母排', spec: 'T3 DC12V；STOP+ 9~15V，STOP- 回路（安全链切断策略待确认）', sym: C.makeBus({ bars: [{ name: 'STOP+', k: 'SAF' }, { name: 'STOP-', k: 'SAF' }], taps: stopTaps, dropPitch: 24, barPitch: 28 }), x: 1280, y: 420 });
+    net(pin('T3', 'V+'), pin('WBSTOP', 'IN.STOP+'), 'SAF', { name: 'T3-12V-STOP+' });
+    net(pin('T3', 'V-'), pin('WBSTOP', 'IN.STOP-'), 'SAF', { name: 'T3-0V-STOP-' });
+    for (let i = 1; i <= acdc; i++) {
+      net(pin('A' + i, 'STOP+'), pin('WBSTOP', 'A' + i + '.STOP+'), 'SAF', { name: 'A' + i + '-STOP+' });
+      net(pin('A' + i, 'STOP-'), pin('WBSTOP', 'A' + i + '.STOP-'), 'SAF', { name: 'A' + i + '-STOP-' });
+    }
 
     /* 线圈回线安全母排 WBSAFE0（P1-6）：全部功率接触器（KA/KB/KC/KGP/KGN/KMP/KMN/KMR）
      * 线圈 A2 回线集中于此，由 SR1 第3极(5-6)硬切。急停/门禁断开 → 所有线圈失电，
@@ -1079,9 +1126,13 @@ window.EVSE_MWESS = (function () {
     net(pin('FUT2', '2'), pin('T2', 'L'), 'AC', { name: 'FUT2→T2-L' });
     net(pin('XT5', 'N'), pin('T1', 'N'), 'AC', { name: '控制AC→T1-N' });
     net(pin('XT5', 'N'), pin('T2', 'N'), 'AC', { name: '控制AC→T2-N' });
+    net(pin('XT5', 'L'), pin('FUT3', '1'), 'AC', { name: '控制AC→FUT3' });
+    net(pin('FUT3', '2'), pin('T3', 'L'), 'AC', { name: 'FUT3→T3-L' });
+    net(pin('XT5', 'N'), pin('T3', 'N'), 'AC', { name: '控制AC→T3-N' });
     net(pin('XT5', 'PE'), pin('PE1', 'XT5.PE'), 'PE', { name: '控制AC-PE' });
     net(pin('T1', 'PE'), pin('PE1', 'T1.PE'), 'PE', { name: 'T1-PE' });
     net(pin('T2', 'PE'), pin('PE1', 'T2.PE'), 'PE', { name: 'T2-PE' });
+    net(pin('T3', 'PE'), pin('PE1', 'T3.PE'), 'PE', { name: 'T3-PE' });
     dev({ id: 'AT1', sheet: SH.CTL, tag: 'AT1', name: 'CMS 4G 天线', spec: '吸盘 / 胶棒天线', sym: C.makeBox({ w: 76, minH: 56, title: '4G 天线', left: [{ n: 'A', name: 'A', k: 'COMM', t: 'bi' }], pitch: 20 }), x: 170, y: 270 });
     net(pin('CMS', '4G'), pin('AT1', 'A'), 'COMM', { name: 'CMS-4G天线' });
     net(pin('CMS', 'LAN_A'), pin('SW', 'P1'), 'COMM', { name: 'CMS-LAN-A→SW-P1' });

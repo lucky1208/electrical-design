@@ -54,15 +54,15 @@
 - 布线后按线段、器件和标注范围自动重算图框；七页均无线路越框。右侧独立 BOM 栏与电气图框、走线、器件占位和标题栏分开。
 - 跨页符搜索范围扩展到远端空闲通道，避免高扇出电源引用符重叠；净空审计按实时器件引脚坐标识别端子外引段。
 
-## 审计结果（当前 strict 路由基线，2026-11-15）
+## 审计结果（当前 strict 路由基线，2026-12-05）
 
-> `out_mwess/mwess-audit.json` 与同目录 SVG 是 2026-10-20 的旧快照，不代表当前代码；当前数字以 [`docs/audit-status.md`](docs/audit-status.md) 和 [`tests/e2e-baseline.json`](tests/e2e-baseline.json) 为准。
+> `out_mwess/` 由 `npm run export:mwess` 从当前生成器重新生成，记录当前严格路由结果；它不代表生产或施工签署状态。四场景对比数字以 [`docs/audit-status.md`](docs/audit-status.md) 和 [`tests/e2e-baseline.json`](tests/e2e-baseline.json) 为准。
 
 默认场景（7 页，831 个器件，1,185 条网络）在 strict 路由下：
 
 - 生成 1,170 条走线，**15 条网络没有合法路径**，明确标记 `ROUTE_NO_CLEAR_PATH`；不使用穿器件或重叠线兜底。
 - 审计等级 **D / BLOCKED**，阻断项为 **B02、C03**：B02=15、C03=4；另有 C08=1 条压字警告。C05/C07/C09/C14/C02/C11/C12/C13 均为 0。
-- 2026-11-15 轮：C03 从 60 降到 4（水平共线断点伪影合并 + 引脚级跨越标记 + detouch 双向扩展）；保护/控制缺口闭环（见上节）；新增**有界拆线重布 rip-up（2 轮）**救回 23 条，未布线 38→15（-61%）。
+- 2026-12-05 复跑：C03 保持 4 处端点接触；保护/控制缺口闭环（见上节）；有界拆线重布后仍有 15 条网络无合法路径，严格模式明确保留 `ROUTE_NO_CLEAR_PATH`，不伪造走线。
 - 剩余 15 条失败是布局通道容量硬拥塞：A6-L2 长跨页、D23/D24 CAN 尾排、KC22/KC25 线圈驱动、枪页 KF→KGP 粘连采样、BCU PE 跨页符馈线、插箱熔断引线。这些不是网表错误——所有网络仍为 pin→pin 并可在导出 JSON 中追溯。局部坐标微调（KF 右移等）实测触发不利局部极小迁移已回退，须阶段 2 全局布线根治。
 - 修复计划见 [`UPGRADE_PLAN.md`](UPGRADE_PLAN.md) 与 [`AUDIT_REPORT_2026-11-15.md`](AUDIT_REPORT_2026-11-15.md)：根本解为阶段 2 协商拥塞布线（PathFinder）+ 系统性布局重排。
 

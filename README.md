@@ -29,6 +29,7 @@
 | `evse-source.js` | **原始来源登记 + 证据图谱（V2）**：标准/器件手册/试验/现场/运行/经济/事故/假设的来源台账、要求覆盖、来源包导入导出 | ~250 |
 | `evse-calc.js` | **工程校核内核（V2）**：载流/降容/压降/短路/保护曲线/变压器/储能/热/并网/电能质量/消防/单点/LCOS；输出证据包与 CSV | ~520 |
 | `tests/` | Node 单元测试 + 四个真实 `generate()` 端到端基线（evse / mwess / starring / grouping）；`scripts/audit-snapshot.js` 生成审计产物 | — |
+| `scripts/export-mwess.js` | 从当前生成器重建 7 页 MWESS SVG 与严格审计 JSON；禁止继续使用手工复制的历史图纸快照 | — |
 | `sources/source-pack.example.json` | 来源包导入模板（标准/手册/现场/运行/测试占位） | — |
 | `proxy.js` | 本地开发服务器（默认仅 127.0.0.1:5173）：静态文件白名单 + `/bailian/` 反代；上游/端口/CORS 用环境变量配置 | ~200 |
 | `manual-db.example.json` | 手册库导入模板 | — |
@@ -314,7 +315,7 @@ docker build -t evse-schematic . && docker run -p 8080:80 evse-schematic
 - 左侧是可编辑的校核边界：并网点短路电流、变压器容量/阻抗、功率因数、效率、环境温度、成组回路、AC/DC/枪/储能电缆长度、储能功率、电池/直流短路电流等；高级区可填上下级曲线/启动值/TMS、THD/不平衡/电压/变压器负载限值、CAPEX/OPEX/年放电量/折现/衰减/残值/目标 LCOS。默认值均按工程假设处理并在结果中标注。
 - **原始来源登记**由 `evse-source.js` 管理：标准、datasheet、型式试验、现场资料、运行数据、经济数据、事故案例、文献与假设。来源状态为 `metadata / pending` 时不计入“已核验”；要求按 `open / partial / covered` 追踪。
 - 「导入来源包」接受 `sources/source-pack.example.json` 格式；`type=site` 来源的 `data` 字段会自动预填校核边界（界面手输值优先），相关结果会记录站点来源 ID。导出证据包输出项目参数、校核结果、假设、来源登记、要求矩阵与参数/结果哈希；「导出校核 CSV」用于评审记录。
-- 测试：`npm test`（Node 内置 test runner）包含单元测试与两个真实 `generate()` 端到端场景；`npm run test:unit` 只跑快速单元测试，`npm run test:e2e` 只跑端到端。端到端会写 `out_audit/*.json`，并对照 `tests/e2e-baseline.json` 断言违规数不得上升。
+- 测试：`npm test`（Node 内置 test runner）包含单元测试与四个真实 `generate()` 端到端场景；`npm run test:unit` 只跑快速单元测试，`npm run test:e2e` 只跑端到端。端到端会写 `out_audit/*.json`，并对照 `tests/e2e-baseline.json` 断言违规数不得上升。`npm run export:mwess` 会从当前代码重建 `out_mwess/`，并保留 B02/C03 等阻断状态。
 
 > 证据原则：标准原文、厂家 datasheet、现场实测、运行与测试记录才是事实源；内置参考表、默认值、二手厂家库只作为冷启动假设，必须由项目责任人用原始资料替换并归档。校核结果不替代注册电气工程师复核、并网试验、消防审批与型式试验。
 
@@ -370,7 +371,7 @@ docker build -t evse-schematic . && docker run -p 8080:80 evse-schematic
 
 **这仍不是可交付状态**：残留违规如实阻断。MWESS 15 条未布线是布局通道容量硬拥塞（密集尾排/母线列短跳线），网表 JSON 中连接完整可追溯，但图面缺失可见连接（含安全使能/IMD 采样/粘连检测点）；EVSE 残留 EMC 引线角点是 4 线 3 通道几何硬约束。根治需阶段2 协商拥塞布线 + 系统性布局重排。详见 [`UPGRADE_PLAN.md`](UPGRADE_PLAN.md) 与审计报告 §6/§8。
 
-历史 `out_mwess/` SVG/JSON 是 2026-10-20 的旧快照，不代表当前代码结果；`MWESS_DESIGN.md` 中的旧分数已改为当前状态说明。
+`out_mwess/` 由 `npm run export:mwess` 从当前生成器重建；生成结果携带严格审计状态，存在 B02/C03 等阻断项时不得用于施工、采购定型或生产。
 
 ---
 

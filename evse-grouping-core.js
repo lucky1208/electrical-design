@@ -78,9 +78,18 @@ window.EVSE_GROUPING = (function () {
     const C = CORE();
     return C.makeBox({
       w: 150, minH: 110, glyph: 'acdc', title: 'AC/DC 组 ' + tag, sub: nMod + '×' + kw + 'kW 并联',
-      top: ['L1', 'L2', 'L3', 'N'].map(n => ({ n, name: n, k: 'AC', t: 'in' })),
+      top: [
+        { n: 'L1', name: '1 L1', k: 'AC', t: 'in' },
+        { n: 'L2', name: '2 L2', k: 'AC', t: 'in' },
+        { n: 'L3', name: '3 L3', k: 'AC', t: 'in' }
+      ],
       bottom: [{ n: 'DC+', name: 'DC+', k: 'DC', t: 'out' }, { n: 'DC-', name: 'DC-', k: 'DC', t: 'out' }, { n: 'PE', name: 'PE', k: 'PE', t: 'in' }],
-      right: [{ n: 'CANH', name: 'CANH', k: 'COMM', t: 'bi' }, { n: 'CANL', name: 'CANL', k: 'COMM', t: 'bi' }],
+      right: [
+        { n: 'CANH', name: '5 CAN+ / CANH', k: 'COMM', t: 'bi' },
+        { n: 'CANL', name: '6 CAN- / CANL', k: 'COMM', t: 'bi' },
+        { n: 'STOP+', name: '11 STOP+ (9~15V)', k: 'SAF', t: 'in' },
+        { n: 'STOP-', name: '12 STOP-', k: 'SAF', t: 'in' }
+      ],
       tpitch: 28, bpitch: 46
     });
   };
@@ -137,6 +146,7 @@ window.EVSE_GROUPING = (function () {
     const SH = { AC: 1, ESS: 2, DCDC: 3, GUN: 4, CTL: 5 };
     const G = p.acdcGroups;
     const PHASES = ['L1', 'L2', 'L3', 'N'];
+    const MODULE_AC_PHASES = ['L1', 'L2', 'L3'];
     const DCBARS = [{ name: 'DC+', k: 'DC' }, { name: 'DC-', k: 'DC' }];
     const ESSBARS = [{ name: 'S+', k: 'ESS' }, { name: 'S-', k: 'ESS' }];
     const groups = [
@@ -161,7 +171,7 @@ window.EVSE_GROUPING = (function () {
       dev({ id: 'QF' + i, sheet: SH.AC, tag: 'QF' + i, name: '组断路器 ' + i, spec: '4P 400A（每组约253A）', sym: C.makeSwitch({ poles: 4, marker: 'cb' }), x: 560, y: y });
       PHASES.forEach(function (ph, k) { net(pin('WAC', 'G' + i + '.' + ph), pin('QF' + i, String(2 * k + 1)), 'AC', { name: 'WAC-QF' + i + '-' + ph }); });
       dev({ id: 'GA' + i, sheet: SH.AC, tag: 'GA' + i, name: 'AC/DC 组 ' + i, spec: p.acdcPerGroup + '×' + p.acdcKw + 'kW 并联 · DC≤1500V', sym: S.acdcGroup('GA' + i, p.acdcKw, p.acdcPerGroup), x: 820, y: y });
-      PHASES.forEach(function (ph, k) { net(pin('QF' + i, String(2 * k + 2)), pin('GA' + i, ph), 'AC', { name: 'QF' + i + '-GA' + i + '-' + ph }); });
+      MODULE_AC_PHASES.forEach(function (ph, k) { net(pin('QF' + i, String(2 * k + 2)), pin('GA' + i, ph), 'AC', { name: 'QF' + i + '-GA' + i + '-' + ph }); });
       dev({ id: 'FA' + i, sheet: SH.AC, tag: 'FA' + i, name: '组输出直流熔断 ' + i, spec: 'DC 1500V 400A', sym: C.makeFuse({ k: 'DC' }), x: 1080, y: y });
       net(pin('GA' + i, 'DC+'), pin('FA' + i, '1'), 'DC', { name: 'GA' + i + '-FA' + i + '+' });
       dev({ id: 'KA' + i, sheet: SH.AC, tag: 'KA' + i, name: '组' + i + '→母线A 接触器', spec: '2极联动 DC1500V 500A', sym: C.makeSwitch({ poles: 2, marker: 'km', coil: true, names: ['+', '-'], k: 'DC' }), x: 1280, y: y });
