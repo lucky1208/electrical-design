@@ -196,6 +196,24 @@ window.EVSE_RENDER = (function () {
       s += (j.sheet !== no) ? '' : '<circle class="junc" data-k="junc" data-id="J' + i + '" cx="' + n2(j.x) + '" cy="' + n2(j.y) + '" r="2.6" fill="#101418"/>'
         + '<circle class="junchit" data-k="junc" data-id="J' + i + '" cx="' + n2(j.x) + '" cy="' + n2(j.y) + '" r="8" fill="transparent" style="cursor:move"/>';
     });
+    /* AUDIT-PRO: 线号标注（工程出图要素）——每条网络在最长的直线段中点标唯一线号(=网络号)，
+     * 与网表 JSON 一一对应，供施工/查线。o.wireNo 开启时渲染。 */
+    if (o.wireNo) {
+      design.wires.forEach(function (w) {
+        if (w.sheet !== no) return;
+        if (o.layers && o.layers[w.cls] === false) return;
+        const segs = window.EVSE_GEO.segsOf(w.pts);
+        if (!segs.length) return;
+        let best = null, bl = 0;
+        segs.forEach(function (sg) { const L = Math.hypot(sg.x2 - sg.x1, sg.y2 - sg.y1); if (L > bl) { bl = L; best = sg; } });
+        if (!best || bl < 34) return;
+        const mx = (best.x1 + best.x2) / 2, my = (best.y1 + best.y2) / 2;
+        const horiz = Math.abs(best.x2 - best.x1) >= Math.abs(best.y2 - best.y1);
+        const label = String(w.net || w.id).replace(/^N0*/, '');
+        const ty = horiz ? my - 3.5 : my;
+        s += '<text class="wireno" x="' + n2(mx) + '" y="' + n2(ty) + '" font-size="6.5" fill="#6a7482" text-anchor="middle"' + (horiz ? '' : ' transform="rotate(-90 ' + n2(mx) + ' ' + n2(ty) + ')"') + '>' + esc(label) + '</text>';
+      });
+    }
     return s;
   }
 

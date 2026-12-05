@@ -718,7 +718,7 @@
   var ST = {
     sheet: 1, tool: 'sel', sel: null, msel: [], openKb: {}, flow: '', sim: false, SIM: null,
     params: normalizeEvse({ name: '示范站 240kW 储能超充桩' }),
-    opts: { pinNo: true, pinName: true, devName: true },
+    opts: { pinNo: true, pinName: true, devName: true, wireNo: false },
     layers: { AC: 1, DC: 1, ESS: 1, AUX: 1, CTL: 1, COMM: 1, SAF: 1, PE: 1 }
   };
   var D = null, view = { x: 40, y: 40, k: .3 }, host, svgEl, world, sheetSize, hist = [], fut = [], drag = null, pending = null;
@@ -792,7 +792,7 @@
   /* ---------- 生成 ---------- */
   function viewOpts() {
     var L = {}; Object.keys(ST.layers).forEach(function (k) { L[k] = !!ST.layers[k]; });
-    return { pinNo: ST.opts.pinNo, pinName: ST.opts.pinName, devName: ST.opts.devName, layers: L,
+    return { pinNo: ST.opts.pinNo, pinName: ST.opts.pinName, devName: ST.opts.devName, wireNo: ST.opts.wireNo, layers: L,
       selLabel: ST.sel && ST.sel.k === 'label' ? ST.sel.id : '',
       hiNet: ST.sel && (ST.sel.k === 'wire' || ST.sel.k === 'pin') ? ST.sel.net : null };
   }
@@ -2109,7 +2109,7 @@
     $('layers').querySelectorAll('[data-l]').forEach(function (b) {
       b.onclick = function () { var k = b.getAttribute('data-l'); ST.layers[k] = ST.layers[k] ? 0 : 1; renderChips(); repaintWires(); };
     });
-    var O = [['pinNo', '引脚号'], ['pinName', '端子名'], ['devName', '器件名/规格']];
+    var O = [['pinNo', '引脚号'], ['pinName', '端子名'], ['devName', '器件名/规格'], ['wireNo', '线号']];
     $('opts').innerHTML = O.map(function (o) {
       return '<button class="chip ' + (ST.opts[o[0]] ? 'on' : '') + '" data-o="' + o[0] + '">' + o[1] + '</button>';
     }).join('');

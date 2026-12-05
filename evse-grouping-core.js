@@ -151,8 +151,11 @@ window.EVSE_GROUPING = (function () {
     PHASES.forEach(function (ph, i) { net(pin('XT1', ph), pin('QF0', String(2 * i + 1)), 'AC', { name: 'AC-IN-' + ph }); });
     const acTaps = [{ id: 'IN', wires: PHASES, side: 'N', label: 'QF0', gap: 70 }];
     for (let i = 1; i <= G; i++) acTaps.push({ id: 'G' + i, wires: PHASES, side: 'S', label: 'QF' + i, gap: 70 });
+    acTaps.push({ id: 'T1', wires: ['L1', 'N'], side: 'S', label: '辅源T1', gap: 70 });
     dev({ id: 'WAC', sheet: SH.AC, tag: 'WAC', name: '交流分配母排', spec: 'AC 380V 3P+N 分相', sym: C.makeBus({ bars: [{ name: 'L1', k: 'AC' }, { name: 'L2', k: 'AC' }, { name: 'L3', k: 'AC' }, { name: 'N', k: 'AC' }], taps: acTaps, dropPitch: 26, barPitch: 30 }), x: 560, y: 160 });
     PHASES.forEach(function (ph, i) { net(pin('QF0', String(2 * i + 2)), pin('WAC', 'IN.' + ph), 'AC', { name: 'QF0-' + ph }); });
+    net(pin('WAC', 'T1.L1'), pin('T1', 'L'), 'AC', { name: 'WAC-T1-L' });
+    net(pin('WAC', 'T1.N'), pin('T1', 'N'), 'AC', { name: 'WAC-T1-N' });
     for (let i = 1; i <= G; i++) {
       const y = 420 + (i - 1) * 380;
       dev({ id: 'QF' + i, sheet: SH.AC, tag: 'QF' + i, name: '组断路器 ' + i, spec: '4P 400A（每组约253A）', sym: C.makeSwitch({ poles: 4, marker: 'cb' }), x: 560, y: y });
@@ -205,9 +208,11 @@ window.EVSE_GROUPING = (function () {
     const peTaps = [{ id: 'IN', wires: ['PE'], side: 'N', label: '进线', gap: 60 }];
     for (let i = 1; i <= G; i++) peTaps.push({ id: 'GA' + i, wires: ['PE'], side: 'S', label: 'GA' + i, gap: 50 });
     ['XS1', 'XS2', 'IMD1', 'IMD2'].forEach(function (t) { peTaps.push({ id: t, wires: ['PE'], side: 'S', label: t, gap: 50 }); });
+    groups.forEach(function (gr) { for (let k = 1; k <= gr.nSub; k++) { const dg = sid(gr.g, k, gr.nSub, 'DG'); peTaps.push({ id: dg, wires: ['PE'], side: 'S', label: dg, gap: 40 }); } });
     dev({ id: 'PE1', sheet: SH.AC, tag: 'PE1', name: '保护接地母排', spec: 'PE · 逐设备抽头', sym: C.makeBus({ bars: [{ name: 'PE', k: 'PE' }], taps: peTaps, dropPitch: 20 }), x: 120, y: 1300 });
     net(pin('XT1', 'PE'), pin('PE1', 'IN.PE'), 'PE', { name: 'PE-IN' });
     for (let i = 1; i <= G; i++) net(pin('GA' + i, 'PE'), pin('PE1', 'GA' + i + '.PE'), 'PE', { name: 'GA' + i + '-PE' });
+    groups.forEach(function (gr) { for (let k = 1; k <= gr.nSub; k++) { const dg = sid(gr.g, k, gr.nSub, 'DG'); net(pin(dg, 'PE'), pin('PE1', dg + '.PE'), 'PE', { name: dg + '-PE' }); } });
 
     /* ---------- 页2：储能母线S1/S2 + 2储能柜 + 预充 + 组输入 ---------- */
     const s1Taps = [{ id: 'IN', wires: ['S+', 'S-'], side: 'N', label: 'KS1', gap: 70 }, { id: 'GB1', wires: ['S+', 'S-'], side: 'S', label: 'FU1→柜1', gap: 80 }, { id: 'VS1', wires: ['S+', 'S-'], side: 'S', label: 'VS1', gap: 60 }];
@@ -269,6 +274,7 @@ window.EVSE_GROUPING = (function () {
       for (let k = 1; k <= nSub; k++) inTaps.push({ id: 'S' + k, wires: ['S+', 'S-'], side: 'S', label: (nSub === 1 ? '×' + sub : '子组' + k), gap: 70 });
       dev({ id: 'WIN' + g, sheet: SH.DCDC, tag: 'WIN' + g, name: 'G' + g + ' 组输入母排', spec: 'DC/DC 输入 · 来自 S' + gr.bus, sym: C.makeBus({ bars: ESSBARS, taps: inTaps, dropPitch: 26, barPitch: 22 }), x: 280, y: bandY });
       net(pin('FUIN' + g, '2'), pin('WIN' + g, 'IN.S+'), 'ESS', { name: 'FUIN' + g + '-WIN' + g + '+' });
+      net(pin('WS' + gr.bus, 'G' + g + '.S-'), pin('WIN' + g, 'IN.S-'), 'ESS', { name: 'S' + gr.bus + '-WIN' + g + '-负极' });
       /* 各子组：FU(输入) → DG 叠框×sub → FG(输出) → KG± */
       const wclTaps = [];
       for (let k = 1; k <= nSub; k++) {
@@ -342,11 +348,20 @@ window.EVSE_GROUPING = (function () {
       net(pin('VG' + n, '+'), pin('IMD' + n, 'DC+'), 'DC', { name: 'IMD' + n + '-DC+' });
       net(pin('VG' + n, '-'), pin('IMD' + n, 'DC-'), 'DC', { name: 'IMD' + n + '-DC-' });
       net(pin('IMD' + n, 'PE'), pin('PE1', 'IMD' + n + '.PE'), 'PE', { name: 'IMD' + n + '-PE' });
-      dev({ id: 'DCU' + n, sheet: SH.GUN, tag: 'DCU' + n, name: '枪' + n + ' 电气连通域控制器', spec: '唯一电压主控 · 均流 · EV通信', sym: S.ctrl('DCU' + n, '枪' + n + ' 连通域', [{ n: 'VN', name: 'VN采样', k: 'CTL', t: 'in' }, { n: 'VG', name: 'VG采样', k: 'CTL', t: 'in' }, { n: 'IMD', name: 'IMD', k: 'CTL', t: 'in' }], [{ n: 'KO', name: 'KO驱动', k: 'CTL', t: 'out' }, { n: 'KR', name: 'KR驱动', k: 'CTL', t: 'out' }, { n: 'EV', name: 'EV通信', k: 'COMM', t: 'bi' }]), x: 1750, y: y });
+      dev({ id: 'DCU' + n, sheet: SH.GUN, tag: 'DCU' + n, name: '枪' + n + ' 电气连通域控制器', spec: '唯一电压主控 · 均流 · EV通信(CC/S±)', sym: S.ctrl('DCU' + n, '枪' + n + ' 连通域', [{ n: 'VN', name: 'VN采样', k: 'CTL', t: 'in' }, { n: 'VG', name: 'VG采样', k: 'CTL', t: 'in' }, { n: 'IMD', name: 'IMD', k: 'CTL', t: 'in' }, { n: 'EN', name: 'SC使能', k: 'SAF', t: 'in' }, { n: 'A', name: 'IMD-485A', k: 'COMM', t: 'bi' }, { n: 'B', name: 'IMD-485B', k: 'COMM', t: 'bi' }], [{ n: 'KO', name: 'KO驱动', k: 'CTL', t: 'out' }, { n: 'KR', name: 'KR驱动', k: 'CTL', t: 'out' }, { n: 'CC1', name: 'CC1', k: 'CTL', t: 'bi' }, { n: 'CC2', name: 'CC2', k: 'CTL', t: 'bi' }, { n: 'S+', name: 'S+', k: 'COMM', t: 'bi' }, { n: 'S-', name: 'S-', k: 'COMM', t: 'bi' }]), x: 1750, y: y });
+      net(pin('IMD' + n, 'A'), pin('DCU' + n, 'A'), 'COMM', { name: 'IMD' + n + '-485A-DCU' + n });
+      net(pin('IMD' + n, 'B'), pin('DCU' + n, 'B'), 'COMM', { name: 'IMD' + n + '-485B-DCU' + n });
       net(pin('VG' + n, '+'), pin('DCU' + n, 'VG'), 'CTL', { name: 'VG' + n + '-DCU' + n });
+      net(pin('VNN' + n, '+'), pin('DCU' + n, 'VN'), 'CTL', { name: 'VN' + n + '-DCU' + n });
       net(pin('IMD' + n, 'ALM'), pin('DCU' + n, 'IMD'), 'CTL', { name: 'IMD' + n + '-DCU' + n });
       net(pin('DCU' + n, 'KO'), pin('KO' + n + 'P', 'A1'), 'CTL', { name: 'DCU' + n + '-KO' + n + '+' });
+      net(pin('DCU' + n, 'KO'), pin('KO' + n + 'N', 'A1'), 'CTL', { name: 'DCU' + n + '-KO' + n + '-' });
       net(pin('DCU' + n, 'KR'), pin('KR' + n, 'A1'), 'CTL', { name: 'DCU' + n + '-KR' + n });
+      /* 枪导引/通信：CC1/CC2 连接确认 + S± CAN 到车辆 */
+      net(pin('XS' + n, 'CC1'), pin('DCU' + n, 'CC1'), 'CTL', { name: 'XS' + n + '-CC1-DCU' + n });
+      net(pin('XS' + n, 'CC2'), pin('DCU' + n, 'CC2'), 'CTL', { name: 'XS' + n + '-CC2-DCU' + n });
+      net(pin('XS' + n, 'S+'), pin('DCU' + n, 'S+'), 'COMM', { name: 'XS' + n + '-S+-DCU' + n });
+      net(pin('XS' + n, 'S-'), pin('DCU' + n, 'S-'), 'COMM', { name: 'XS' + n + '-S--DCU' + n });
     }
 
     /* ---------- 页5：控制架构 + 硬线安全链 ---------- */
@@ -354,21 +369,21 @@ window.EVSE_GROUPING = (function () {
     for (let i = 1; i <= G; i++) emsRight.push({ n: 'GA' + i, name: '组控' + i, k: 'COMM', t: 'bi' });
     emsRight.push({ n: 'GD1', name: 'DC/DC组控1', k: 'COMM', t: 'bi' }, { n: 'GD2', name: 'DC/DC组控2', k: 'COMM', t: 'bi' });
     dev({ id: 'EMS', sheet: SH.CTL, tag: 'EMS', name: '站控 / 能量管理', spec: 'SOC·BMS许可·优先级(EV>储能)·工况调度·故障降级', sym: S.ctrl('EMS', '站控/能量管理', [{ n: 'SOC1', name: 'SOC1', k: 'CTL', t: 'in' }, { n: 'SOC2', name: 'SOC2', k: 'CTL', t: 'in' }], emsRight), x: 300, y: 200 });
-    dev({ id: 'BMS1', sheet: SH.CTL, tag: 'BMS1', name: '电池管理 1', spec: '许可功率/电压/电流/故障', sym: S.ctrl('BMS1', '储能柜1', [{ n: 'VB', name: 'VB1', k: 'CTL', t: 'in' }, { n: 'BI', name: 'BI1', k: 'CTL', t: 'in' }], [{ n: 'KM', name: 'KM1驱动', k: 'CTL', t: 'out' }, { n: 'CAN', name: 'CAN', k: 'COMM', t: 'bi' }]), x: 300, y: 500 });
-    dev({ id: 'BMS2', sheet: SH.CTL, tag: 'BMS2', name: '电池管理 2', spec: '许可功率/电压/电流/故障', sym: S.ctrl('BMS2', '储能柜2', [{ n: 'VB', name: 'VB2', k: 'CTL', t: 'in' }, { n: 'BI', name: 'BI2', k: 'CTL', t: 'in' }], [{ n: 'KM', name: 'KM2驱动', k: 'CTL', t: 'out' }, { n: 'CAN', name: 'CAN', k: 'COMM', t: 'bi' }]), x: 300, y: 760 });
+    dev({ id: 'BMS1', sheet: SH.CTL, tag: 'BMS1', name: '电池管理 1', spec: '许可功率/电压/电流/故障', sym: S.ctrl('BMS1', '储能柜1', [{ n: 'VB', name: 'VB1', k: 'CTL', t: 'in' }, { n: 'BI', name: 'BI1', k: 'CTL', t: 'in' }], [{ n: 'KM', name: 'KM1驱动', k: 'CTL', t: 'out' }, { n: 'CAN', name: 'CAN', k: 'COMM', t: 'bi' }, { n: 'CANH', name: 'CANH', k: 'COMM', t: 'bi' }, { n: 'CANL', name: 'CANL', k: 'COMM', t: 'bi' }]), x: 300, y: 500 });
+    dev({ id: 'BMS2', sheet: SH.CTL, tag: 'BMS2', name: '电池管理 2', spec: '许可功率/电压/电流/故障', sym: S.ctrl('BMS2', '储能柜2', [{ n: 'VB', name: 'VB2', k: 'CTL', t: 'in' }, { n: 'BI', name: 'BI2', k: 'CTL', t: 'in' }], [{ n: 'KM', name: 'KM2驱动', k: 'CTL', t: 'out' }, { n: 'CAN', name: 'CAN', k: 'COMM', t: 'bi' }, { n: 'CANH', name: 'CANH', k: 'COMM', t: 'bi' }, { n: 'CANL', name: 'CANL', k: 'COMM', t: 'bi' }]), x: 300, y: 760 });
     net(pin('BMS1', 'CAN'), pin('EMS', 'SOC1'), 'COMM', { name: 'BMS1-EMS' });
     net(pin('BMS2', 'CAN'), pin('EMS', 'SOC2'), 'COMM', { name: 'BMS2-EMS' });
     net(pin('VB1', '+'), pin('BMS1', 'VB'), 'CTL', { name: 'VB1-BMS1' });
     net(pin('VB2', '+'), pin('BMS2', 'VB'), 'CTL', { name: 'VB2-BMS2' });
     for (let i = 1; i <= G; i++) {
-      dev({ id: 'GAC' + i, sheet: SH.CTL, tag: 'GAC' + i, name: 'AC/DC 组控 ' + i, spec: '限压≤1250V(KC闭合)·软启/调压', sym: S.ctrl('组控' + i, 'AC/DC 组' + i, [{ n: 'V', name: '母线V', k: 'CTL', t: 'in' }], [{ n: 'KA', name: 'KA' + i, k: 'CTL', t: 'out' }, { n: 'KB', name: 'KB' + i, k: 'CTL', t: 'out' }, { n: 'CAN', name: 'CAN', k: 'COMM', t: 'bi' }]), x: 700, y: 160 + (i - 1) * 220 });
+      dev({ id: 'GAC' + i, sheet: SH.CTL, tag: 'GAC' + i, name: 'AC/DC 组控 ' + i, spec: '限压≤1250V(KC闭合)·软启/调压', sym: S.ctrl('组控' + i, 'AC/DC 组' + i, [{ n: 'V', name: '母线V', k: 'CTL', t: 'in' }, { n: 'EN', name: 'SC使能', k: 'SAF', t: 'in' }], [{ n: 'KA', name: 'KA' + i, k: 'CTL', t: 'out' }, { n: 'KB', name: 'KB' + i, k: 'CTL', t: 'out' }, { n: 'CAN', name: 'CAN', k: 'COMM', t: 'bi' }]), x: 700, y: 160 + (i - 1) * 220 });
       net(pin('GAC' + i, 'KA'), pin('KA' + i, 'A1'), 'CTL', { name: 'GAC' + i + '-KA' + i });
       net(pin('GAC' + i, 'KB'), pin('KB' + i, 'A1'), 'CTL', { name: 'GAC' + i + '-KB' + i });
       net(pin('GAC' + i, 'CAN'), pin('EMS', 'GA' + i), 'COMM', { name: 'GAC' + i + '-EMS' });
     }
     /* DC/DC 组控 ×2（输出预置/限流/反灌阻断） */
     for (let g = 1; g <= 2; g++) {
-      dev({ id: 'GDC' + g, sheet: SH.CTL, tag: 'GDC' + g, name: 'DC/DC 组控 ' + g, spec: '输出预置/限流·反灌阻断', sym: S.ctrl('组控G' + g, 'DC/DC G' + g, [{ n: 'V', name: '组V', k: 'CTL', t: 'in' }], [{ n: 'KG', name: 'KG' + g, k: 'CTL', t: 'out' }, { n: 'CAN', name: 'CAN', k: 'COMM', t: 'bi' }]), x: 1100, y: 160 + (g - 1) * 260 });
+      dev({ id: 'GDC' + g, sheet: SH.CTL, tag: 'GDC' + g, name: 'DC/DC 组控 ' + g, spec: '输出预置/限流·反灌阻断', sym: S.ctrl('组控G' + g, 'DC/DC G' + g, [{ n: 'V', name: '组V', k: 'CTL', t: 'in' }, { n: 'EN', name: 'SC使能', k: 'SAF', t: 'in' }], [{ n: 'KG', name: 'KG' + g, k: 'CTL', t: 'out' }, { n: 'CAN', name: 'CAN', k: 'COMM', t: 'bi' }]), x: 1100, y: 160 + (g - 1) * 260 });
       net(pin('GDC' + g, 'CAN'), pin('EMS', 'GD' + g), 'COMM', { name: 'GDC' + g + '-EMS' });
     }
     dev({ id: 'SB1', sheet: SH.CTL, tag: 'SB1', name: '急停按钮', spec: '蘑菇头 自锁 常闭', sym: C.S.estop(), x: 1550, y: 200 });
@@ -397,9 +412,46 @@ window.EVSE_GROUPING = (function () {
     coilIds.push('SR1');
     const rtnTaps = [{ id: 'IN', wires: ['V-'], side: 'N', label: 'T1 24V-', gap: 60 }];
     coilIds.forEach(function (id) { rtnTaps.push({ id: id, wires: ['V-'], side: 'S', label: id, gap: 34 }); });
-    dev({ id: 'WRTN', sheet: SH.CTL, tag: 'WRTN', name: '线圈回线母排 24V-', spec: '全部接触器线圈 A2 回线', sym: C.makeBus({ bars: [{ name: 'V-', k: 'AUX' }], taps: rtnTaps, dropPitch: 12, barPitch: 14 }), x: 700, y: 1150 });
+    /* 传感器/电池/IMD 辅助回线（GND / 24V-）并入 24V- 母排 */
+    const auxRtn = [['BI1', 'GND'], ['BI2', 'GND'], ['GB1', '24V-'], ['GB2', '24V-'], ['IMD1', '24V-'], ['IMD2', '24V-']];
+    auxRtn.forEach(function (a) { rtnTaps.push({ id: 'R' + a[0], wires: ['V-'], side: 'S', label: a[0], gap: 34 }); });
+    dev({ id: 'WRTN', sheet: SH.CTL, tag: 'WRTN', name: '线圈/辅助回线母排 24V-', spec: '接触器线圈 A2 + 传感器/电池/IMD 回线', sym: C.makeBus({ bars: [{ name: 'V-', k: 'AUX' }], taps: rtnTaps, dropPitch: 12, barPitch: 14 }), x: 700, y: 1150 });
     net(pin('T1', 'V-'), pin('WRTN', 'IN.V-'), 'AUX', { name: 'T1-WRTN' });
     coilIds.forEach(function (id) { net(pin(id, 'A2'), pin('WRTN', id + '.V-'), 'AUX', { name: id + '-线圈回线' }); });
+    auxRtn.forEach(function (a) { net(pin(a[0], a[1]), pin('WRTN', 'R' + a[0] + '.V-'), 'AUX', { name: a[0] + '-' + a[1] + '-回线' }); });
+
+    /* 24V+ 辅助电源母排 WPOS（T1 V+）：传感器/电池/IMD 供电 + 加热 + 安全链电源 */
+    const posIds = [['BI1', '24V+'], ['BI2', '24V+'], ['GB1', '24V+'], ['GB2', '24V+'], ['IMD1', '24V+'], ['IMD2', '24V+'], ['GB1', 'HEAT'], ['GB2', 'HEAT']];
+    const posTaps = [{ id: 'IN', wires: ['V+'], side: 'N', label: 'T1 24V+', gap: 60 }, { id: 'SB', wires: ['V+'], side: 'S', label: '安全链', gap: 50 }, { id: 'SR', wires: ['V+'], side: 'S', label: 'SR1', gap: 50 }];
+    posIds.forEach(function (a, i) { posTaps.push({ id: 'P' + i, wires: ['V+'], side: 'S', label: a[0] + '.' + a[1], gap: 40 }); });
+    dev({ id: 'WPOS', sheet: SH.CTL, tag: 'WPOS', name: '辅助电源母排 24V+', spec: '传感器/电池/IMD 供电 · 加热 · 安全链', sym: C.makeBus({ bars: [{ name: 'V+', k: 'AUX' }], taps: posTaps, dropPitch: 12, barPitch: 14 }), x: 700, y: 1400 });
+    net(pin('T1', 'V+'), pin('WPOS', 'IN.V+'), 'AUX', { name: 'T1-WPOS' });
+    posIds.forEach(function (a, i) { net(pin(a[0], a[1]), pin('WPOS', 'P' + i + '.V+'), 'AUX', { name: a[0] + '-' + a[1] + '-供电' }); });
+
+    /* 硬线安全链：24V+ → SB1(急停常闭) → SR1 线圈；SR1 SC1/SC2 触点 → WSC 使能母排 → 各控制器 EN */
+    net(pin('WPOS', 'SB.V+'), pin('SB1', '11'), 'SAF', { name: 'WPOS-SB1-安全链电源' });
+    net(pin('WPOS', 'SR.V+'), pin('SR1', '1'), 'SAF', { name: 'WPOS-SR1-SC1入' });
+    net(pin('WPOS', 'SR.V+'), pin('SR1', '3'), 'SAF', { name: 'WPOS-SR1-SC2入' });
+    const enTargets = [];
+    for (let i = 1; i <= G; i++) enTargets.push('GAC' + i);
+    enTargets.push('GDC1', 'GDC2', 'DCU1', 'DCU2');
+    const scTaps = [{ id: 'IN1', wires: ['SC'], side: 'N', label: 'SR1.SC1', gap: 60 }, { id: 'IN2', wires: ['SC'], side: 'N', label: 'SR1.SC2', gap: 60 }];
+    enTargets.forEach(function (t) { scTaps.push({ id: t, wires: ['SC'], side: 'S', label: t, gap: 44 }); });
+    dev({ id: 'WSC', sheet: SH.CTL, tag: 'WSC', name: '安全使能母排 SC', spec: 'SR1 双通道触点 → 控制器使能(封脉冲)', sym: C.makeBus({ bars: [{ name: 'SC', k: 'SAF' }], taps: scTaps, dropPitch: 12, barPitch: 14 }), x: 1100, y: 1400 });
+    net(pin('SR1', '2'), pin('WSC', 'IN1.SC'), 'SAF', { name: 'SR1-SC1-WSC' });
+    net(pin('SR1', '4'), pin('WSC', 'IN2.SC'), 'SAF', { name: 'SR1-SC2-WSC' });
+    enTargets.forEach(function (t) { net(pin('WSC', t + '.SC'), pin(t, 'EN'), 'SAF', { name: 'WSC-' + t + '-EN' }); });
+
+    /* 电池 CAN → BMS；电池电流信号 BI.OUT → BMS */
+    for (let c = 1; c <= 2; c++) {
+      net(pin('GB' + c, 'CANH'), pin('BMS' + c, 'CANH'), 'COMM', { name: 'GB' + c + '-CANH-BMS' + c });
+      net(pin('GB' + c, 'CANL'), pin('BMS' + c, 'CANL'), 'COMM', { name: 'GB' + c + '-CANL-BMS' + c });
+      net(pin('BI' + c, 'OUT'), pin('BMS' + c, 'BI'), 'CTL', { name: 'BI' + c + '-OUT-BMS' + c });
+    }
+    /* 组控电压采样：AC/DC 组控取母线电压，DC/DC 组控取组汇流排电压 */
+    for (let i = 1; i <= G; i++) net(pin('VA', '+'), pin('GAC' + i, 'V'), 'CTL', { name: 'VA-GAC' + i + '-母线V' });
+    net(pin('VD1', '+'), pin('GDC1', 'V'), 'CTL', { name: 'VD1-GDC1-组V' });
+    net(pin('VD2', '+'), pin('GDC2', 'V'), 'CTL', { name: 'VD2-GDC2-组V' });
     /* 剩余线圈 A1 驱动 */
     net(pin('EMS', 'DCU1'), pin('KC1', 'A1'), 'CTL', { name: 'EMS-KC1' });
     net(pin('EMS', 'DCU2'), pin('KC2', 'A1'), 'CTL', { name: 'EMS-KC2' });
@@ -412,8 +464,9 @@ window.EVSE_GROUPING = (function () {
     }
     groups.forEach(function (gr) {
       for (let k = 1; k <= gr.nSub; k++) {
-        const kgp = sid(gr.g, k, gr.nSub, 'KG') + 'P';
+        const kgp = sid(gr.g, k, gr.nSub, 'KG') + 'P', kgn = sid(gr.g, k, gr.nSub, 'KG') + 'N';
         net(pin('GDC' + gr.g, 'KG'), pin(kgp, 'A1'), 'CTL', { name: 'GDC' + gr.g + '-' + kgp });
+        net(pin('GDC' + gr.g, 'KG'), pin(kgn, 'A1'), 'CTL', { name: 'GDC' + gr.g + '-' + kgn });
       }
     });
 
@@ -435,7 +488,7 @@ window.EVSE_GROUPING = (function () {
   }
 
   function reflow(design) {
-    const spacing = { 1: { x: 1.6, y: 1.7 }, 2: { x: 1.5, y: 1.5 }, 3: { x: 1.7, y: 1.7 }, 4: { x: 1.6, y: 1.6 }, 5: { x: 1.5, y: 1.5 } };
+    const spacing = { 1: { x: 2.2, y: 2.0 }, 2: { x: 1.5, y: 1.5 }, 3: { x: 1.7, y: 1.7 }, 4: { x: 1.8, y: 1.8 }, 5: { x: 1.5, y: 1.5 } };
     design.devices.forEach(function (d) {
       const s = spacing[d.sheet];
       if (!s || d.x == null || d.y == null) return;

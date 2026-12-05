@@ -1966,10 +1966,15 @@ window.EVSE_GEO = (function () {
       if (d.sym.isBus) return; /* v2.0.4: 母排 tap 即轨节点 */
       d.sym.pins.forEach(function (q) {
         if (q.n === '' || q.n == null) return;
+        /* 专业工程出图：显式 no-connect（ERC 标注或器件 nc 清单）豁免，其余悬空端子一律阻断 */
+        if (q.ercType === 'no_connect') return;
+        if (d.nc && d.nc.indexOf(q.n) >= 0) return;
         if (!conn[d.id + '/' + q.n]) float_.push(d.id + ':' + (q.name || q.n));
       });
     });
-    add('B', 'B01', '无悬空引脚（每个端子都有归属网络）', float_.length === 0, float_.length ? float_.length + ' 个未接：' + float_.slice(0, 14).join('、') + (float_.length > 14 ? ' …' : '') : '全部端子已接线', float_.length ? 'warn' : 'pass');
+    /* AUDIT-PRO: 悬空引脚由 warn 升级为 error——工程交付图每个端子必须有归属网络或显式 NC，
+     * 否则接触器线圈/通信/电源/接地缺失，图纸不可施工。 */
+    add('B', 'B01', '无悬空引脚（每个端子都有归属网络或显式 NC）', float_.length === 0, float_.length ? float_.length + ' 个未接：' + float_.slice(0, 14).join('、') + (float_.length > 14 ? ' …' : '') : '全部端子已接线', float_.length ? 'error' : 'pass');
     const badPin = design.nets.filter(function (n) {
       return !M[n.a.d] || !M[n.b.d] || !pinOf(M[n.a.d] || {}, n.a.p) || !pinOf(M[n.b.d] || {}, n.b.p);
     });
@@ -1992,6 +1997,34 @@ window.EVSE_GEO = (function () {
     design.nets.forEach(function (n) { if (n.xpair) xpair[n.xpair] = (xpair[n.xpair] || 0) + 1; });
     const brokenX = Object.keys(xpair).filter(function (k) { return xpair[k] !== 2 && k.indexOf('XPBUS') !== 0; }); /* V4-BUS3: 总线合并网豁免成对 */
     add('B', 'B04', '跨页信号成对连接符闭合（→页/器件:引脚）', brokenX.length === 0, Object.keys(xpair).length + ' 组跨页信号，标注含目标页/器件/引脚');
+
+    /* AUDIT-PRO(B05): 极性短路检测——并查集把每条网络的两端合并为电气节点，
+     * 若同一节点同时含 X+ 与 X-（DC/S/V/B/A 等母线/端子），即正负短接（如熔断器输入端误并正负）。
+     * 负载/器件两引脚不被网络合并，故正常负载不会误报。 */
+    const _par = {};
+    const _find = function (x) { while (_par[x] !== x) { _par[x] = _par[_par[x]]; x = _par[x]; } return x; };
+    const _key = function (ep) { return ep.d + ':' + ep.p; };
+    design.nets.forEach(function (n) {
+      const a = _key(n.a), b = _key(n.b);
+      if (!(a in _par)) _par[a] = a; if (!(b in _par)) _par[b] = b;
+      const ra = _find(a), rb = _find(b); if (ra !== rb) _par[ra] = rb;
+    });
+    const _compNames = {};
+    Object.keys(_par).forEach(function (k) {
+      const r = _find(k); const parts = k.split(':'); const dv = M[parts[0]];
+      const q = dv && (dv.sym.pins || []).filter(function (x) { return String(x.n) === parts[1]; })[0];
+      const nm = q ? String(q.name || q.n) : parts[1];
+      (_compNames[r] = _compNames[r] || []).push(nm);
+    });
+    const _shortSet = {};
+    Object.keys(_compNames).forEach(function (r) {
+      const names = _compNames[r];
+      names.forEach(function (nm) {
+        if (/\+$/.test(nm)) { const neg = nm.replace(/\+$/, '-'); if (names.indexOf(neg) >= 0) _shortSet[nm + '/' + neg] = 1; }
+      });
+    });
+    const _shorts = Object.keys(_shortSet);
+    add('B', 'B05', '无极性短路（正/负母线不得并入同一电气节点）', _shorts.length === 0, _shorts.length ? '疑似正负短接：' + _shorts.slice(0, 8).join('、') : '各电气节点正负极隔离', _shorts.length ? 'error' : 'pass');
 
     /* ERC 只消费显式声明的 pin.ercType；旧 t=in/out 是符号方向，不等于驱动能力。 */
     const ERC_TYPES = (window.EVSE_CORE && window.EVSE_CORE.ERC_PIN_TYPES) || ['unclassified', 'passive', 'input', 'output', 'bidirectional', 'power_input', 'power_output', 'power_bidirectional', 'no_connect'];
