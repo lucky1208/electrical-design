@@ -1,0 +1,683 @@
+{
+  "mode": "sweep",
+  "startedAt": "2026-11-15T02:51:50.099Z",
+  "sweep": [
+    {
+      "input": {
+        "acdcCount": 2,
+        "acdcKw": 40
+      },
+      "normalized": {
+        "acdcCount": 2,
+        "acdcKw": 40,
+        "dcdcKw": 80,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800,
+        "pmuCount": 2,
+        "dcuCount": 2,
+        "ccuCount": 2
+      },
+      "devices": 691,
+      "nets": 998,
+      "endpointErrors": 0,
+      "openCoils": 0,
+      "danglingNonBus": 8,
+      "xrefProblems": 0,
+      "epDetail": [],
+      "coilDetail": [],
+      "dangDetail": [
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KA2",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KA3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KB2",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KB3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KA2",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KA3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KB2",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KB3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        }
+      ]
+    },
+    {
+      "input": {
+        "acdcCount": 2,
+        "acdcKw": 80
+      },
+      "normalized": {
+        "acdcCount": 2,
+        "acdcKw": 80,
+        "dcdcKw": 80,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800,
+        "pmuCount": 2,
+        "dcuCount": 2,
+        "ccuCount": 2
+      },
+      "devices": 691,
+      "nets": 998,
+      "endpointErrors": 0,
+      "openCoils": 0,
+      "danglingNonBus": 8,
+      "xrefProblems": 0,
+      "epDetail": [],
+      "coilDetail": [],
+      "dangDetail": [
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KA2",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KA3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KB2",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KB3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KA2",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KA3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KB2",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KB3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        }
+      ]
+    },
+    {
+      "input": {
+        "acdcCount": 2,
+        "acdcKw": 160
+      },
+      "normalized": {
+        "acdcCount": 2,
+        "acdcKw": 160,
+        "dcdcKw": 80,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800,
+        "pmuCount": 2,
+        "dcuCount": 2,
+        "ccuCount": 2
+      },
+      "devices": 691,
+      "nets": 998,
+      "endpointErrors": 0,
+      "openCoils": 0,
+      "danglingNonBus": 8,
+      "xrefProblems": 0,
+      "epDetail": [],
+      "coilDetail": [],
+      "dangDetail": [
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KA2",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KA3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KB2",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KB3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KA2",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KA3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KB2",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KB3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        }
+      ]
+    },
+    {
+      "input": {
+        "acdcCount": 4,
+        "acdcKw": 40
+      },
+      "normalized": {
+        "acdcCount": 4,
+        "acdcKw": 40,
+        "dcdcKw": 80,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800,
+        "pmuCount": 2,
+        "dcuCount": 2,
+        "ccuCount": 2
+      },
+      "devices": 738,
+      "nets": 1060,
+      "endpointErrors": 0,
+      "openCoils": 0,
+      "danglingNonBus": 4,
+      "xrefProblems": 0,
+      "epDetail": [],
+      "coilDetail": [],
+      "dangDetail": [
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KA3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KB3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KA3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KB3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        }
+      ]
+    },
+    {
+      "input": {
+        "acdcCount": 4,
+        "acdcKw": 80
+      },
+      "normalized": {
+        "acdcCount": 4,
+        "acdcKw": 80,
+        "dcdcKw": 80,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800,
+        "pmuCount": 2,
+        "dcuCount": 2,
+        "ccuCount": 2
+      },
+      "devices": 738,
+      "nets": 1060,
+      "endpointErrors": 0,
+      "openCoils": 0,
+      "danglingNonBus": 4,
+      "xrefProblems": 0,
+      "epDetail": [],
+      "coilDetail": [],
+      "dangDetail": [
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KA3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KB3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KA3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KB3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        }
+      ]
+    },
+    {
+      "input": {
+        "acdcCount": 4,
+        "acdcKw": 160
+      },
+      "normalized": {
+        "acdcCount": 4,
+        "acdcKw": 160,
+        "dcdcKw": 80,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800,
+        "pmuCount": 2,
+        "dcuCount": 2,
+        "ccuCount": 2
+      },
+      "devices": 738,
+      "nets": 1060,
+      "endpointErrors": 0,
+      "openCoils": 0,
+      "danglingNonBus": 4,
+      "xrefProblems": 0,
+      "epDetail": [],
+      "coilDetail": [],
+      "dangDetail": [
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KA3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU1",
+          "sheet": 7,
+          "pin": "DO_KB3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 1"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KA3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        },
+        {
+          "dev": "DCU2",
+          "sheet": 7,
+          "pin": "DO_KB3",
+          "k": "CTL",
+          "bus": false,
+          "name": "开关控制单元 2"
+        }
+      ]
+    },
+    {
+      "input": {
+        "acdcCount": 6,
+        "acdcKw": 40
+      },
+      "normalized": {
+        "acdcCount": 6,
+        "acdcKw": 40,
+        "dcdcKw": 80,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800,
+        "pmuCount": 2,
+        "dcuCount": 2,
+        "ccuCount": 2
+      },
+      "devices": 785,
+      "nets": 1122,
+      "endpointErrors": 0,
+      "openCoils": 0,
+      "danglingNonBus": 0,
+      "xrefProblems": 0,
+      "epDetail": [],
+      "coilDetail": [],
+      "dangDetail": []
+    },
+    {
+      "input": {
+        "acdcCount": 6,
+        "acdcKw": 80
+      },
+      "normalized": {
+        "acdcCount": 6,
+        "acdcKw": 80,
+        "dcdcKw": 80,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800,
+        "pmuCount": 2,
+        "dcuCount": 2,
+        "ccuCount": 2
+      },
+      "devices": 785,
+      "nets": 1122,
+      "endpointErrors": 0,
+      "openCoils": 0,
+      "danglingNonBus": 0,
+      "xrefProblems": 0,
+      "epDetail": [],
+      "coilDetail": [],
+      "dangDetail": []
+    },
+    {
+      "input": {
+        "acdcCount": 6,
+        "acdcKw": 160
+      },
+      "normalized": {
+        "acdcCount": 6,
+        "acdcKw": 160,
+        "dcdcKw": 80,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800,
+        "pmuCount": 2,
+        "dcuCount": 2,
+        "ccuCount": 2
+      },
+      "devices": 785,
+      "nets": 1122,
+      "endpointErrors": 0,
+      "openCoils": 0,
+      "danglingNonBus": 0,
+      "xrefProblems": 0,
+      "epDetail": [],
+      "coilDetail": [],
+      "dangDetail": []
+    },
+    {
+      "input": {
+        "acdcCount": 6,
+        "dcdcKw": 40
+      },
+      "normalized": {
+        "acdcCount": 6,
+        "acdcKw": 80,
+        "dcdcKw": 40,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800,
+        "pmuCount": 2,
+        "dcuCount": 2,
+        "ccuCount": 2
+      },
+      "devices": 785,
+      "nets": 1122,
+      "endpointErrors": 0,
+      "openCoils": 0,
+      "danglingNonBus": 0,
+      "xrefProblems": 0,
+      "epDetail": [],
+      "coilDetail": [],
+      "dangDetail": []
+    },
+    {
+      "input": {
+        "acdcCount": 6,
+        "dcdcKw": 160
+      },
+      "normalized": {
+        "acdcCount": 6,
+        "acdcKw": 80,
+        "dcdcKw": 160,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800,
+        "pmuCount": 2,
+        "dcuCount": 2,
+        "ccuCount": 2
+      },
+      "devices": 785,
+      "nets": 1122,
+      "endpointErrors": 0,
+      "openCoils": 0,
+      "danglingNonBus": 0,
+      "xrefProblems": 0,
+      "epDetail": [],
+      "coilDetail": [],
+      "dangDetail": []
+    },
+    {
+      "input": {
+        "acdcCount": 6,
+        "gunCount": 4,
+        "dcdcCount": 12,
+        "essCab": 3,
+        "acIn": 3,
+        "busV": 750,
+        "essPack": 8,
+        "pmuCount": 1,
+        "dcuCount": 1,
+        "ccuCount": 1,
+        "gunA": 250,
+        "gunRated": 250
+      },
+      "normalized": {
+        "acdcCount": 6,
+        "acdcKw": 80,
+        "dcdcKw": 80,
+        "dcdcCount": 24,
+        "gunCount": 2,
+        "essCab": 2,
+        "essPack": 4,
+        "acIn": 2,
+        "busV": 1500,
+        "gunA": 1500,
+        "gunRated": 800,
+        "pmuCount": 2,
+        "dcuCount": 2,
+        "ccuCount": 2
+      },
+      "devices": 785,
+      "nets": 1122,
+      "endpointErrors": 0,
+      "openCoils": 0,
+      "danglingNonBus": 0,
+      "xrefProblems": 0,
+      "epDetail": [],
+      "coilDetail": [],
+      "dangDetail": []
+    }
+  ],
+  "finishedAt": "2026-11-15T02:51:50.866Z"
+}

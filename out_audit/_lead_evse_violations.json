@@ -1,0 +1,5290 @@
+{
+ "key": "evse",
+ "ms": 66257,
+ "grade": "D",
+ "status": "BLOCKED",
+ "blocking": [
+  "C03",
+  "C05",
+  "C14",
+  "C07"
+ ],
+ "viaCount": {
+  "C14-REROUTE": 7,
+  "astar-nosoft": 18,
+  "shape": 225,
+  "astar": 23,
+  "C05-REROUTE": 9,
+  "shape-hard": 5,
+  "C14-NUDGE": 3,
+  "shape-nogap": 7,
+  "C13-REROUTE": 5,
+  "C05-NUDGE": 1,
+  "astar-hard": 1,
+  "REPAIR-LABEL": 3,
+  "REPAIR-BODY": 6,
+  "FALLBACK-ORTH-MIN": 1
+ },
+ "c03": [
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1122,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N170",
+    "net": "N170",
+    "name": "COMM-A5-A1-L",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "C13-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      1492,
+      1814
+     ],
+     [
+      1478,
+      1814
+     ],
+     [
+      586,
+      1814
+     ],
+     [
+      586,
+      1122
+     ],
+     [
+      598,
+      1122
+     ],
+     [
+      612,
+      1122
+     ]
+    ],
+    "a": "A5:X3.2(A5)",
+    "b": "A1:X2.4(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 598,
+    "y1": 1122,
+    "x2": 612,
+    "y2": 1122,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 4,
+   "aSegCount": 2,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1122,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N275",
+    "net": "N275",
+    "name": "COMM-M9-L/1",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      612,
+      1122
+     ],
+     [
+      484,
+      1122
+     ],
+     [
+      484,
+      1184
+     ],
+     [
+      434,
+      1184
+     ]
+    ],
+    "a": "A1:X2.4(A1)",
+    "b": "XR047A:1()"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 612,
+    "y1": 1122,
+    "x2": 484,
+    "y2": 1122,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1141,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N174",
+    "net": "N174",
+    "name": "RS485A/2",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      566,
+      1141
+     ],
+     [
+      612,
+      1141
+     ]
+    ],
+    "a": "XR001B:1()",
+    "b": "A1:X3.1(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 566,
+    "y1": 1141,
+    "x2": 612,
+    "y2": 1141,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 1
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1160,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N178",
+    "net": "N178",
+    "name": "RS485B/2",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      456,
+      1160
+     ],
+     [
+      612,
+      1160
+     ]
+    ],
+    "a": "XR002B:1()",
+    "b": "A1:X3.2(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 456,
+    "y1": 1160,
+    "x2": 612,
+    "y2": 1160,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 1
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1179,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N162",
+    "net": "N162",
+    "name": "SAF-ESTOP",
+    "cls": "SAF",
+    "sheet": 2,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      240,
+      1068
+     ],
+     [
+      240,
+      1082
+     ],
+     [
+      405,
+      1082
+     ],
+     [
+      405,
+      1138
+     ],
+     [
+      476,
+      1138
+     ],
+     [
+      476,
+      1176
+     ],
+     [
+      598,
+      1176
+     ],
+     [
+      598,
+      1179
+     ],
+     [
+      612,
+      1179
+     ]
+    ],
+    "a": "SB1:12(SB1)",
+    "b": "A1:X4.1(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 598,
+    "y1": 1179,
+    "x2": 612,
+    "y2": 1179,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 7,
+   "aSegCount": 2,
+   "bSegCount": 8
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1198,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N163",
+    "net": "N163",
+    "name": "SAF-DOOR",
+    "cls": "SAF",
+    "sheet": 2,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      240,
+      1248
+     ],
+     [
+      240,
+      1262
+     ],
+     [
+      489,
+      1262
+     ],
+     [
+      489,
+      1198
+     ],
+     [
+      612,
+      1198
+     ]
+    ],
+    "a": "SQ1:12(SQ1)",
+    "b": "A1:X4.2(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 489,
+    "y1": 1198,
+    "x2": 612,
+    "y2": 1198,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 3,
+   "aSegCount": 2,
+   "bSegCount": 4
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1217,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N212",
+    "net": "N212",
+    "name": "CTL-TA1-OUT/2",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      566,
+      1217
+     ],
+     [
+      612,
+      1217
+     ]
+    ],
+    "a": "XR015B:1()",
+    "b": "A1:X5.1(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 566,
+    "y1": 1217,
+    "x2": 612,
+    "y2": 1217,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 1
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1236,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N214",
+    "net": "N214",
+    "name": "CTL-IMD-ALM/2",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      478,
+      1236
+     ],
+     [
+      612,
+      1236
+     ]
+    ],
+    "a": "XR016B:1()",
+    "b": "A1:X5.2(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 478,
+    "y1": 1236,
+    "x2": 612,
+    "y2": 1236,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 1
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1255,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N210",
+    "net": "N210",
+    "name": "CTL-RCM-ALM/2",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      566,
+      1255
+     ],
+     [
+      612,
+      1255
+     ]
+    ],
+    "a": "XR014B:1()",
+    "b": "A1:X5.3(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 566,
+    "y1": 1255,
+    "x2": 612,
+    "y2": 1255,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 1
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1274,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N234",
+    "net": "N234",
+    "name": "CTL-KF1-ADC/2",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      566,
+      1384
+     ],
+     [
+      582,
+      1384
+     ],
+     [
+      582,
+      1274
+     ],
+     [
+      612,
+      1274
+     ]
+    ],
+    "a": "XR026B:1()",
+    "b": "A1:X6.1(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 582,
+    "y1": 1274,
+    "x2": 612,
+    "y2": 1274,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 2,
+   "aSegCount": 2,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1293,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N236",
+    "net": "N236",
+    "name": "CTL-SC1-DO/2",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      566,
+      1293
+     ],
+     [
+      612,
+      1293
+     ]
+    ],
+    "a": "XR027B:1()",
+    "b": "A1:X7.1(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 566,
+    "y1": 1293,
+    "x2": 612,
+    "y2": 1293,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 1
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1312,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N256",
+    "net": "N256",
+    "name": "CTL-KF2-ADC/2",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      566,
+      1422
+     ],
+     [
+      590,
+      1422
+     ],
+     [
+      590,
+      1312
+     ],
+     [
+      612,
+      1312
+     ]
+    ],
+    "a": "XR037B:1()",
+    "b": "A1:X6.2(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 590,
+    "y1": 1312,
+    "x2": 612,
+    "y2": 1312,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 2,
+   "aSegCount": 2,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1331,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N258",
+    "net": "N258",
+    "name": "CTL-SC2-DO/2",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "FALLBACK-ORTH-MIN",
+    "manual": false,
+    "pts": [
+     [
+      500,
+      1393
+     ],
+     [
+      556,
+      1393
+     ],
+     [
+      556,
+      1331
+     ],
+     [
+      612,
+      1331
+     ]
+    ],
+    "a": "XR038B:1()",
+    "b": "A1:X7.2(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 556,
+    "y1": 1331,
+    "x2": 612,
+    "y2": 1331,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 2,
+   "aSegCount": 2,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 2,
+   "x": 612,
+   "y": 1350,
+   "interior": false,
+   "a": {
+    "id": "W-N169",
+    "net": "N169",
+    "name": "COMM-A5-A1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1492,
+      1796
+     ],
+     [
+      612,
+      1796
+     ],
+     [
+      612,
+      1103
+     ]
+    ],
+    "a": "A5:X3.1(A5)",
+    "b": "A1:X2.3(A1)"
+   },
+   "b": {
+    "id": "W-N216",
+    "net": "N216",
+    "name": "CTL-PE-ADC/2",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      566,
+      1350
+     ],
+     [
+      612,
+      1350
+     ]
+    ],
+    "a": "XR017B:1()",
+    "b": "A1:X5.4(A1)"
+   },
+   "aSeg": {
+    "x1": 612,
+    "y1": 1796,
+    "x2": 612,
+    "y2": 1103,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 566,
+    "y1": 1350,
+    "x2": 612,
+    "y2": 1350,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 1
+  },
+  {
+   "sheet": 1,
+   "x": 530,
+   "y": 1136,
+   "interior": false,
+   "a": {
+    "id": "W-N179",
+    "net": "N179",
+    "name": "CANH1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "C14-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      516,
+      1118
+     ],
+     [
+      530,
+      1118
+     ],
+     [
+      530,
+      1198
+     ],
+     [
+      516,
+      1198
+     ],
+     [
+      516,
+      1198
+     ]
+    ],
+    "a": "M1:CANH(M1)",
+    "b": "XR003A:1()"
+   },
+   "b": {
+    "id": "W-N184",
+    "net": "N184",
+    "name": "CANL1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      516,
+      1136
+     ],
+     [
+      530,
+      1136
+     ],
+     [
+      547,
+      1136
+     ],
+     [
+      547,
+      1176
+     ],
+     [
+      516,
+      1176
+     ],
+     [
+      516,
+      1176
+     ]
+    ],
+    "a": "M1:CANL(M1)",
+    "b": "XR004A:1()"
+   },
+   "aSeg": {
+    "x1": 530,
+    "y1": 1118,
+    "x2": 530,
+    "y2": 1198,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 516,
+    "y1": 1136,
+    "x2": 530,
+    "y2": 1136,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 3,
+   "bSegCount": 4
+  },
+  {
+   "sheet": 2,
+   "x": 1492,
+   "y": 1778,
+   "interior": false,
+   "a": {
+    "id": "W-N191",
+    "net": "N191",
+    "name": "INCANH/2",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1446,
+      1780
+     ],
+     [
+      1492,
+      1780
+     ],
+     [
+      1492,
+      1760
+     ]
+    ],
+    "a": "XR005B:1()",
+    "b": "A5:X2.1(A5)"
+   },
+   "b": {
+    "id": "W-N194",
+    "net": "N194",
+    "name": "INCANL/2",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      1446,
+      1818
+     ],
+     [
+      1470,
+      1818
+     ],
+     [
+      1470,
+      1778
+     ],
+     [
+      1492,
+      1778
+     ]
+    ],
+    "a": "XR006B:1()",
+    "b": "A5:X2.2(A5)"
+   },
+   "aSeg": {
+    "x1": 1492,
+    "y1": 1780,
+    "x2": 1492,
+    "y2": 1760,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 1470,
+    "y1": 1778,
+    "x2": 1492,
+    "y2": 1778,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 2,
+   "aSegCount": 2,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 2,
+   "x": 512,
+   "y": 474,
+   "interior": false,
+   "a": {
+    "id": "W-N202",
+    "net": "N202",
+    "name": "AC-T2-N/2",
+    "cls": "AC",
+    "sheet": 2,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      466,
+      566
+     ],
+     [
+      512,
+      566
+     ],
+     [
+      512,
+      456
+     ]
+    ],
+    "a": "XR010B:1()",
+    "b": "T2:N(T2)"
+   },
+   "b": {
+    "id": "W-N146",
+    "net": "N146",
+    "name": "PE-T2",
+    "cls": "PE",
+    "sheet": 2,
+    "via": "astar-nosoft",
+    "manual": false,
+    "pts": [
+     [
+      512,
+      474
+     ],
+     [
+      498,
+      474
+     ],
+     [
+      498,
+      974
+     ],
+     [
+      358,
+      974
+     ],
+     [
+      358,
+      1758
+     ],
+     [
+      406,
+      1758
+     ],
+     [
+      406,
+      1772
+     ]
+    ],
+    "a": "T2:PE(T2)",
+    "b": "PE2:T2.PE(PE2)"
+   },
+   "aSeg": {
+    "x1": 512,
+    "y1": 566,
+    "x2": 512,
+    "y2": 456,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 512,
+    "y1": 474,
+    "x2": 498,
+    "y2": 474,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "x": 1119,
+   "y": 1674,
+   "interior": false,
+   "a": {
+    "id": "W-N213",
+    "net": "N213",
+    "name": "CTL-IMD-ALM/1",
+    "cls": "CTL",
+    "sheet": 1,
+    "via": "astar-nosoft",
+    "manual": false,
+    "pts": [
+     [
+      1119,
+      1660
+     ],
+     [
+      1119,
+      1770
+     ],
+     [
+      1165,
+      1770
+     ]
+    ],
+    "a": "RI1:ALM(RI1)",
+    "b": "XR016A:1()"
+   },
+   "b": {
+    "id": "W-AUX-IMD-PX9",
+    "net": "AUX-IMD-PX9",
+    "name": "24V+",
+    "cls": "AUX",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      1119,
+      1674
+     ],
+     [
+      1156,
+      1674
+     ],
+     [
+      1156,
+      1654
+     ],
+     [
+      1139,
+      1654
+     ]
+    ],
+    "a": "RI1:24V+(RI1)",
+    "b": "PF905:1()"
+   },
+   "aSeg": {
+    "x1": 1119,
+    "y1": 1660,
+    "x2": 1119,
+    "y2": 1770,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 1119,
+    "y1": 1674,
+    "x2": 1156,
+    "y2": 1674,
+    "v": false
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 1,
+   "x": 1119,
+   "y": 1688,
+   "interior": false,
+   "a": {
+    "id": "W-N213",
+    "net": "N213",
+    "name": "CTL-IMD-ALM/1",
+    "cls": "CTL",
+    "sheet": 1,
+    "via": "astar-nosoft",
+    "manual": false,
+    "pts": [
+     [
+      1119,
+      1660
+     ],
+     [
+      1119,
+      1770
+     ],
+     [
+      1165,
+      1770
+     ]
+    ],
+    "a": "RI1:ALM(RI1)",
+    "b": "XR016A:1()"
+   },
+   "b": {
+    "id": "W-AUX-IMD-NX9",
+    "net": "AUX-IMD-NX9",
+    "name": "24V-",
+    "cls": "AUX",
+    "sheet": 1,
+    "via": "C05-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      1119,
+      1688
+     ],
+     [
+      1133,
+      1688
+     ],
+     [
+      1133,
+      1708
+     ],
+     [
+      1139,
+      1708
+     ]
+    ],
+    "a": "RI1:24V-(RI1)",
+    "b": "PF906:1()"
+   },
+   "aSeg": {
+    "x1": 1119,
+    "y1": 1660,
+    "x2": 1119,
+    "y2": 1770,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 1119,
+    "y1": 1688,
+    "x2": 1133,
+    "y2": 1688,
+    "v": false
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 3
+  }
+ ],
+ "c05": [
+  {
+   "sheet": 1,
+   "a": {
+    "id": "W-N002",
+    "net": "N002",
+    "name": "AC-QS-QF-L1",
+    "cls": "AC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      196,
+      308
+     ],
+     [
+      196,
+      342
+     ]
+    ],
+    "a": "QS1:2(QS1)",
+    "b": "QF1:1(QF1)"
+   },
+   "b": {
+    "id": "W-N035",
+    "net": "N035",
+    "name": "AC-EMC-L1",
+    "cls": "AC",
+    "sheet": 1,
+    "via": "C14-NUDGE",
+    "manual": true,
+    "pts": [
+     [
+      196,
+      308
+     ],
+     [
+      196,
+      338
+     ],
+     [
+      356,
+      338
+     ],
+     [
+      356,
+      226
+     ],
+     [
+      516,
+      226
+     ],
+     [
+      516,
+      232
+     ]
+    ],
+    "a": "QS1:2(QS1)",
+    "b": "FE1:L1(FE1)"
+   },
+   "aSeg": {
+    "x1": 196,
+    "y1": 308,
+    "x2": 196,
+    "y2": 342,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 196,
+    "y1": 308,
+    "x2": 196,
+    "y2": 338,
+    "v": true
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 1,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 1,
+   "a": {
+    "id": "W-N181",
+    "net": "N181",
+    "name": "CANH1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-BODY",
+    "manual": true,
+    "pts": [
+     [
+      928,
+      1118
+     ],
+     [
+      966,
+      1118
+     ],
+     [
+      966,
+      1241
+     ],
+     [
+      516,
+      1241
+     ],
+     [
+      502,
+      1241
+     ],
+     [
+      502,
+      1198
+     ],
+     [
+      516,
+      1198
+     ]
+    ],
+    "a": "M3:CANH(M3)",
+    "b": "XR003A:1()"
+   },
+   "b": {
+    "id": "W-N186",
+    "net": "N186",
+    "name": "CANL1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-LABEL",
+    "manual": true,
+    "pts": [
+     [
+      928,
+      1136
+     ],
+     [
+      942,
+      1136
+     ],
+     [
+      942,
+      1228
+     ],
+     [
+      516,
+      1228
+     ],
+     [
+      508,
+      1228
+     ],
+     [
+      508,
+      1176
+     ],
+     [
+      516,
+      1176
+     ]
+    ],
+    "a": "M3:CANL(M3)",
+    "b": "XR004A:1()"
+   },
+   "aSeg": {
+    "x1": 502,
+    "y1": 1241,
+    "x2": 502,
+    "y2": 1198,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 508,
+    "y1": 1228,
+    "x2": 508,
+    "y2": 1176,
+    "v": true
+   },
+   "aSegIdx": 4,
+   "bSegIdx": 4,
+   "aSegCount": 6,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "a": {
+    "id": "W-N181",
+    "net": "N181",
+    "name": "CANH1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-BODY",
+    "manual": true,
+    "pts": [
+     [
+      928,
+      1118
+     ],
+     [
+      966,
+      1118
+     ],
+     [
+      966,
+      1241
+     ],
+     [
+      516,
+      1241
+     ],
+     [
+      502,
+      1241
+     ],
+     [
+      502,
+      1198
+     ],
+     [
+      516,
+      1198
+     ]
+    ],
+    "a": "M3:CANH(M3)",
+    "b": "XR003A:1()"
+   },
+   "b": {
+    "id": "W-N187",
+    "net": "N187",
+    "name": "CANL1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-BODY",
+    "manual": true,
+    "pts": [
+     [
+      1134,
+      1136
+     ],
+     [
+      1148,
+      1136
+     ],
+     [
+      1148,
+      1211
+     ],
+     [
+      504,
+      1211
+     ],
+     [
+      504,
+      1176
+     ],
+     [
+      516,
+      1176
+     ]
+    ],
+    "a": "M4:CANL(M4)",
+    "b": "XR004A:1()"
+   },
+   "aSeg": {
+    "x1": 502,
+    "y1": 1241,
+    "x2": 502,
+    "y2": 1198,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 504,
+    "y1": 1211,
+    "x2": 504,
+    "y2": 1176,
+    "v": true
+   },
+   "aSegIdx": 4,
+   "bSegIdx": 3,
+   "aSegCount": 6,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 2,
+   "a": {
+    "id": "W-N152",
+    "net": "N152",
+    "name": "COMM-CG1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "C14-NUDGE",
+    "manual": true,
+    "pts": [
+     [
+      2180,
+      690
+     ],
+     [
+      2210,
+      690
+     ],
+     [
+      2210,
+      884
+     ],
+     [
+      834,
+      884
+     ],
+     [
+      834,
+      1141
+     ],
+     [
+      818,
+      1141
+     ]
+    ],
+    "a": "CG1:TX(CG1)",
+    "b": "A1:G1.1(A1)"
+   },
+   "b": {
+    "id": "W-N155",
+    "net": "N155",
+    "name": "CTL-CG1-DP",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "C13-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      2180,
+      744
+     ],
+     [
+      2194,
+      744
+     ],
+     [
+      2194,
+      883
+     ],
+     [
+      832,
+      883
+     ],
+     [
+      832,
+      1198
+     ],
+     [
+      818,
+      1198
+     ]
+    ],
+    "a": "CG1:DP(CG1)",
+    "b": "A1:G1.4(A1)"
+   },
+   "aSeg": {
+    "x1": 2210,
+    "y1": 884,
+    "x2": 834,
+    "y2": 884,
+    "v": false
+   },
+   "bSeg": {
+    "x1": 2194,
+    "y1": 883,
+    "x2": 832,
+    "y2": 883,
+    "v": false
+   },
+   "aSegIdx": 2,
+   "bSegIdx": 2,
+   "aSegCount": 5,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 2,
+   "a": {
+    "id": "W-N152",
+    "net": "N152",
+    "name": "COMM-CG1-H",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "C14-NUDGE",
+    "manual": true,
+    "pts": [
+     [
+      2180,
+      690
+     ],
+     [
+      2210,
+      690
+     ],
+     [
+      2210,
+      884
+     ],
+     [
+      834,
+      884
+     ],
+     [
+      834,
+      1141
+     ],
+     [
+      818,
+      1141
+     ]
+    ],
+    "a": "CG1:TX(CG1)",
+    "b": "A1:G1.1(A1)"
+   },
+   "b": {
+    "id": "W-N155",
+    "net": "N155",
+    "name": "CTL-CG1-DP",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "C13-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      2180,
+      744
+     ],
+     [
+      2194,
+      744
+     ],
+     [
+      2194,
+      883
+     ],
+     [
+      832,
+      883
+     ],
+     [
+      832,
+      1198
+     ],
+     [
+      818,
+      1198
+     ]
+    ],
+    "a": "CG1:DP(CG1)",
+    "b": "A1:G1.4(A1)"
+   },
+   "aSeg": {
+    "x1": 834,
+    "y1": 884,
+    "x2": 834,
+    "y2": 1141,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 832,
+    "y1": 883,
+    "x2": 832,
+    "y2": 1198,
+    "v": true
+   },
+   "aSegIdx": 3,
+   "bSegIdx": 3,
+   "aSegCount": 5,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 2,
+   "a": {
+    "id": "W-N170",
+    "net": "N170",
+    "name": "COMM-A5-A1-L",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "C13-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      1492,
+      1814
+     ],
+     [
+      1478,
+      1814
+     ],
+     [
+      586,
+      1814
+     ],
+     [
+      586,
+      1122
+     ],
+     [
+      598,
+      1122
+     ],
+     [
+      612,
+      1122
+     ]
+    ],
+    "a": "A5:X3.2(A5)",
+    "b": "A1:X2.4(A1)"
+   },
+   "b": {
+    "id": "W-N194",
+    "net": "N194",
+    "name": "INCANL/2",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      1446,
+      1818
+     ],
+     [
+      1470,
+      1818
+     ],
+     [
+      1470,
+      1778
+     ],
+     [
+      1492,
+      1778
+     ]
+    ],
+    "a": "XR006B:1()",
+    "b": "A5:X2.2(A5)"
+   },
+   "aSeg": {
+    "x1": 1478,
+    "y1": 1814,
+    "x2": 586,
+    "y2": 1814,
+    "v": false
+   },
+   "bSeg": {
+    "x1": 1446,
+    "y1": 1818,
+    "x2": 1470,
+    "y2": 1818,
+    "v": false
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 5,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 2,
+   "a": {
+    "id": "W-N170",
+    "net": "N170",
+    "name": "COMM-A5-A1-L",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "C13-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      1492,
+      1814
+     ],
+     [
+      1478,
+      1814
+     ],
+     [
+      586,
+      1814
+     ],
+     [
+      586,
+      1122
+     ],
+     [
+      598,
+      1122
+     ],
+     [
+      612,
+      1122
+     ]
+    ],
+    "a": "A5:X3.2(A5)",
+    "b": "A1:X2.4(A1)"
+   },
+   "b": {
+    "id": "W-N234",
+    "net": "N234",
+    "name": "CTL-KF1-ADC/2",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      566,
+      1384
+     ],
+     [
+      582,
+      1384
+     ],
+     [
+      582,
+      1274
+     ],
+     [
+      612,
+      1274
+     ]
+    ],
+    "a": "XR026B:1()",
+    "b": "A1:X6.1(A1)"
+   },
+   "aSeg": {
+    "x1": 586,
+    "y1": 1814,
+    "x2": 586,
+    "y2": 1122,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 582,
+    "y1": 1384,
+    "x2": 582,
+    "y2": 1274,
+    "v": true
+   },
+   "aSegIdx": 2,
+   "bSegIdx": 1,
+   "aSegCount": 5,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 2,
+   "a": {
+    "id": "W-N170",
+    "net": "N170",
+    "name": "COMM-A5-A1-L",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "C13-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      1492,
+      1814
+     ],
+     [
+      1478,
+      1814
+     ],
+     [
+      586,
+      1814
+     ],
+     [
+      586,
+      1122
+     ],
+     [
+      598,
+      1122
+     ],
+     [
+      612,
+      1122
+     ]
+    ],
+    "a": "A5:X3.2(A5)",
+    "b": "A1:X2.4(A1)"
+   },
+   "b": {
+    "id": "W-N256",
+    "net": "N256",
+    "name": "CTL-KF2-ADC/2",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      566,
+      1422
+     ],
+     [
+      590,
+      1422
+     ],
+     [
+      590,
+      1312
+     ],
+     [
+      612,
+      1312
+     ]
+    ],
+    "a": "XR037B:1()",
+    "b": "A1:X6.2(A1)"
+   },
+   "aSeg": {
+    "x1": 586,
+    "y1": 1814,
+    "x2": 586,
+    "y2": 1122,
+    "v": true
+   },
+   "bSeg": {
+    "x1": 590,
+    "y1": 1422,
+    "x2": 590,
+    "y2": 1312,
+    "v": true
+   },
+   "aSegIdx": 2,
+   "bSegIdx": 1,
+   "aSegCount": 5,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 2,
+   "a": {
+    "id": "W-N170",
+    "net": "N170",
+    "name": "COMM-A5-A1-L",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "C13-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      1492,
+      1814
+     ],
+     [
+      1478,
+      1814
+     ],
+     [
+      586,
+      1814
+     ],
+     [
+      586,
+      1122
+     ],
+     [
+      598,
+      1122
+     ],
+     [
+      612,
+      1122
+     ]
+    ],
+    "a": "A5:X3.2(A5)",
+    "b": "A1:X2.4(A1)"
+   },
+   "b": {
+    "id": "W-N275",
+    "net": "N275",
+    "name": "COMM-M9-L/1",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      612,
+      1122
+     ],
+     [
+      484,
+      1122
+     ],
+     [
+      484,
+      1184
+     ],
+     [
+      434,
+      1184
+     ]
+    ],
+    "a": "A1:X2.4(A1)",
+    "b": "XR047A:1()"
+   },
+   "aSeg": {
+    "x1": 586,
+    "y1": 1122,
+    "x2": 598,
+    "y2": 1122,
+    "v": false
+   },
+   "bSeg": {
+    "x1": 612,
+    "y1": 1122,
+    "x2": 484,
+    "y2": 1122,
+    "v": false
+   },
+   "aSegIdx": 3,
+   "bSegIdx": 0,
+   "aSegCount": 5,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 2,
+   "a": {
+    "id": "W-N191",
+    "net": "N191",
+    "name": "INCANH/2",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape-hard",
+    "manual": false,
+    "pts": [
+     [
+      1446,
+      1780
+     ],
+     [
+      1492,
+      1780
+     ],
+     [
+      1492,
+      1760
+     ]
+    ],
+    "a": "XR005B:1()",
+    "b": "A5:X2.1(A5)"
+   },
+   "b": {
+    "id": "W-N194",
+    "net": "N194",
+    "name": "INCANL/2",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      1446,
+      1818
+     ],
+     [
+      1470,
+      1818
+     ],
+     [
+      1470,
+      1778
+     ],
+     [
+      1492,
+      1778
+     ]
+    ],
+    "a": "XR006B:1()",
+    "b": "A5:X2.2(A5)"
+   },
+   "aSeg": {
+    "x1": 1446,
+    "y1": 1780,
+    "x2": 1492,
+    "y2": 1780,
+    "v": false
+   },
+   "bSeg": {
+    "x1": 1470,
+    "y1": 1778,
+    "x2": 1492,
+    "y2": 1778,
+    "v": false
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 2,
+   "aSegCount": 2,
+   "bSegCount": 3
+  }
+ ],
+ "c14": [
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 196,
+   "overlapLen": 30,
+   "a": {
+    "id": "W-N002",
+    "net": "N002",
+    "name": "AC-QS-QF-L1",
+    "cls": "AC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      196,
+      308
+     ],
+     [
+      196,
+      342
+     ]
+    ],
+    "a": "QS1:2(QS1)",
+    "b": "QF1:1(QF1)"
+   },
+   "b": {
+    "id": "W-N035",
+    "net": "N035",
+    "name": "AC-EMC-L1",
+    "cls": "AC",
+    "sheet": 1,
+    "via": "C14-NUDGE",
+    "manual": true,
+    "pts": [
+     [
+      196,
+      308
+     ],
+     [
+      196,
+      338
+     ],
+     [
+      356,
+      338
+     ],
+     [
+      356,
+      226
+     ],
+     [
+      516,
+      226
+     ],
+     [
+      516,
+      232
+     ]
+    ],
+    "a": "QS1:2(QS1)",
+    "b": "FE1:L1(FE1)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 1,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 222,
+   "overlapLen": 22,
+   "a": {
+    "id": "W-N010",
+    "net": "N010",
+    "name": "AC-QS-QF-L2",
+    "cls": "AC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      222,
+      308
+     ],
+     [
+      222,
+      342
+     ]
+    ],
+    "a": "QS1:4(QS1)",
+    "b": "QF1:3(QF1)"
+   },
+   "b": {
+    "id": "W-N036",
+    "net": "N036",
+    "name": "AC-EMC-L2",
+    "cls": "AC",
+    "sheet": 1,
+    "via": "shape-nogap",
+    "manual": false,
+    "pts": [
+     [
+      222,
+      308
+     ],
+     [
+      222,
+      330
+     ],
+     [
+      382,
+      330
+     ],
+     [
+      382,
+      201
+     ],
+     [
+      542,
+      201
+     ],
+     [
+      542,
+      232
+     ]
+    ],
+    "a": "QS1:4(QS1)",
+    "b": "FE1:L2(FE1)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 1,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 248,
+   "overlapLen": 6,
+   "a": {
+    "id": "W-N018",
+    "net": "N018",
+    "name": "AC-QS-QF-L3",
+    "cls": "AC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      248,
+      308
+     ],
+     [
+      248,
+      342
+     ]
+    ],
+    "a": "QS1:6(QS1)",
+    "b": "QF1:5(QF1)"
+   },
+   "b": {
+    "id": "W-N037",
+    "net": "N037",
+    "name": "AC-EMC-L3",
+    "cls": "AC",
+    "sheet": 1,
+    "via": "shape-nogap",
+    "manual": false,
+    "pts": [
+     [
+      248,
+      308
+     ],
+     [
+      248,
+      314
+     ],
+     [
+      408,
+      314
+     ],
+     [
+      408,
+      210
+     ],
+     [
+      568,
+      210
+     ],
+     [
+      568,
+      232
+     ]
+    ],
+    "a": "QS1:6(QS1)",
+    "b": "FE1:L3(FE1)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 1,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 274,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N026",
+    "net": "N026",
+    "name": "AC-QS-QF-N",
+    "cls": "AC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      274,
+      308
+     ],
+     [
+      274,
+      342
+     ]
+    ],
+    "a": "QS1:8(QS1)",
+    "b": "QF1:7(QF1)"
+   },
+   "b": {
+    "id": "W-N038",
+    "net": "N038",
+    "name": "AC-EMC-N",
+    "cls": "AC",
+    "sheet": 1,
+    "via": "C13-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      274,
+      308
+     ],
+     [
+      274,
+      322
+     ],
+     [
+      434,
+      322
+     ],
+     [
+      434,
+      218
+     ],
+     [
+      594,
+      218
+     ],
+     [
+      594,
+      232
+     ]
+    ],
+    "a": "QS1:8(QS1)",
+    "b": "FE1:N(FE1)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 1,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 420,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N108",
+    "net": "N108",
+    "name": "ESS-B1-FUSE",
+    "cls": "ESS",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      384,
+      2990
+     ],
+     [
+      420,
+      2990
+     ],
+     [
+      420,
+      2878
+     ]
+    ],
+    "a": "GB1:+(GB1)",
+    "b": "FB1:2(FB1)"
+   },
+   "b": {
+    "id": "W-N111",
+    "net": "N111",
+    "name": "ESS-B1-PRE-IN",
+    "cls": "ESS",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      420,
+      2878
+     ],
+     [
+      420,
+      2892
+     ],
+     [
+      512,
+      2892
+     ],
+     [
+      512,
+      2678
+     ],
+     [
+      604,
+      2678
+     ],
+     [
+      604,
+      2692
+     ]
+    ],
+    "a": "FB1:2(FB1)",
+    "b": "KB1R:1(KB1R)"
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 2099,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N085",
+    "net": "N085",
+    "name": "DC-G1-FU-KP",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      2099,
+      1918
+     ],
+     [
+      2099,
+      1942
+     ]
+    ],
+    "a": "FU2:2(FU2)",
+    "b": "K1P:1(K1P)"
+   },
+   "b": {
+    "id": "W-N090",
+    "net": "N090",
+    "name": "DET-G1-KP-IN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2099,
+      1942
+     ],
+     [
+      2099,
+      1928
+     ],
+     [
+      2220,
+      1928
+     ],
+     [
+      2220,
+      1916
+     ],
+     [
+      2419,
+      1916
+     ],
+     [
+      2419,
+      1962
+     ],
+     [
+      2531,
+      1962
+     ]
+    ],
+    "a": "K1P:1(K1P)",
+    "b": "KF1:1(KF1)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 1,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 2099,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N086",
+    "net": "N086",
+    "name": "DC-G1-KP-GUN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2099,
+      2018
+     ],
+     [
+      2099,
+      2141
+     ],
+     [
+      2189,
+      2141
+     ],
+     [
+      2189,
+      2180
+     ],
+     [
+      2211,
+      2180
+     ]
+    ],
+    "a": "K1P:2(K1P)",
+    "b": "XS1:DC+(XS1)"
+   },
+   "b": {
+    "id": "W-N091",
+    "net": "N091",
+    "name": "DET-G1-KP-OUT",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2099,
+      2018
+     ],
+     [
+      2099,
+      2032
+     ],
+     [
+      2117,
+      2032
+     ],
+     [
+      2117,
+      2081
+     ],
+     [
+      2505,
+      2081
+     ],
+     [
+      2505,
+      1980
+     ],
+     [
+      2531,
+      1980
+     ]
+    ],
+    "a": "K1P:2(K1P)",
+    "b": "KF1:2(KF1)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 4,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 2099,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N086",
+    "net": "N086",
+    "name": "DC-G1-KP-GUN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2099,
+      2018
+     ],
+     [
+      2099,
+      2141
+     ],
+     [
+      2189,
+      2141
+     ],
+     [
+      2189,
+      2180
+     ],
+     [
+      2211,
+      2180
+     ]
+    ],
+    "a": "K1P:2(K1P)",
+    "b": "XS1:DC+(XS1)"
+   },
+   "b": {
+    "id": "W-N094",
+    "net": "N094",
+    "name": "DET-G1-SC-P",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2099,
+      2018
+     ],
+     [
+      2099,
+      2032
+     ],
+     [
+      2088,
+      2032
+     ],
+     [
+      2088,
+      2089
+     ],
+     [
+      2505,
+      2089
+     ],
+     [
+      2505,
+      2190
+     ],
+     [
+      2531,
+      2190
+     ]
+    ],
+    "a": "K1P:2(K1P)",
+    "b": "SC1:1(SC1)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 4,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 2099,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N091",
+    "net": "N091",
+    "name": "DET-G1-KP-OUT",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2099,
+      2018
+     ],
+     [
+      2099,
+      2032
+     ],
+     [
+      2117,
+      2032
+     ],
+     [
+      2117,
+      2081
+     ],
+     [
+      2505,
+      2081
+     ],
+     [
+      2505,
+      1980
+     ],
+     [
+      2531,
+      1980
+     ]
+    ],
+    "a": "K1P:2(K1P)",
+    "b": "KF1:2(KF1)"
+   },
+   "b": {
+    "id": "W-N094",
+    "net": "N094",
+    "name": "DET-G1-SC-P",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2099,
+      2018
+     ],
+     [
+      2099,
+      2032
+     ],
+     [
+      2088,
+      2032
+     ],
+     [
+      2088,
+      2089
+     ],
+     [
+      2505,
+      2089
+     ],
+     [
+      2505,
+      2190
+     ],
+     [
+      2531,
+      2190
+     ]
+    ],
+    "a": "K1P:2(K1P)",
+    "b": "SC1:1(SC1)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 6,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 2329,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N087",
+    "net": "N087",
+    "name": "DC-G1-KN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      2133,
+      1786
+     ],
+     [
+      2133,
+      1800
+     ],
+     [
+      2231,
+      1800
+     ],
+     [
+      2231,
+      1928
+     ],
+     [
+      2329,
+      1928
+     ],
+     [
+      2329,
+      1942
+     ]
+    ],
+    "a": "WB2:G1.DC-(WB2)",
+    "b": "K1N:1(K1N)"
+   },
+   "b": {
+    "id": "W-N092",
+    "net": "N092",
+    "name": "DET-G1-KN-IN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      2329,
+      1942
+     ],
+     [
+      2329,
+      1928
+     ],
+     [
+      2464,
+      1928
+     ],
+     [
+      2464,
+      1998
+     ],
+     [
+      2531,
+      1998
+     ]
+    ],
+    "a": "K1N:1(K1N)",
+    "b": "KF1:3(KF1)"
+   },
+   "aSegIdx": 4,
+   "bSegIdx": 0,
+   "aSegCount": 5,
+   "bSegCount": 4
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 2329,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N088",
+    "net": "N088",
+    "name": "DC-G1-KN-GUN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "C05-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      2329,
+      2018
+     ],
+     [
+      2329,
+      2032
+     ],
+     [
+      2197,
+      2032
+     ],
+     [
+      2197,
+      2195
+     ],
+     [
+      2211,
+      2195
+     ]
+    ],
+    "a": "K1N:2(K1N)",
+    "b": "XS1:DC-(XS1)"
+   },
+   "b": {
+    "id": "W-N093",
+    "net": "N093",
+    "name": "DET-G1-KN-OUT",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      2329,
+      2018
+     ],
+     [
+      2329,
+      2072
+     ],
+     [
+      2517,
+      2072
+     ],
+     [
+      2517,
+      2016
+     ],
+     [
+      2531,
+      2016
+     ]
+    ],
+    "a": "K1N:2(K1N)",
+    "b": "KF1:4(KF1)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 4,
+   "bSegCount": 4
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 2329,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N088",
+    "net": "N088",
+    "name": "DC-G1-KN-GUN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "C05-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      2329,
+      2018
+     ],
+     [
+      2329,
+      2032
+     ],
+     [
+      2197,
+      2032
+     ],
+     [
+      2197,
+      2195
+     ],
+     [
+      2211,
+      2195
+     ]
+    ],
+    "a": "K1N:2(K1N)",
+    "b": "XS1:DC-(XS1)"
+   },
+   "b": {
+    "id": "W-N095",
+    "net": "N095",
+    "name": "DET-G1-SC-N",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2329,
+      2018
+     ],
+     [
+      2329,
+      2032
+     ],
+     [
+      2353,
+      2032
+     ],
+     [
+      2353,
+      2133
+     ],
+     [
+      2517,
+      2133
+     ],
+     [
+      2517,
+      2208
+     ],
+     [
+      2531,
+      2208
+     ]
+    ],
+    "a": "K1N:2(K1N)",
+    "b": "SC1:2(SC1)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 4,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 2329,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N093",
+    "net": "N093",
+    "name": "DET-G1-KN-OUT",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      2329,
+      2018
+     ],
+     [
+      2329,
+      2072
+     ],
+     [
+      2517,
+      2072
+     ],
+     [
+      2517,
+      2016
+     ],
+     [
+      2531,
+      2016
+     ]
+    ],
+    "a": "K1N:2(K1N)",
+    "b": "KF1:4(KF1)"
+   },
+   "b": {
+    "id": "W-N095",
+    "net": "N095",
+    "name": "DET-G1-SC-N",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2329,
+      2018
+     ],
+     [
+      2329,
+      2032
+     ],
+     [
+      2353,
+      2032
+     ],
+     [
+      2353,
+      2133
+     ],
+     [
+      2517,
+      2133
+     ],
+     [
+      2517,
+      2208
+     ],
+     [
+      2531,
+      2208
+     ]
+    ],
+    "a": "K1N:2(K1N)",
+    "b": "SC1:2(SC1)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 4,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 2833,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N097",
+    "net": "N097",
+    "name": "DC-G2-FU-KP",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      2833,
+      1918
+     ],
+     [
+      2833,
+      1942
+     ]
+    ],
+    "a": "FU3:2(FU3)",
+    "b": "K2P:1(K2P)"
+   },
+   "b": {
+    "id": "W-N102",
+    "net": "N102",
+    "name": "DET-G2-KP-IN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "shape-nogap",
+    "manual": false,
+    "pts": [
+     [
+      2833,
+      1942
+     ],
+     [
+      2833,
+      1928
+     ],
+     [
+      3054,
+      1928
+     ],
+     [
+      3054,
+      1916
+     ],
+     [
+      3251,
+      1916
+     ],
+     [
+      3251,
+      1962
+     ],
+     [
+      3265,
+      1962
+     ]
+    ],
+    "a": "K2P:1(K2P)",
+    "b": "KF2:1(KF2)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 1,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 2833,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N098",
+    "net": "N098",
+    "name": "DC-G2-KP-GUN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2833,
+      2018
+     ],
+     [
+      2833,
+      2133
+     ],
+     [
+      2917,
+      2133
+     ],
+     [
+      2917,
+      2180
+     ],
+     [
+      2945,
+      2180
+     ]
+    ],
+    "a": "K2P:2(K2P)",
+    "b": "XS2:DC+(XS2)"
+   },
+   "b": {
+    "id": "W-N103",
+    "net": "N103",
+    "name": "DET-G2-KP-OUT",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2833,
+      2018
+     ],
+     [
+      2833,
+      2032
+     ],
+     [
+      2851,
+      2032
+     ],
+     [
+      2851,
+      2084
+     ],
+     [
+      3239,
+      2084
+     ],
+     [
+      3239,
+      1980
+     ],
+     [
+      3265,
+      1980
+     ]
+    ],
+    "a": "K2P:2(K2P)",
+    "b": "KF2:2(KF2)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 4,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 2833,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N098",
+    "net": "N098",
+    "name": "DC-G2-KP-GUN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2833,
+      2018
+     ],
+     [
+      2833,
+      2133
+     ],
+     [
+      2917,
+      2133
+     ],
+     [
+      2917,
+      2180
+     ],
+     [
+      2945,
+      2180
+     ]
+    ],
+    "a": "K2P:2(K2P)",
+    "b": "XS2:DC+(XS2)"
+   },
+   "b": {
+    "id": "W-N106",
+    "net": "N106",
+    "name": "DET-G2-SC-P",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "REPAIR-LABEL",
+    "manual": true,
+    "pts": [
+     [
+      2833,
+      2018
+     ],
+     [
+      2833,
+      2032
+     ],
+     [
+      2823,
+      2032
+     ],
+     [
+      2823,
+      2141
+     ],
+     [
+      3239,
+      2141
+     ],
+     [
+      3239,
+      2190
+     ],
+     [
+      3265,
+      2190
+     ]
+    ],
+    "a": "K2P:2(K2P)",
+    "b": "SC2:1(SC2)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 4,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 2833,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N103",
+    "net": "N103",
+    "name": "DET-G2-KP-OUT",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2833,
+      2018
+     ],
+     [
+      2833,
+      2032
+     ],
+     [
+      2851,
+      2032
+     ],
+     [
+      2851,
+      2084
+     ],
+     [
+      3239,
+      2084
+     ],
+     [
+      3239,
+      1980
+     ],
+     [
+      3265,
+      1980
+     ]
+    ],
+    "a": "K2P:2(K2P)",
+    "b": "KF2:2(KF2)"
+   },
+   "b": {
+    "id": "W-N106",
+    "net": "N106",
+    "name": "DET-G2-SC-P",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "REPAIR-LABEL",
+    "manual": true,
+    "pts": [
+     [
+      2833,
+      2018
+     ],
+     [
+      2833,
+      2032
+     ],
+     [
+      2823,
+      2032
+     ],
+     [
+      2823,
+      2141
+     ],
+     [
+      3239,
+      2141
+     ],
+     [
+      3239,
+      2190
+     ],
+     [
+      3265,
+      2190
+     ]
+    ],
+    "a": "K2P:2(K2P)",
+    "b": "SC2:1(SC2)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 6,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 3063,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N099",
+    "net": "N099",
+    "name": "DC-G2-KN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      2867,
+      1786
+     ],
+     [
+      2867,
+      1800
+     ],
+     [
+      3063,
+      1800
+     ],
+     [
+      3063,
+      1942
+     ]
+    ],
+    "a": "WB2:G2.DC-(WB2)",
+    "b": "K2N:1(K2N)"
+   },
+   "b": {
+    "id": "W-N104",
+    "net": "N104",
+    "name": "DET-G2-KN-IN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      3063,
+      1942
+     ],
+     [
+      3063,
+      1928
+     ],
+     [
+      3198,
+      1928
+     ],
+     [
+      3198,
+      1998
+     ],
+     [
+      3265,
+      1998
+     ]
+    ],
+    "a": "K2N:1(K2N)",
+    "b": "KF2:3(KF2)"
+   },
+   "aSegIdx": 2,
+   "bSegIdx": 0,
+   "aSegCount": 3,
+   "bSegCount": 4
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 3063,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N100",
+    "net": "N100",
+    "name": "DC-G2-KN-GUN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "C05-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      3063,
+      2018
+     ],
+     [
+      3063,
+      2032
+     ],
+     [
+      2931,
+      2032
+     ],
+     [
+      2931,
+      2195
+     ],
+     [
+      2945,
+      2195
+     ]
+    ],
+    "a": "K2N:2(K2N)",
+    "b": "XS2:DC-(XS2)"
+   },
+   "b": {
+    "id": "W-N105",
+    "net": "N105",
+    "name": "DET-G2-KN-OUT",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      3063,
+      2018
+     ],
+     [
+      3063,
+      2072
+     ],
+     [
+      3251,
+      2072
+     ],
+     [
+      3251,
+      2016
+     ],
+     [
+      3265,
+      2016
+     ]
+    ],
+    "a": "K2N:2(K2N)",
+    "b": "KF2:4(KF2)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 4,
+   "bSegCount": 4
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 3063,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N100",
+    "net": "N100",
+    "name": "DC-G2-KN-GUN",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "C05-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      3063,
+      2018
+     ],
+     [
+      3063,
+      2032
+     ],
+     [
+      2931,
+      2032
+     ],
+     [
+      2931,
+      2195
+     ],
+     [
+      2945,
+      2195
+     ]
+    ],
+    "a": "K2N:2(K2N)",
+    "b": "XS2:DC-(XS2)"
+   },
+   "b": {
+    "id": "W-N107",
+    "net": "N107",
+    "name": "DET-G2-SC-N",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      3063,
+      2018
+     ],
+     [
+      3063,
+      2032
+     ],
+     [
+      3087,
+      2032
+     ],
+     [
+      3087,
+      2133
+     ],
+     [
+      3251,
+      2133
+     ],
+     [
+      3251,
+      2208
+     ],
+     [
+      3265,
+      2208
+     ]
+    ],
+    "a": "K2N:2(K2N)",
+    "b": "SC2:2(SC2)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 4,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 3063,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N105",
+    "net": "N105",
+    "name": "DET-G2-KN-OUT",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      3063,
+      2018
+     ],
+     [
+      3063,
+      2072
+     ],
+     [
+      3251,
+      2072
+     ],
+     [
+      3251,
+      2016
+     ],
+     [
+      3265,
+      2016
+     ]
+    ],
+    "a": "K2N:2(K2N)",
+    "b": "KF2:4(KF2)"
+   },
+   "b": {
+    "id": "W-N107",
+    "net": "N107",
+    "name": "DET-G2-SC-N",
+    "cls": "DC",
+    "sheet": 1,
+    "via": "astar",
+    "manual": false,
+    "pts": [
+     [
+      3063,
+      2018
+     ],
+     [
+      3063,
+      2032
+     ],
+     [
+      3087,
+      2032
+     ],
+     [
+      3087,
+      2133
+     ],
+     [
+      3251,
+      2133
+     ],
+     [
+      3251,
+      2208
+     ],
+     [
+      3265,
+      2208
+     ]
+    ],
+    "a": "K2N:2(K2N)",
+    "b": "SC2:2(SC2)"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 4,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 904,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N116",
+    "net": "N116",
+    "name": "ESS-B2-FUSE",
+    "cls": "ESS",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      868,
+      2990
+     ],
+     [
+      904,
+      2990
+     ],
+     [
+      904,
+      2878
+     ]
+    ],
+    "a": "GB2:+(GB2)",
+    "b": "FB2:2(FB2)"
+   },
+   "b": {
+    "id": "W-N119",
+    "net": "N119",
+    "name": "ESS-B2-PRE-IN",
+    "cls": "ESS",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      904,
+      2878
+     ],
+     [
+      904,
+      2892
+     ],
+     [
+      996,
+      2892
+     ],
+     [
+      996,
+      2678
+     ],
+     [
+      1088,
+      2678
+     ],
+     [
+      1088,
+      2692
+     ]
+    ],
+    "a": "FB2:2(FB2)",
+    "b": "KB2R:1(KB2R)"
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 0,
+   "aSegCount": 2,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 2,
+   "axis": "H",
+   "coord": 1122,
+   "overlapLen": 12,
+   "a": {
+    "id": "W-N170",
+    "net": "N170",
+    "name": "COMM-A5-A1-L",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "C13-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      1492,
+      1814
+     ],
+     [
+      1478,
+      1814
+     ],
+     [
+      586,
+      1814
+     ],
+     [
+      586,
+      1122
+     ],
+     [
+      598,
+      1122
+     ],
+     [
+      612,
+      1122
+     ]
+    ],
+    "a": "A5:X3.2(A5)",
+    "b": "A1:X2.4(A1)"
+   },
+   "b": {
+    "id": "W-N275",
+    "net": "N275",
+    "name": "COMM-M9-L/1",
+    "cls": "COMM",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      612,
+      1122
+     ],
+     [
+      484,
+      1122
+     ],
+     [
+      484,
+      1184
+     ],
+     [
+      434,
+      1184
+     ]
+    ],
+    "a": "A1:X2.4(A1)",
+    "b": "XR047A:1()"
+   },
+   "aSegIdx": 3,
+   "bSegIdx": 0,
+   "aSegCount": 5,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 1,
+   "axis": "H",
+   "coord": 1632,
+   "overlapLen": 1,
+   "a": {
+    "id": "W-N171",
+    "net": "N171",
+    "name": "RS485A/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-BODY",
+    "manual": true,
+    "pts": [
+     [
+      1119,
+      1632
+     ],
+     [
+      1133,
+      1632
+     ],
+     [
+      1146,
+      1632
+     ],
+     [
+      1146,
+      1609
+     ],
+     [
+      1147,
+      1609
+     ],
+     [
+      1147,
+      1632
+     ],
+     [
+      1159,
+      1632
+     ]
+    ],
+    "a": "RI1:A(RI1)",
+    "b": "XR001A:1()"
+   },
+   "b": {
+    "id": "W-N172",
+    "net": "N172",
+    "name": "RS485A/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-BODY",
+    "manual": true,
+    "pts": [
+     [
+      316,
+      640
+     ],
+     [
+      954,
+      640
+     ],
+     [
+      954,
+      1560
+     ],
+     [
+      1139,
+      1560
+     ],
+     [
+      1139,
+      1611
+     ],
+     [
+      1159,
+      1611
+     ],
+     [
+      1145,
+      1611
+     ],
+     [
+      1145,
+      1632
+     ],
+     [
+      1159,
+      1632
+     ]
+    ],
+    "a": "PJ1:A(PJ1)",
+    "b": "XR001A:1()"
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 7,
+   "aSegCount": 6,
+   "bSegCount": 8
+  },
+  {
+   "sheet": 1,
+   "axis": "H",
+   "coord": 1632,
+   "overlapLen": 1,
+   "a": {
+    "id": "W-N171",
+    "net": "N171",
+    "name": "RS485A/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-BODY",
+    "manual": true,
+    "pts": [
+     [
+      1119,
+      1632
+     ],
+     [
+      1133,
+      1632
+     ],
+     [
+      1146,
+      1632
+     ],
+     [
+      1146,
+      1609
+     ],
+     [
+      1147,
+      1609
+     ],
+     [
+      1147,
+      1632
+     ],
+     [
+      1159,
+      1632
+     ]
+    ],
+    "a": "RI1:A(RI1)",
+    "b": "XR001A:1()"
+   },
+   "b": {
+    "id": "W-N173",
+    "net": "N173",
+    "name": "RS485A/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-BODY",
+    "manual": true,
+    "pts": [
+     [
+      1309,
+      1622
+     ],
+     [
+      1323,
+      1622
+     ],
+     [
+      1323,
+      1578
+     ],
+     [
+      1159,
+      1578
+     ],
+     [
+      1145,
+      1578
+     ],
+     [
+      1145,
+      1632
+     ],
+     [
+      1159,
+      1632
+     ]
+    ],
+    "a": "PJ2:A(PJ2)",
+    "b": "XR001A:1()"
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 5,
+   "aSegCount": 6,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "H",
+   "coord": 1632,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N172",
+    "net": "N172",
+    "name": "RS485A/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-BODY",
+    "manual": true,
+    "pts": [
+     [
+      316,
+      640
+     ],
+     [
+      954,
+      640
+     ],
+     [
+      954,
+      1560
+     ],
+     [
+      1139,
+      1560
+     ],
+     [
+      1139,
+      1611
+     ],
+     [
+      1159,
+      1611
+     ],
+     [
+      1145,
+      1611
+     ],
+     [
+      1145,
+      1632
+     ],
+     [
+      1159,
+      1632
+     ]
+    ],
+    "a": "PJ1:A(PJ1)",
+    "b": "XR001A:1()"
+   },
+   "b": {
+    "id": "W-N173",
+    "net": "N173",
+    "name": "RS485A/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-BODY",
+    "manual": true,
+    "pts": [
+     [
+      1309,
+      1622
+     ],
+     [
+      1323,
+      1622
+     ],
+     [
+      1323,
+      1578
+     ],
+     [
+      1159,
+      1578
+     ],
+     [
+      1145,
+      1578
+     ],
+     [
+      1145,
+      1632
+     ],
+     [
+      1159,
+      1632
+     ]
+    ],
+    "a": "PJ2:A(PJ2)",
+    "b": "XR001A:1()"
+   },
+   "aSegIdx": 7,
+   "bSegIdx": 5,
+   "aSegCount": 8,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 1145,
+   "overlapLen": 21,
+   "a": {
+    "id": "W-N172",
+    "net": "N172",
+    "name": "RS485A/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-BODY",
+    "manual": true,
+    "pts": [
+     [
+      316,
+      640
+     ],
+     [
+      954,
+      640
+     ],
+     [
+      954,
+      1560
+     ],
+     [
+      1139,
+      1560
+     ],
+     [
+      1139,
+      1611
+     ],
+     [
+      1159,
+      1611
+     ],
+     [
+      1145,
+      1611
+     ],
+     [
+      1145,
+      1632
+     ],
+     [
+      1159,
+      1632
+     ]
+    ],
+    "a": "PJ1:A(PJ1)",
+    "b": "XR001A:1()"
+   },
+   "b": {
+    "id": "W-N173",
+    "net": "N173",
+    "name": "RS485A/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-BODY",
+    "manual": true,
+    "pts": [
+     [
+      1309,
+      1622
+     ],
+     [
+      1323,
+      1622
+     ],
+     [
+      1323,
+      1578
+     ],
+     [
+      1159,
+      1578
+     ],
+     [
+      1145,
+      1578
+     ],
+     [
+      1145,
+      1632
+     ],
+     [
+      1159,
+      1632
+     ]
+    ],
+    "a": "PJ2:A(PJ2)",
+    "b": "XR001A:1()"
+   },
+   "aSegIdx": 6,
+   "bSegIdx": 4,
+   "aSegCount": 8,
+   "bSegCount": 6
+  },
+  {
+   "sheet": 1,
+   "axis": "H",
+   "coord": 1198,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N179",
+    "net": "N179",
+    "name": "CANH1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "C14-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      516,
+      1118
+     ],
+     [
+      530,
+      1118
+     ],
+     [
+      530,
+      1198
+     ],
+     [
+      516,
+      1198
+     ],
+     [
+      516,
+      1198
+     ]
+    ],
+    "a": "M1:CANH(M1)",
+    "b": "XR003A:1()"
+   },
+   "b": {
+    "id": "W-N180",
+    "net": "N180",
+    "name": "CANH1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "C14-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      722,
+      1118
+     ],
+     [
+      736,
+      1118
+     ],
+     [
+      754,
+      1118
+     ],
+     [
+      754,
+      1198
+     ],
+     [
+      516,
+      1198
+     ],
+     [
+      516,
+      1198
+     ]
+    ],
+    "a": "M2:CANH(M2)",
+    "b": "XR003A:1()"
+   },
+   "aSegIdx": 2,
+   "bSegIdx": 3,
+   "aSegCount": 3,
+   "bSegCount": 4
+  },
+  {
+   "sheet": 1,
+   "axis": "H",
+   "coord": 1198,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N179",
+    "net": "N179",
+    "name": "CANH1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "C14-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      516,
+      1118
+     ],
+     [
+      530,
+      1118
+     ],
+     [
+      530,
+      1198
+     ],
+     [
+      516,
+      1198
+     ],
+     [
+      516,
+      1198
+     ]
+    ],
+    "a": "M1:CANH(M1)",
+    "b": "XR003A:1()"
+   },
+   "b": {
+    "id": "W-N182",
+    "net": "N182",
+    "name": "CANH1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "C14-NUDGE",
+    "manual": true,
+    "pts": [
+     [
+      1134,
+      1118
+     ],
+     [
+      1140,
+      1118
+     ],
+     [
+      1140,
+      1198
+     ],
+     [
+      516,
+      1198
+     ],
+     [
+      516,
+      1198
+     ]
+    ],
+    "a": "M4:CANH(M4)",
+    "b": "XR003A:1()"
+   },
+   "aSegIdx": 2,
+   "bSegIdx": 2,
+   "aSegCount": 3,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 1,
+   "axis": "H",
+   "coord": 1198,
+   "overlapLen": 238,
+   "a": {
+    "id": "W-N180",
+    "net": "N180",
+    "name": "CANH1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "C14-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      722,
+      1118
+     ],
+     [
+      736,
+      1118
+     ],
+     [
+      754,
+      1118
+     ],
+     [
+      754,
+      1198
+     ],
+     [
+      516,
+      1198
+     ],
+     [
+      516,
+      1198
+     ]
+    ],
+    "a": "M2:CANH(M2)",
+    "b": "XR003A:1()"
+   },
+   "b": {
+    "id": "W-N182",
+    "net": "N182",
+    "name": "CANH1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "C14-NUDGE",
+    "manual": true,
+    "pts": [
+     [
+      1134,
+      1118
+     ],
+     [
+      1140,
+      1118
+     ],
+     [
+      1140,
+      1198
+     ],
+     [
+      516,
+      1198
+     ],
+     [
+      516,
+      1198
+     ]
+    ],
+    "a": "M4:CANH(M4)",
+    "b": "XR003A:1()"
+   },
+   "aSegIdx": 3,
+   "bSegIdx": 2,
+   "aSegCount": 4,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 1,
+   "axis": "H",
+   "coord": 1176,
+   "overlapLen": 8,
+   "a": {
+    "id": "W-N186",
+    "net": "N186",
+    "name": "CANL1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-LABEL",
+    "manual": true,
+    "pts": [
+     [
+      928,
+      1136
+     ],
+     [
+      942,
+      1136
+     ],
+     [
+      942,
+      1228
+     ],
+     [
+      516,
+      1228
+     ],
+     [
+      508,
+      1228
+     ],
+     [
+      508,
+      1176
+     ],
+     [
+      516,
+      1176
+     ]
+    ],
+    "a": "M3:CANL(M3)",
+    "b": "XR004A:1()"
+   },
+   "b": {
+    "id": "W-N187",
+    "net": "N187",
+    "name": "CANL1/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-BODY",
+    "manual": true,
+    "pts": [
+     [
+      1134,
+      1136
+     ],
+     [
+      1148,
+      1136
+     ],
+     [
+      1148,
+      1211
+     ],
+     [
+      504,
+      1211
+     ],
+     [
+      504,
+      1176
+     ],
+     [
+      516,
+      1176
+     ]
+    ],
+    "a": "M4:CANL(M4)",
+    "b": "XR004A:1()"
+   },
+   "aSegIdx": 5,
+   "bSegIdx": 4,
+   "aSegCount": 6,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 1,
+   "axis": "V",
+   "coord": 260,
+   "overlapLen": 36,
+   "a": {
+    "id": "W-N192",
+    "net": "N192",
+    "name": "INCANL/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      260,
+      3064
+     ],
+     [
+      260,
+      3110
+     ]
+    ],
+    "a": "GB1:CANL(GB1)",
+    "b": "XR006A:1()"
+   },
+   "b": {
+    "id": "W-N193",
+    "net": "N193",
+    "name": "INCANL/1",
+    "cls": "COMM",
+    "sheet": 1,
+    "via": "REPAIR-LABEL",
+    "manual": true,
+    "pts": [
+     [
+      744,
+      3064
+     ],
+     [
+      744,
+      3082
+     ],
+     [
+      422,
+      3082
+     ],
+     [
+      422,
+      3074
+     ],
+     [
+      260,
+      3074
+     ],
+     [
+      260,
+      3110
+     ]
+    ],
+    "a": "GB2:CANL(GB2)",
+    "b": "XR006A:1()"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 4,
+   "aSegCount": 1,
+   "bSegCount": 5
+  },
+  {
+   "sheet": 2,
+   "axis": "H",
+   "coord": 1751,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N261",
+    "net": "N261",
+    "name": "CTL-KB1P/1",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      1678,
+      1751
+     ],
+     [
+      1724,
+      1751
+     ]
+    ],
+    "a": "A5:Y1(A5)",
+    "b": "XR040A:1()"
+   },
+   "b": {
+    "id": "W-N267",
+    "net": "N267",
+    "name": "CTL-KB2P/1",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      1678,
+      1751
+     ],
+     [
+      1692,
+      1751
+     ],
+     [
+      1692,
+      1711
+     ],
+     [
+      1724,
+      1711
+     ]
+    ],
+    "a": "A5:Y1(A5)",
+    "b": "XR043A:1()"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 1,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 2,
+   "axis": "H",
+   "coord": 1769,
+   "overlapLen": 14,
+   "a": {
+    "id": "W-N263",
+    "net": "N263",
+    "name": "CTL-KB1N/1",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "C14-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      1678,
+      1769
+     ],
+     [
+      1692,
+      1769
+     ],
+     [
+      1692,
+      1770
+     ],
+     [
+      1724,
+      1770
+     ],
+     [
+      1724,
+      1789
+     ]
+    ],
+    "a": "A5:Y2(A5)",
+    "b": "XR041A:1()"
+   },
+   "b": {
+    "id": "W-N269",
+    "net": "N269",
+    "name": "CTL-KB2N/1",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      1678,
+      1769
+     ],
+     [
+      1692,
+      1769
+     ],
+     [
+      1692,
+      1855
+     ],
+     [
+      1724,
+      1855
+     ]
+    ],
+    "a": "A5:Y2(A5)",
+    "b": "XR044A:1()"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 4,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 2,
+   "axis": "V",
+   "coord": 1692,
+   "overlapLen": 1,
+   "a": {
+    "id": "W-N263",
+    "net": "N263",
+    "name": "CTL-KB1N/1",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "C14-REROUTE",
+    "manual": true,
+    "pts": [
+     [
+      1678,
+      1769
+     ],
+     [
+      1692,
+      1769
+     ],
+     [
+      1692,
+      1770
+     ],
+     [
+      1724,
+      1770
+     ],
+     [
+      1724,
+      1789
+     ]
+    ],
+    "a": "A5:Y2(A5)",
+    "b": "XR041A:1()"
+   },
+   "b": {
+    "id": "W-N269",
+    "net": "N269",
+    "name": "CTL-KB2N/1",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      1678,
+      1769
+     ],
+     [
+      1692,
+      1769
+     ],
+     [
+      1692,
+      1855
+     ],
+     [
+      1724,
+      1855
+     ]
+    ],
+    "a": "A5:Y2(A5)",
+    "b": "XR044A:1()"
+   },
+   "aSegIdx": 1,
+   "bSegIdx": 1,
+   "aSegCount": 4,
+   "bSegCount": 3
+  },
+  {
+   "sheet": 2,
+   "axis": "H",
+   "coord": 1787,
+   "overlapLen": 22,
+   "a": {
+    "id": "W-N265",
+    "net": "N265",
+    "name": "CTL-KB1R/1",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape",
+    "manual": false,
+    "pts": [
+     [
+      1678,
+      1787
+     ],
+     [
+      1700,
+      1787
+     ],
+     [
+      1700,
+      1827
+     ],
+     [
+      1724,
+      1827
+     ]
+    ],
+    "a": "A5:Y3(A5)",
+    "b": "XR042A:1()"
+   },
+   "b": {
+    "id": "W-N271",
+    "net": "N271",
+    "name": "CTL-KB2R/1",
+    "cls": "CTL",
+    "sheet": 2,
+    "via": "shape-nogap",
+    "manual": false,
+    "pts": [
+     [
+      1678,
+      1787
+     ],
+     [
+      1708,
+      1787
+     ],
+     [
+      1708,
+      1897
+     ],
+     [
+      1724,
+      1897
+     ]
+    ],
+    "a": "A5:Y3(A5)",
+    "b": "XR045A:1()"
+   },
+   "aSegIdx": 0,
+   "bSegIdx": 0,
+   "aSegCount": 3,
+   "bSegCount": 3
+  }
+ ],
+ "c07": [
+  {
+   "a": {
+    "sheet": 1,
+    "x": 1183,
+    "y": 1596,
+    "w": 122,
+    "h": 80,
+    "kind": "body",
+    "id": "PJ2"
+   },
+   "b": {
+    "sheet": 1,
+    "x": 1157,
+    "y": 1621,
+    "w": 67,
+    "h": 22,
+    "kind": "xref",
+    "id": "XR001A"
+   }
+  }
+ ],
+ "unrouted": [],
+ "emergencyWires": []
+}

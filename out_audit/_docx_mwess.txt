@@ -1,0 +1,425 @@
+
+
+
+
+兆瓦极充产品系统方案
+2026/6/17
+
+
+
+
+目    次
+Contents
+
+1.	系统概况	3
+2.	系统组成	3
+2.1.	系统框图	3
+2.2.	充电主机方案	4
+2.3.	充电终端方案	4
+2.4.	储能柜方案	5
+3.	电气原理	6
+3.1.	充电主机电气原理	6
+3.2.	储能柜电气原理	7
+3.3.	能量传输分配	8
+4.	系统通讯方案	11
+4.1.	系统通讯拓扑	11
+4.2.	通讯说明	11
+5.	系统结构	12
+5.1.	系统布局	12
+5.2.	充电主机结构	12
+5.3.	充电终端结构	13
+5.4.	储能柜结构	13
+6.	系统功能	14
+6.1.	极充	14
+6.2.	车辆电池低温加热	14
+6.3.	功率动态调度	15
+6.4.	储能日志记录、上报	16
+6.5.	OTA	16
+7.	零部件	16
+7.1.	主要零部件	16
+7.2.	CMS	17
+7.3.	PMU	18
+7.4.	DCU	19
+7.5.	CCU	20
+7.6.	AC/DC模块	20
+7.7.	DC/DC模块	21
+7.8.	主机冷却系统	23
+7.9.	液冷枪	23
+7.10.	终端冷却系统	23
+7.11.	储能电池	23
+7.12.	储能BMS	24
+7.13.	储能冷却系统	24
+7.14.	储能消防系统	24
+
+系统概况
+兆瓦极充系统含1套分体式直流充电桩和2台储能柜。
+分体式直流充电桩含充电主机和充电终端。充电终端有两把兆瓦极充液冷枪，可以实现最大2.25MW充电输出（最大电压1500V，最大电流1500A）。充电主机含6台80kW的AC/DC模块和24台80kW的DC/DC模块，AC/DC模块和DC/DC模块共同输出功率最大可达2.4MW。
+每个储能柜含151kWh储能电池，储能电池连接在充电主机的直流母线上。空闲时充电主机通过AC/DC模块向储能电池充电。车辆需要极充时，储能电池通过充电主机DC/DC模块放电给车辆。
+车辆需要电池加热时，通过充电主机的双向DC/DC放电给储能电池。
+
+系统组成
+系统框图
+整体系统由充电主机、充电终端、储能柜组成。
+通过充电主机连接云平台。
+
+充电主机方案
+充电主机含中央管理系统CMS、两个能量管理单元PMU、两个开关控制单元、2~6台液冷AC/DC模块（单台80kW）、24台液冷双向DC/DC模块（单台80kW）、功率投切接触器、液冷系统、保护器件。
+CMS是充电主机的能源控制核心。通过CAN与内部PMU通讯；通过LAN对储能柜BMS通讯；通过移动网络对云平台通讯。
+PMU负责功率控制策略、功率调度算法。通过CAN分别与内部CMS、DCU通讯；通过CAN与终端CCU通讯。
+DCU负责功率投切接触器控制、接触器状态采集。通过CAN与PMU通讯。
+AC/DC模块用于对储能电池或车辆充电输出。
+双向DC/DC模块用于令储能电池向车辆充电输出，或用于令车辆放电至储能电池，实现车辆电池的低温加热。
+
+充电终端方案
+充电终端共两把充电枪（一个双枪终端或两个单枪终端），含充电控制器CCU、充电控制器件、液冷充电枪、液冷系统、计量等部分组成。单枪最大输出电压1500V，额定输出电流800A，最大输出电流1500A。
+CCU负责与车辆BMS通讯、充电控制。
+
+储能柜方案
+储能柜含储能电池、储能BMS、冷却系统、消防系统。储能电池连接充电主机的直流母线；储能BMS通过LAN与充电主机CMS通讯，要求充电主机控制储能电池的充放电。
+电气原理
+充电主机电气原理
+
+充电主机采用两路三相交流电输入，每路控制3个AC/DC模块的输入。
+6个AC/DC模块直流输出侧分成3组（每组2个，160kW），通过DCU的3进2出投切接触器，可以实现向充电枪或直流母线上的储能电池充电输出。两个DCU可以按160kW为单位调度各自输出功率。
+充电主机采用两路直流母线，每路直流母线连接一个储能柜的储能电池，同时连接12个DC/DC模块的母线侧。
+24个DC/DC模块的车辆电池侧分成12组（每组2个，160kW），通过DCU的12进1出投切接触器可以实现向充电枪充电输出或逆向放电。两个DCU可以按160kW为单位调度各自充放电功率。
+储能柜电气原理
+
+
+
+
+电池系统由1簇151.5kWh的电池簇组成，由1个BMS主控BCU管理所有电池；
+电池簇包含4个电池插箱、1个高压箱（内含1个BMS主控BCU），每个电池簇分为5层，其中4层布置为1P100S的液冷电池插箱，顶部1层布置为高压箱；
+每个电池插箱内部由100个118Ah（两台最初样机采用123Ah）电芯串联而成，每个电池插箱由1个电池管理单元（BMU）管理。
+直流母线正极上配置一个直流接触器，及预充回路。
+直流母线负极上配置一个分流器，BMS自行采样电压、电流并计算充放电的电量及电池SOC。
+冷却系统含液冷机组、除湿机，分别经RS485由BMS通讯控制。
+BCU支持CAN、以太网、RS485等通讯方式，可与主机柜保持稳定通讯，便于电池系统监控及保护。
+能量传输分配
+车辆充电
+能量传输路径：AC/DC模块经DCU分配向车辆输出；DC/DC模块将储能电池电能转换后经DCU分配向车辆输出。
+
+ 
+储能补能
+能量传输路径：AC/DC模块经DCU分配向储能柜的电池输出。
+
+车辆电池低温加热
+为了支持车辆大倍率放电，需要两个储能柜电池共同支持一辆车低温加热。
+能量传输路径：车辆电池经两个DCU分配，通过DC/DC转换向两个储能柜的电池传输。
+
+车辆、储能同时充电
+当只有一辆车充电且充电功率仅靠部分AC/DC就能满足时，剩余AC/DC功率可以给另一路的储能柜充电。
+能量传输路径：AC/DC模块经DCU分配向一辆车充电输出，同时剩余的AC/DC模块向经DCU分配可以向另一个储能柜的电池输出。
+
+系统通讯方案
+系统通讯拓扑
+
+通讯说明
+CMS：整个系统里面，CMS作为唯一对外的通信设备。主要的通信协议有：
+浩瀚储能MQTT协议
+浩瀚充电桩协议，前期用OCPP，后续OTA支持MQTT协议
+极智充平台，跟随浩瀚充电桩协议，侧重于运维功能
+储能柜：通过交换机，与CMS之间用网络通信。杭州极电内部私有协议。
+PMU：功率控制单元。主要功能是功率策略控制和充电模块的调度，通信接口是：
+PMU-CMS：CAN通信，杭州极电内部私有协议，
+PMU-DCU：CAN通信，杭州极电内部私有协议，
+PMU-充电模块：CAN通信，杭州极电内部私有协议
+PMU-CCU：CAN通信，杭州极电内部私有协议
+CCU：充电控制器。主要功能是与车BMS通信，实现充电。通信接口是：
+CCU-车BMS：CAN，GB/T 27930.2 和 吉利私有协议
+
+需要连接的云平台有：
+浩瀚储能平台：MQTT协议
+浩瀚充电桩平台：OCPP协议（优先满足9.30号整个项目计划，后续改成MQTT协议）
+极智充平台协议。极电内部运维协议，后续开发。
+系统结构
+系统布局
+充电主机尺寸：2200*1200*2500（长宽高，单位mm）；
+储能柜尺寸：1650*1300*1700（长宽高，单位mm）；
+
+
+充电主机结构
+充电主机尺寸：2200*1200*2500（长宽高，单位mm）。
+前后两侧开门，每侧三扇门。
+正面是AC/DC、DC/DC、DCU、直流出线。DCU位居中间，两侧是模块（下方AC/DC模块，上方DC/DC模块）。
+后面是交流进线、断路器、辅源、CMS、PMU。
+顶部是冷却系统。
+
+
+充电终端结构
+外观造型
+
+内部结构：TBD
+
+储能柜结构
+储能柜尺寸：1650*1300*1700（长宽高，单位mm）；
+前部单开门。下方是4个电池包；上方前面是高压箱，后面是冷却系统。冷却系统从顶部维护。
+散热通道：后进风，顶出风。
+
+
+
+系统功能
+系统具备给单枪充电，双枪充电，单枪充电+一个储能柜补能，两个储能柜同时补能等功能。系统的控制策略是极充优先，空闲补能。
+极充
+单枪充电时，单枪最大的输出能力是1500V，1500A（持续2分钟）。这种模式下，单枪最大输出功率是2250kW。此时的功率组成是：
+
+车辆电池低温加热
+电池低温加热采用两种模式：大倍率放电模式、脉冲加热模式。
+大倍率放电模式：车辆电池持续大倍率进行放电。
+脉冲加热模式：车辆电池按一定频率切换充、放电，切换频率约5Hz。
+低温加热阶段放电电能由储能电池接收。
+为了支持车辆大倍率放电（暂按最大1.1MW，需要动力电池评估具体需求），需要两个储能柜电池共同支持一辆车低温加热。如果同时两辆车有低温加热需求，则轮流进行。
+储能电池为了能达成最大1.1MW的充电，需要将SOC控制在约50%以下（参考储能电池map）。 
+车辆电池低温加热功能由车辆与充电终端CCU通过BMS私有协议协商后启动，并由CCU通知充电主机PMU控制双向DC/DC模块按要求动作。
+为了支持脉冲加热模式，DC/DC模块必须具有按频率、占空比自主切换充放电的功能。
+DC/DC模块自主切换充放电需要解决多个DC/DC模块同步问题。
+功率动态调度
+
+
+
+储能日志记录、上报
+储能柜与CMS通信，CMS按照每30s周期存储，循环存储30（TBD）分钟。循环存储时长根据手工样机调试过程调整。
+OTA
+系统OTA都是通过CMS来实现的。控制后台操作升级指令，CMS从后台拉取各个ECU的升级文件以后，存储在CMS本地，然后通过各个ECU的通信协议执行OTA功能。
+支持OTA的ECU：CMS、PMU、PDU、CCU、储能BMS。
+零部件
+主要零部件
+
+CMS
+CMS主要功能包括：联网，本地数据存储，本地调控策略
+
+PMU
+接口：
+
+
+DCU
+接口
+
+CCU
+接口
+
+AC/DC模块
+
+DC/DC模块
+
+主机冷却系统
+TBD
+液冷枪
+TBD
+终端冷却系统
+TBD
+储能电池
+
+ 
+
+储能BMS
+TBD
+储能冷却系统
+TBD
+储能消防系统
+TBD
+
+序号 | 项目 | 技术要求 | 单位 | 备注
+1 | 存储环境温度 | -30~80 | ℃ | 
+2 | 工作环境温度 | -30~60 | ℃ | 
+3 | 工作环境湿度 | 5~95 | % | 
+4 | 海拔 | <2000 | m | 2000~4000m降额
+5 | 箱体防腐要求 | C3 | / | 
+6 | 防护等级 | IP55 | / | 
+7 | 冷却方式 | 液冷 | / | 
+8 | 输入电压 | 380±20% | Vac | 
+9 | 输出电压范围 | 250~1500 | Vdc | 
+10 | 噪音 | ≤65 | dB | 注：四周测试@1m
+11 | 额定功率 | 2400 | kW | 
+序号
+No. | 类别 | 项目
+Item | 技术要求
+Technical requirement | 单位
+Unit | 备注
+Remarks
+1 | 储能柜Energy storage cabinet | 存储环境温度 | -30~60 | ℃ | 
+2 | 储能柜Energy storage cabinet | 工作环境温度 | -30~60 | ℃ | 
+3 | 储能柜Energy storage cabinet | 工作环境湿度 | 5~95 | % | 
+4 | 储能柜Energy storage cabinet | 海拔 | <2000 | m | 2000~4000m降额Derating
+5 | 储能柜Energy storage cabinet | 箱体防腐要求 | C3 | / | 
+6 | 储能柜Energy storage cabinet | 防护等级 | IP55 | / | 
+7 | 储能柜Energy storage cabinet | 冷却方式 | 液冷 | / | 
+8 | 储能柜Energy storage cabinet | 消防系统 | PACK级、簇级消防采用气溶胶or全氟己酮 | / | 
+9 | 储能柜Energy storage cabinet | 保护功能 | 过压/过流/短路/绝缘故障保护
+Overvoltage/overcurrent/short circuit/insulation fault protection | / | 符合NB/T42091-2016标准
+10 | 储能柜Energy storage cabinet | 通信接口 | LAN | / | 
+11 | 储能柜Energy storage cabinet | 通讯协议 | Modbus TCP | / | 
+12 | 储能柜Energy storage cabinet | 柜体尺寸 | 1500*1300*2000 | mm | 
+13 | 储能柜Energy storage cabinet | 重量 | ≤2500 | kg | 
+14 | 储能柜Energy storage cabinet | 噪音 | ≤65 | dB | 注：四周测试@1m
+15 | 储能柜Energy storage cabinet | PACK数量 | 5 | / | 
+16 | 储能柜Energy storage cabinet | 总Total S/P | 1P400S | / | 
+17 | 储能柜Energy storage cabinet | 工作电压范围 | 1000~1500 | V | 
+18 | 储能柜Energy storage cabinet | 持续充电功率 | 960 | KW | 
+19 | 储能柜Energy storage cabinet | 持续放电功率 | 960 | KW | 
+20 | 储能柜Energy storage cabinet | 总电量 | 151.5 | KWh | 0.33C
+21 | 储能柜Energy storage cabinet | 循环寿命 | ≥6000 | 次 | 25℃，1C
+SOH 70%
+22 | 储能柜Energy storage cabinet | 安装方式 | 支持叉装或吊装
+Support for fork-lifting or lifting operations | / | 
+23 | 插箱 | S/P | 1P100S | / | 
+24 | 插箱 | 电量 | 37.8 | kWh | 0.33C
+25 | 插箱 | 尺寸 | （1500*1050*190） | mm | 
+26 | 电芯 | 容量 | 118（0.33C）/117（1C） | Ah | 
+27 | 电芯 | 电压上限 | 3.75 | V | 
+28 | 电芯 | 电压下限 | 2 | V | 
+29 | 电芯 | 尺寸 | T20*L395*H122 | mm | 
+30 | 电芯 | 循环寿命 | 预计Expected 7500 | Cycle | 25℃，1C
+SOH 70%
+功率来源 | 输出功率
+AC/DC模块 | 480kW
+DC/DC模块 | 1770kW
+部件 | 硬件开发 | 软件开发
+CCU | 基于现有硬件修改：
+支持1500V电压采样 | 增加电池低温加热功能；
+增加新的BMS私有协议。
+CMS | 先沿用现有硬件，
+后续开发新硬件降本 | 增加储能电池充放电功能；
+增加新的云平台通讯协议。
+PMU | 沿用现有硬件 | 增加AC/DC、DC/DC模块控制；
+增加储能电池充放电控制；
+增加新的功率调度功能；
+增加双PMU协同功能。
+DCU | 新开发 | 新的接触器控制策略
+AC/DC模块 | 新开发 | /
+DC/DC模块 | 新开发 | /
+主机冷却系统 | 新开发 | /
+液冷枪 | 新开发 | /
+终端冷却系统 | 新开发 | /
+储能电池 | 现有电芯重新组包 | /
+储能BMS | 重新选型 | 
+储能冷却系统 | 重新选型 | /
+储能消防系统 | 重新选型 | /
+序号 | 接口 | 说明
+1 | Ethernet | 2个RMII百兆
+2 | USB | 1个：用于本地USB读取日志，以及配置参数
+3 | SDMMC | 1个,SD卡烧录
+4 | RS485 | 2个，隔离，用于电表等通信
+5 | CAN | 2个，隔离，用于与桩内部其他ECU通信
+6 | TTL调试（type C） | 1个
+7 | TWI | 外部硬件看门狗1个
+8 | 继电器控制 | 6个
+9 | 开关量输入检测 | 6个
+10 | 按键 | 2个：一个FEL，一个reset
+11 | LED灯： | PWR，RUN，ERROR，USER
+12 | 存储 | 512M+512M  /  1G+8G
+序号 | 接口 | 说明
+1 | CAN | 4个，系统内部通信
+2 | RS485 | 3个，电表通信等
+3 | RS232 | 2个，预留，
+4 | ADC | 16个
+5 | 继电器控制 | 12个
+6 | 开关量检测 | 21个
+8 | PWM | 8路
+9 | 状态灯控制 | 　
+序号 | 接口 | 说明
+1 | CAN | 1个
+2 | RS485 | 2个
+5 | 继电器控制 | 18个
+6 | 开关量检测 | 19个
+序号 | 接口 | 说明
+1 | CAN | 4个，系统内部通信
+2 | RS485 | 3个，电表通信等
+3 | RS232 | 2个，预留，
+4 | ADC | 16个
+5 | 继电器控制 | 12个
+6 | 开关量检测 | 21个
+8 | PWM | 8路
+9 | 状态灯控制 | 　
+序号
+No. | 项目
+Item | 技术要求
+Technical requirement | 单位
+Unit | 备注
+Remarks
+1 | 交流输入电压
+AC Input voltage | 380±15% | Vac | 三相五线制（3P+N+PE）
+2 | 交流输入频率
+AC Input frequency | 45-65 | Hz | 
+3 | 直流输出电压
+DC Input voltage | 250-1500 | Vdc | 
+4 | 恒功率输出电压
+Constant power output voltage | 600-1500 | Vdc | 
+5 | 直流输出电流
+DC Output Current | 800 | Adc | 最大输出电流@600V
+6 | 模块数量
+Number of modules | 6 | 个 | 单个80KW
+7 | 输出额定功率
+Output rated power | 480 | kW | 分两组，每组240KW
+8 | 标准输出路数
+Standard output channels | 2 | 路 | 
+9 | 稳压精度
+Stabilization accuracy | ≤±0.5 | % | 
+10 | 稳流精度
+Steady flow accuracy | 输出直流电流Output DC
+≥30A时，±1%；
+输出直流电流Output DC
+＜30A时，0.3A； | / | 
+11 | 电压误差
+voltage tolerance | ≤±0.5 | % | 
+12 | 功率因数power factor | >0.99 | / | 额定电压rated voltage
+13 | 峰值效率peak efficiency | 峰值≥96.5%，满载≥95.5%，加权效率≥96% | / | 
+14 | 冷却介质cooling medium | TBD | / | 流体介质fluid medium
+15 | 满功率冷却液流速
+Full-power coolant flow rate | TBD | L/min | 
+序号
+No. | 项目
+Item | 技术要求
+Technical requirement | 单位
+Unit | 备注
+Remarks
+1 | 最大输出总功率
+maximum total output power | 1920 | KW | 分两组，每组960KW，单个模块≥40KW 
+Divided into two groups, each with 960KW. Each individual module is ≥ 40KW.
+2 | 稳压精度
+Stabilization accuracy | ≤±0.5 | % | 
+3 | 稳流精度
+precision of steady current | ≤±1 | % | 输出负载 20％～100％额定范围
+Output load: 20% to 100% of the rated range
+4 | 纹波峰峰值
+Ripple peak-to-peak value | ≤1 | % | 
+5 | 峰值效率
+peak efficiency | ≥98 | % | TBD(条件)
+6 | 单模块待机功耗
+Single-module standby power consumption | TBD | W | 
+7 | 均流不平衡度
+Current imbalance degree | ≤5 | % | 
+8 | 冷却液流速
+Coolant flow rate | TBD | L/min | 
+9 | OTP | ≥70 | ℃ | 模块关机Module shutdown
+10 | 充放切换时间 | 20 | ms | 单模块5ms
+储能电池侧Energy storage battery side | 储能电池侧Energy storage battery side | 储能电池侧Energy storage battery side | 储能电池侧Energy storage battery side | 储能电池侧Energy storage battery side
+1 | 电压范围voltage range | 1000~1500 | Vdc | <980V±8V，模块告警UVP,并保护
+>1520V±8V, 模块告警OVP,并保护
+2 | 过/欠压保护Over/Under Voltage Protection | >1010±8
+<1490±8 | Vdc | 恢复正常运行
+Return to normal operation
+3 | 单个模块电流范围Current range of a single module | 0~40 | Adc | 40KW模块*48
+3 | 单个模块电流范围Current range of a single module | 0~60 | Adc | 60KW模块*36
+3 | 单个模块电流范围Current range of a single module | 0~80 | Adc | 80KW模块*24
+车辆电池侧Vehicle battery compartment | 车辆电池侧Vehicle battery compartment | 车辆电池侧Vehicle battery compartment | 车辆电池侧Vehicle battery compartment | 车辆电池侧Vehicle battery compartment
+1 | 电压范围voltage range | 250~1500 | Vdc | 分辨率resolution ratio: ≤0.5V， 
+稳压精度Stabilization accuracy: <+/-0.5%
+2 | 恒功率范围Constant power range | 600-1500 | Vdc | 小于600V，则恒流输出
+If the voltage is less than 600V, then a constant current output will be provided.
+3 | OVP | Vcmd+50
+Vcmd+100 | V | 软件Software OVP
+硬件Hardware OVP
+4 | 单个模块电流范围Current range of a single module | 0~66.7 | Adc | 40KW模块Module*48
+4 | 单个模块电流范围Current range of a single module | 0~100 | Adc | 60KW模块Module*36
+4 | 单个模块电流范围Current range of a single module | 0~133.3 | Adc | 80KW模块Module*24
+维度 | 项目 | 参数
+电芯 | 容量 Ah 0.33C/1C | 118/117
+电芯 | 标称平台 V | 3.21
+电芯 | 电压上限 V | 3.75
+电芯 | 电压下限 V | 2
+电芯 | 尺寸 mm | T20*L395*H122
+电芯 | 循环寿命 1C/1C | 预计7500
+插箱 | S/P | 1P100S
+插箱 | 电量 kWh | 37.8
+插箱 | 尺寸 mm | （1500*1050*190）

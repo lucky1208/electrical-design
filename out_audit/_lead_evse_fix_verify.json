@@ -1,0 +1,44 @@
+{
+ "default": {
+  "liveCount": 236,
+  "T1L_live": true,
+  "T1Vplus_live": true,
+  "rail24plus_live": true,
+  "CCU_power_live": true,
+  "safetyChain_SR1A1_live": true,
+  "rail24VS_live": true,
+  "rail24VSE_live": true,
+  "KM1_A2_live": true,
+  "lock_YV1_Vplus_live": false,
+  "lock_YV1_Vminus_live": true,
+  "bond0V": true
+ },
+ "KM1_open": {
+  "T1L_live": true,
+  "CCU_power_live": true,
+  "rail24plus_live": true,
+  "WB1_L1_tap_live": true
+ },
+ "SR1_open": {
+  "rail24VS_live": false,
+  "rail24VSE_live": false,
+  "KM1_A2_live": false,
+  "K0_A2_live": true,
+  "CCU_power_live": true
+ },
+ "estop_pressed": {
+  "SR1A1_live": false,
+  "SR1A2_live": true
+ },
+ "prechargeTakeoff": [
+  "FB1:1->KB1R:1",
+  "FB2:1->KB2R:1"
+ ],
+ "prechargeOK": true,
+ "lockNets": [
+  "CTL-YV1/1 A1:Y1.3->XR020A:1 [CTL]",
+  "CTL-YV1/2 XR020B:1->YV1:V+ [CTL]",
+  "CTL-YV1-FB/1 YV1:FB1->XR021A:1 [CTL]",
+  "CTL-YV1-FB/2 XR021B:1->A1:Y1.4 [CTL]"
+ ]
+}

@@ -1,0 +1,1844 @@
+{
+  "mode": "fast",
+  "startedAt": "2026-11-15T03:15:19.802Z",
+  "buildMs": 95,
+  "simpleRouteErr": [],
+  "structural": {
+    "label": "build({family:mwess}) + MWESS.route",
+    "devices": 831,
+    "realDevices": 217,
+    "xrefDevices": 614,
+    "nets": 1185,
+    "endpointErrors": [],
+    "pinReuse": [
+      {
+        "pin": "FV1:L1",
+        "nets": [
+          "N034(SPD1-L1)",
+          "N089(PEC1-L)"
+        ]
+      },
+      {
+        "pin": "FV1:N",
+        "nets": [
+          "N040(SPD1-N)",
+          "N090(PEC1-N)"
+        ]
+      },
+      {
+        "pin": "PEC1:AO",
+        "nets": [
+          "N092a(PEC1-AO→PMU1/1)",
+          "N093a(PEC1-AO→PMU2/1)"
+        ]
+      },
+      {
+        "pin": "RCM1:ALM",
+        "nets": [
+          "N126a(RCM1-ALM/1)",
+          "N127(RCM1-ALM→QF1脱扣)"
+        ]
+      },
+      {
+        "pin": "RCM2:ALM",
+        "nets": [
+          "N148a(RCM2-ALM/1)",
+          "N149(RCM2-ALM→QF2脱扣)"
+        ]
+      },
+      {
+        "pin": "KGP1:1",
+        "nets": [
+          "N345(熔断器1→主正)",
+          "N368(KF1-KGP进)"
+        ]
+      },
+      {
+        "pin": "KGP1:2",
+        "nets": [
+          "N346(主正1→电表I+)",
+          "N348(电表1电压采样+)",
+          "N369(KF1-KGP出)"
+        ]
+      },
+      {
+        "pin": "KGN1:1",
+        "nets": [
+          "N349(电表1电压采样-)",
+          "N350(枪1-→主负)",
+          "N370(KF1-KGN进)"
+        ]
+      },
+      {
+        "pin": "KGN1:2",
+        "nets": [
+          "N351(主负1→霍尔进)",
+          "N371(KF1-KGN出)"
+        ]
+      },
+      {
+        "pin": "KGP2:1",
+        "nets": [
+          "N376(熔断器2→主正)",
+          "N399(KF2-KGP进)"
+        ]
+      },
+      {
+        "pin": "KGP2:2",
+        "nets": [
+          "N377(主正2→电表I+)",
+          "N379(电表2电压采样+)",
+          "N400(KF2-KGP出)"
+        ]
+      },
+      {
+        "pin": "KGN2:1",
+        "nets": [
+          "N380(电表2电压采样-)",
+          "N381(枪2-→主负)",
+          "N401(KF2-KGN进)"
+        ]
+      },
+      {
+        "pin": "KGN2:2",
+        "nets": [
+          "N382(主负2→霍尔进)",
+          "N402(KF2-KGN出)"
+        ]
+      },
+      {
+        "pin": "B14:P",
+        "nets": [
+          "N430(簇1-4+→熔断)",
+          "N456(ES1-V采样)"
+        ]
+      },
+      {
+        "pin": "KMP1:1",
+        "nets": [
+          "N431(熔断1-4→主正)",
+          "N451(ES1-预充并接)"
+        ]
+      },
+      {
+        "pin": "ES1N:B-",
+        "nets": [
+          "N442(ES1-负进线)",
+          "N455a(储能柜1-→母线1/1)"
+        ]
+      },
+      {
+        "pin": "FU1:1",
+        "nets": [
+          "N443(ES1-主正→熔断)",
+          "N453(ES1-R→熔断节点)"
+        ]
+      },
+      {
+        "pin": "ES1A:B+",
+        "nets": [
+          "N446(ES1-Hall出→正进线)",
+          "N454a(储能柜1+→母线1/1)"
+        ]
+      },
+      {
+        "pin": "TA1:I+",
+        "nets": [
+          "N447a(ES1-PMU1-支路电流+/1)",
+          "N449a(ES1-PMU2-支路电流+/1)"
+        ]
+      },
+      {
+        "pin": "TA1:I-",
+        "nets": [
+          "N448a(ES1-PMU1-支路电流-/1)",
+          "N450a(ES1-PMU2-支路电流-/1)"
+        ]
+      },
+      {
+        "pin": "B24:P",
+        "nets": [
+          "N505(簇2-4+→熔断)",
+          "N531(ES2-V采样)"
+        ]
+      },
+      {
+        "pin": "KMP2:1",
+        "nets": [
+          "N506(熔断2-4→主正)",
+          "N526(ES2-预充并接)"
+        ]
+      },
+      {
+        "pin": "ES2N:B-",
+        "nets": [
+          "N517(ES2-负进线)",
+          "N530a(储能柜2-→母线2/1)"
+        ]
+      },
+      {
+        "pin": "FU2:1",
+        "nets": [
+          "N518(ES2-主正→熔断)",
+          "N528(ES2-R→熔断节点)"
+        ]
+      },
+      {
+        "pin": "ES2A:B+",
+        "nets": [
+          "N521(ES2-Hall出→正进线)",
+          "N529a(储能柜2+→母线2/1)"
+        ]
+      },
+      {
+        "pin": "TA2:I+",
+        "nets": [
+          "N522a(ES2-PMU1-支路电流+/1)",
+          "N524a(ES2-PMU2-支路电流+/1)"
+        ]
+      },
+      {
+        "pin": "TA2:I-",
+        "nets": [
+          "N523a(ES2-PMU1-支路电流-/1)",
+          "N525a(ES2-PMU2-支路电流-/1)"
+        ]
+      },
+      {
+        "pin": "SR1:5",
+        "nets": [
+          "N570(T1-0V→SR1硬切进)",
+          "N571(T2-0V→SR1硬切进)"
+        ]
+      },
+      {
+        "pin": "XT5:L",
+        "nets": [
+          "N585(控制AC→FUT1)",
+          "N587(控制AC→FUT2)"
+        ]
+      },
+      {
+        "pin": "XT5:N",
+        "nets": [
+          "N589(控制AC→T1-N)",
+          "N590(控制AC→T2-N)"
+        ]
+      }
+    ],
+    "dangling": [],
+    "xref": {
+      "pairs": 307,
+      "splitNets": 307,
+      "problems": []
+    },
+    "coils": [
+      {
+        "dev": "K0",
+        "sheet": 1,
+        "name": "泄放接触器",
+        "a1": [
+          "XR015B:1"
+        ],
+        "a2": [
+          "XR016B:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KA11",
+        "sheet": 7,
+        "name": "AC/DC→枪1 G1",
+        "a1": [
+          "DCU1:DO_KA1"
+        ],
+        "a2": [
+          "XR252A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KB11",
+        "sheet": 7,
+        "name": "AC/DC→储能1 G1",
+        "a1": [
+          "DCU1:DO_KB1"
+        ],
+        "a2": [
+          "XR253A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KA12",
+        "sheet": 7,
+        "name": "AC/DC→枪1 G2",
+        "a1": [
+          "DCU1:DO_KA2"
+        ],
+        "a2": [
+          "XR254A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KB12",
+        "sheet": 7,
+        "name": "AC/DC→储能1 G2",
+        "a1": [
+          "DCU1:DO_KB2"
+        ],
+        "a2": [
+          "XR255A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KA13",
+        "sheet": 7,
+        "name": "AC/DC→枪1 G3",
+        "a1": [
+          "DCU1:DO_KA3"
+        ],
+        "a2": [
+          "XR256A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KB13",
+        "sheet": 7,
+        "name": "AC/DC→储能1 G3",
+        "a1": [
+          "DCU1:DO_KB3"
+        ],
+        "a2": [
+          "XR257A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC11",
+        "sheet": 7,
+        "name": "DC/DC→枪1 G1",
+        "a1": [
+          "DCU1:DO_KC1"
+        ],
+        "a2": [
+          "XR258A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC12",
+        "sheet": 7,
+        "name": "DC/DC→枪1 G2",
+        "a1": [
+          "DCU1:DO_KC2"
+        ],
+        "a2": [
+          "XR259A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC13",
+        "sheet": 7,
+        "name": "DC/DC→枪1 G3",
+        "a1": [
+          "DCU1:DO_KC3"
+        ],
+        "a2": [
+          "XR260A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC14",
+        "sheet": 7,
+        "name": "DC/DC→枪1 G4",
+        "a1": [
+          "DCU1:DO_KC4"
+        ],
+        "a2": [
+          "XR261A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC15",
+        "sheet": 7,
+        "name": "DC/DC→枪1 G5",
+        "a1": [
+          "DCU1:DO_KC5"
+        ],
+        "a2": [
+          "XR262A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC16",
+        "sheet": 7,
+        "name": "DC/DC→枪1 G6",
+        "a1": [
+          "DCU1:DO_KC6"
+        ],
+        "a2": [
+          "XR263A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC17",
+        "sheet": 7,
+        "name": "DC/DC→枪1 G7",
+        "a1": [
+          "DCU1:DO_KC7"
+        ],
+        "a2": [
+          "XR264A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC18",
+        "sheet": 7,
+        "name": "DC/DC→枪1 G8",
+        "a1": [
+          "DCU1:DO_KC8"
+        ],
+        "a2": [
+          "XR265A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC19",
+        "sheet": 7,
+        "name": "DC/DC→枪1 G9",
+        "a1": [
+          "DCU1:DO_KC9"
+        ],
+        "a2": [
+          "XR266A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC110",
+        "sheet": 7,
+        "name": "DC/DC→枪1 G10",
+        "a1": [
+          "DCU1:DO_KC10"
+        ],
+        "a2": [
+          "XR267A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC111",
+        "sheet": 7,
+        "name": "DC/DC→枪1 G11",
+        "a1": [
+          "DCU1:DO_KC11"
+        ],
+        "a2": [
+          "XR268A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC112",
+        "sheet": 7,
+        "name": "DC/DC→枪1 G12",
+        "a1": [
+          "DCU1:DO_KC12"
+        ],
+        "a2": [
+          "XR269A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KA21",
+        "sheet": 7,
+        "name": "AC/DC→枪2 G1",
+        "a1": [
+          "DCU2:DO_KA1"
+        ],
+        "a2": [
+          "XR273A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KB21",
+        "sheet": 7,
+        "name": "AC/DC→储能2 G1",
+        "a1": [
+          "DCU2:DO_KB1"
+        ],
+        "a2": [
+          "XR274A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KA22",
+        "sheet": 7,
+        "name": "AC/DC→枪2 G2",
+        "a1": [
+          "DCU2:DO_KA2"
+        ],
+        "a2": [
+          "XR275A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KB22",
+        "sheet": 7,
+        "name": "AC/DC→储能2 G2",
+        "a1": [
+          "DCU2:DO_KB2"
+        ],
+        "a2": [
+          "XR276A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KA23",
+        "sheet": 7,
+        "name": "AC/DC→枪2 G3",
+        "a1": [
+          "DCU2:DO_KA3"
+        ],
+        "a2": [
+          "XR277A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KB23",
+        "sheet": 7,
+        "name": "AC/DC→储能2 G3",
+        "a1": [
+          "DCU2:DO_KB3"
+        ],
+        "a2": [
+          "XR278A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC21",
+        "sheet": 7,
+        "name": "DC/DC→枪2 G1",
+        "a1": [
+          "DCU2:DO_KC1"
+        ],
+        "a2": [
+          "XR279A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC22",
+        "sheet": 7,
+        "name": "DC/DC→枪2 G2",
+        "a1": [
+          "DCU2:DO_KC2"
+        ],
+        "a2": [
+          "XR280A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC23",
+        "sheet": 7,
+        "name": "DC/DC→枪2 G3",
+        "a1": [
+          "DCU2:DO_KC3"
+        ],
+        "a2": [
+          "XR281A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC24",
+        "sheet": 7,
+        "name": "DC/DC→枪2 G4",
+        "a1": [
+          "DCU2:DO_KC4"
+        ],
+        "a2": [
+          "XR282A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC25",
+        "sheet": 7,
+        "name": "DC/DC→枪2 G5",
+        "a1": [
+          "DCU2:DO_KC5"
+        ],
+        "a2": [
+          "XR283A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC26",
+        "sheet": 7,
+        "name": "DC/DC→枪2 G6",
+        "a1": [
+          "DCU2:DO_KC6"
+        ],
+        "a2": [
+          "XR284A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC27",
+        "sheet": 7,
+        "name": "DC/DC→枪2 G7",
+        "a1": [
+          "DCU2:DO_KC7"
+        ],
+        "a2": [
+          "XR285A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC28",
+        "sheet": 7,
+        "name": "DC/DC→枪2 G8",
+        "a1": [
+          "DCU2:DO_KC8"
+        ],
+        "a2": [
+          "XR286A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC29",
+        "sheet": 7,
+        "name": "DC/DC→枪2 G9",
+        "a1": [
+          "DCU2:DO_KC9"
+        ],
+        "a2": [
+          "XR287A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC210",
+        "sheet": 7,
+        "name": "DC/DC→枪2 G10",
+        "a1": [
+          "DCU2:DO_KC10"
+        ],
+        "a2": [
+          "XR288A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC211",
+        "sheet": 7,
+        "name": "DC/DC→枪2 G11",
+        "a1": [
+          "DCU2:DO_KC11"
+        ],
+        "a2": [
+          "XR289A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KC212",
+        "sheet": 7,
+        "name": "DC/DC→枪2 G12",
+        "a1": [
+          "DCU2:DO_KC12"
+        ],
+        "a2": [
+          "XR290A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KGP1",
+        "sheet": 3,
+        "name": "枪1 主正接触器",
+        "a1": [
+          "CCU1:DO_KGP"
+        ],
+        "a2": [
+          "XR294A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KGN1",
+        "sheet": 3,
+        "name": "枪1 主负接触器",
+        "a1": [
+          "CCU1:DO_KGN"
+        ],
+        "a2": [
+          "XR295A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KGP2",
+        "sheet": 3,
+        "name": "枪2 主正接触器",
+        "a1": [
+          "CCU2:DO_KGP"
+        ],
+        "a2": [
+          "XR300A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KGN2",
+        "sheet": 3,
+        "name": "枪2 主负接触器",
+        "a1": [
+          "CCU2:DO_KGN"
+        ],
+        "a2": [
+          "XR301A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KMP1",
+        "sheet": 4,
+        "name": "储能柜 1 主正接触器",
+        "a1": [
+          "BCU1:DO_KM"
+        ],
+        "a2": [
+          "XR060A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KMN1",
+        "sheet": 4,
+        "name": "储能柜 1 主负接触器",
+        "a1": [
+          "BCU1:DO_KMN"
+        ],
+        "a2": [
+          "XR061A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KMR1",
+        "sheet": 4,
+        "name": "储能柜 1 预充接触器",
+        "a1": [
+          "BCU1:DO_PRE"
+        ],
+        "a2": [
+          "XR062A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KMP2",
+        "sheet": 5,
+        "name": "储能柜 2 主正接触器",
+        "a1": [
+          "BCU2:DO_KM"
+        ],
+        "a2": [
+          "XR077A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KMN2",
+        "sheet": 5,
+        "name": "储能柜 2 主负接触器",
+        "a1": [
+          "BCU2:DO_KMN"
+        ],
+        "a2": [
+          "XR078A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "KMR2",
+        "sheet": 5,
+        "name": "储能柜 2 预充接触器",
+        "a1": [
+          "BCU2:DO_PRE"
+        ],
+        "a2": [
+          "XR079A:1"
+        ],
+        "closed": true
+      },
+      {
+        "dev": "SR1",
+        "sheet": 6,
+        "name": "安全继电器",
+        "a1": [
+          "SQ1:12"
+        ],
+        "a2": [
+          "WBT1:SR1.V-"
+        ],
+        "closed": true
+      }
+    ],
+    "domainFlags": [
+      {
+        "net": "N406",
+        "name": "BMU11-采+",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B11:T1(CTL)",
+        "b": "M11:B+(ESS)"
+      },
+      {
+        "net": "N407",
+        "name": "BMU11-采-",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B11:T2(CTL)",
+        "b": "M11:B-(ESS)"
+      },
+      {
+        "net": "N410",
+        "name": "BMU12-采+",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B12:T1(CTL)",
+        "b": "M12:B+(ESS)"
+      },
+      {
+        "net": "N411",
+        "name": "BMU12-采-",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B12:T2(CTL)",
+        "b": "M12:B-(ESS)"
+      },
+      {
+        "net": "N414",
+        "name": "BMU13-采+",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B13:T1(CTL)",
+        "b": "M13:B+(ESS)"
+      },
+      {
+        "net": "N415",
+        "name": "BMU13-采-",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B13:T2(CTL)",
+        "b": "M13:B-(ESS)"
+      },
+      {
+        "net": "N418",
+        "name": "BMU14-采+",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B14:T1(CTL)",
+        "b": "M14:B+(ESS)"
+      },
+      {
+        "net": "N419",
+        "name": "BMU14-采-",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B14:T2(CTL)",
+        "b": "M14:B-(ESS)"
+      },
+      {
+        "net": "N456",
+        "name": "ES1-V采样",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "BCU1:V_BAT(CTL)",
+        "b": "B14:P(ESS)"
+      },
+      {
+        "net": "N481",
+        "name": "BMU21-采+",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B21:T1(CTL)",
+        "b": "M21:B+(ESS)"
+      },
+      {
+        "net": "N482",
+        "name": "BMU21-采-",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B21:T2(CTL)",
+        "b": "M21:B-(ESS)"
+      },
+      {
+        "net": "N485",
+        "name": "BMU22-采+",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B22:T1(CTL)",
+        "b": "M22:B+(ESS)"
+      },
+      {
+        "net": "N486",
+        "name": "BMU22-采-",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B22:T2(CTL)",
+        "b": "M22:B-(ESS)"
+      },
+      {
+        "net": "N489",
+        "name": "BMU23-采+",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B23:T1(CTL)",
+        "b": "M23:B+(ESS)"
+      },
+      {
+        "net": "N490",
+        "name": "BMU23-采-",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B23:T2(CTL)",
+        "b": "M23:B-(ESS)"
+      },
+      {
+        "net": "N493",
+        "name": "BMU24-采+",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B24:T1(CTL)",
+        "b": "M24:B+(ESS)"
+      },
+      {
+        "net": "N494",
+        "name": "BMU24-采-",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "B24:T2(CTL)",
+        "b": "M24:B-(ESS)"
+      },
+      {
+        "net": "N531",
+        "name": "ES2-V采样",
+        "cls": "CTL",
+        "note": "SIG_NET_ON_POWER_PIN",
+        "a": "BCU2:V_BAT(CTL)",
+        "b": "B24:P(ESS)"
+      }
+    ],
+    "topology": {
+      "safetyChain": {
+        "feed_SB1": true,
+        "SB1_to_SQ1": true,
+        "SQ1_to_SR1A1": true,
+        "SR1A2_return": true,
+        "ch1_feed": true,
+        "ch1_out": true,
+        "ch2_feed": true,
+        "ch2_out": true
+      },
+      "safetyEnable": [
+        {
+          "dev": "PMU1",
+          "pin": "DI_SAFE",
+          "ok": true
+        },
+        {
+          "dev": "PMU2",
+          "pin": "DI_SAFE",
+          "ok": true
+        },
+        {
+          "dev": "DCU1",
+          "pin": "EN_SAFE",
+          "ok": true
+        },
+        {
+          "dev": "DCU2",
+          "pin": "EN_SAFE",
+          "ok": true
+        },
+        {
+          "dev": "CCU1",
+          "pin": "EN_SAFE",
+          "ok": true
+        },
+        {
+          "dev": "CCU2",
+          "pin": "EN_SAFE",
+          "ok": true
+        },
+        {
+          "dev": "BCU1",
+          "pin": "EN_SAFE",
+          "ok": true
+        },
+        {
+          "dev": "BCU2",
+          "pin": "EN_SAFE",
+          "ok": true
+        }
+      ],
+      "precharge": [
+        {
+          "cab": 1,
+          "KMR1_to_KMP1": true,
+          "KMR2_to_RR1": true,
+          "RR2_to_FU1": true,
+          "KMP2_to_FU1": true,
+          "packTop_to_KMP1": false
+        },
+        {
+          "cab": 2,
+          "KMR1_to_KMP1": true,
+          "KMR2_to_RR1": true,
+          "RR2_to_FU1": true,
+          "KMP2_to_FU1": true,
+          "packTop_to_KMP1": false
+        }
+      ],
+      "dcSwitchPoles": [
+        {
+          "dev": "K0",
+          "name": "泄放接触器",
+          "spec": "1P 10A 线圈 DC24V · 停机/分断后由控制器投入泄放",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KA11",
+          "name": "AC/DC→枪1 G1",
+          "spec": "2P 1500VDC · 160kW",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "DC-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KB11",
+          "name": "AC/DC→储能1 G1",
+          "spec": "2P 1500VDC · 160kW",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "DC-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KA12",
+          "name": "AC/DC→枪1 G2",
+          "spec": "2P 1500VDC · 160kW",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "DC-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KB12",
+          "name": "AC/DC→储能1 G2",
+          "spec": "2P 1500VDC · 160kW",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "DC-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KA13",
+          "name": "AC/DC→枪1 G3",
+          "spec": "2P 1500VDC · 160kW",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "DC-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KB13",
+          "name": "AC/DC→储能1 G3",
+          "spec": "2P 1500VDC · 160kW",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "DC-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC11",
+          "name": "DC/DC→枪1 G1",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC12",
+          "name": "DC/DC→枪1 G2",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC13",
+          "name": "DC/DC→枪1 G3",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC14",
+          "name": "DC/DC→枪1 G4",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC15",
+          "name": "DC/DC→枪1 G5",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC16",
+          "name": "DC/DC→枪1 G6",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC17",
+          "name": "DC/DC→枪1 G7",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC18",
+          "name": "DC/DC→枪1 G8",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC19",
+          "name": "DC/DC→枪1 G9",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC110",
+          "name": "DC/DC→枪1 G10",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC111",
+          "name": "DC/DC→枪1 G11",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC112",
+          "name": "DC/DC→枪1 G12",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KA21",
+          "name": "AC/DC→枪2 G1",
+          "spec": "2P 1500VDC · 160kW",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "DC-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KB21",
+          "name": "AC/DC→储能2 G1",
+          "spec": "2P 1500VDC · 160kW",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "DC-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KA22",
+          "name": "AC/DC→枪2 G2",
+          "spec": "2P 1500VDC · 160kW",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "DC-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KB22",
+          "name": "AC/DC→储能2 G2",
+          "spec": "2P 1500VDC · 160kW",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "DC-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KA23",
+          "name": "AC/DC→枪2 G3",
+          "spec": "2P 1500VDC · 160kW",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "DC-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KB23",
+          "name": "AC/DC→储能2 G3",
+          "spec": "2P 1500VDC · 160kW",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "DC-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC21",
+          "name": "DC/DC→枪2 G1",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC22",
+          "name": "DC/DC→枪2 G2",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC23",
+          "name": "DC/DC→枪2 G3",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC24",
+          "name": "DC/DC→枪2 G4",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC25",
+          "name": "DC/DC→枪2 G5",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC26",
+          "name": "DC/DC→枪2 G6",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC27",
+          "name": "DC/DC→枪2 G7",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC28",
+          "name": "DC/DC→枪2 G8",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC29",
+          "name": "DC/DC→枪2 G9",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC210",
+          "name": "DC/DC→枪2 G10",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC211",
+          "name": "DC/DC→枪2 G11",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KC212",
+          "name": "DC/DC→枪2 G12",
+          "spec": "2P 1500VDC · 160kW 可逆",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "V+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "V-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KGP1",
+          "name": "枪1 主正接触器",
+          "spec": "DC 1500V 1500A",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 5
+            }
+          ]
+        },
+        {
+          "dev": "KGN1",
+          "name": "枪1 主负接触器",
+          "spec": "DC 1500V 1500A",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC-",
+              "nets": 5
+            }
+          ]
+        },
+        {
+          "dev": "KGP2",
+          "name": "枪2 主正接触器",
+          "spec": "DC 1500V 1500A",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC+",
+              "nets": 5
+            }
+          ]
+        },
+        {
+          "dev": "KGN2",
+          "name": "枪2 主负接触器",
+          "spec": "DC 1500V 1500A",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "DC-",
+              "nets": 5
+            }
+          ]
+        },
+        {
+          "dev": "QFB1",
+          "name": "储能柜 1 直流断路器",
+          "spec": "1500VDC 快断",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "B+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "B-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KMP1",
+          "name": "储能柜 1 主正接触器",
+          "spec": "DC 1500V · 主正/主负联动分断",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "B+",
+              "nets": 3
+            }
+          ]
+        },
+        {
+          "dev": "KMN1",
+          "name": "储能柜 1 主负接触器",
+          "spec": "DC 1500V · 主正/主负联动分断",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "B-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KMR1",
+          "name": "储能柜 1 预充接触器",
+          "spec": "DC 1500V 小容量",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "B+",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "QFB2",
+          "name": "储能柜 2 直流断路器",
+          "spec": "1500VDC 快断",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "B+",
+              "nets": 2
+            },
+            {
+              "pole": "2",
+              "name": "B-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KMP2",
+          "name": "储能柜 2 主正接触器",
+          "spec": "DC 1500V · 主正/主负联动分断",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "B+",
+              "nets": 3
+            }
+          ]
+        },
+        {
+          "dev": "KMN2",
+          "name": "储能柜 2 主负接触器",
+          "spec": "DC 1500V · 主正/主负联动分断",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "B-",
+              "nets": 2
+            }
+          ]
+        },
+        {
+          "dev": "KMR2",
+          "name": "储能柜 2 预充接触器",
+          "spec": "DC 1500V 小容量",
+          "poles": [
+            {
+              "pole": "1",
+              "name": "B+",
+              "nets": 2
+            }
+          ]
+        }
+      ],
+      "busPolarity": [],
+      "gunChain": [
+        {
+          "gun": 1,
+          "railP_fuse": true,
+          "fuse_KGP": true,
+          "KGP_meter": true,
+          "meter_gunP": true,
+          "gunN_KGN": true,
+          "KGN_hall": true,
+          "hall_railN": true,
+          "stick_4pts": true,
+          "stick_to_DCU": true
+        },
+        {
+          "gun": 2,
+          "railP_fuse": true,
+          "fuse_KGP": true,
+          "KGP_meter": true,
+          "meter_gunP": true,
+          "gunN_KGN": true,
+          "KGN_hall": true,
+          "hall_railN": true,
+          "stick_4pts": true,
+          "stick_to_DCU": true
+        }
+      ]
+    },
+    "selfNets": [],
+    "coilOpen": [],
+    "danglingNonBus": [],
+    "danglingBusTaps": []
+  },
+  "finishedAt": "2026-11-15T03:15:20.034Z"
+}
