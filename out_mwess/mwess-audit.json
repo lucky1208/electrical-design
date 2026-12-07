@@ -1,6 +1,6 @@
 {
   "schema": "mwess-generation-audit/v1",
-  "generatedAt": "2026-12-05T15:40:01.015Z",
+  "generatedAt": "2026-12-06T14:05:55.820Z",
   "source": "scripts/export-mwess.js",
   "status": "CONCEPT_DRAFT—PROFESSIONAL_REVIEW_REQUIRED",
   "params": {

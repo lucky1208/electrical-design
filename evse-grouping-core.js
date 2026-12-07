@@ -167,15 +167,15 @@ window.EVSE_GROUPING = (function () {
     net(pin('WAC', 'T1.L1'), pin('T1', 'L'), 'AC', { name: 'WAC-T1-L' });
     net(pin('WAC', 'T1.N'), pin('T1', 'N'), 'AC', { name: 'WAC-T1-N' });
     for (let i = 1; i <= G; i++) {
-      const y = 420 + (i - 1) * 380;
-      dev({ id: 'QF' + i, sheet: SH.AC, tag: 'QF' + i, name: '组断路器 ' + i, spec: '4P 400A（每组约253A）', sym: C.makeSwitch({ poles: 4, marker: 'cb' }), x: 560, y: y });
-      PHASES.forEach(function (ph, k) { net(pin('WAC', 'G' + i + '.' + ph), pin('QF' + i, String(2 * k + 1)), 'AC', { name: 'WAC-QF' + i + '-' + ph }); });
+      const y = 420 + (i - 1) * 460;
+      dev({ id: 'QF' + i, sheet: SH.AC, tag: 'QF' + i, name: '组断路器 ' + i, spec: '3P 400A（模块无 N；每组约253A）', sym: C.makeSwitch({ poles: 3, marker: 'cb' }), x: 560, y: y });
+      MODULE_AC_PHASES.forEach(function (ph, k) { net(pin('WAC', 'G' + i + '.' + ph), pin('QF' + i, String(2 * k + 1)), 'AC', { name: 'WAC-QF' + i + '-' + ph }); });
       dev({ id: 'GA' + i, sheet: SH.AC, tag: 'GA' + i, name: 'AC/DC 组 ' + i, spec: p.acdcPerGroup + '×' + p.acdcKw + 'kW 并联 · DC≤1500V', sym: S.acdcGroup('GA' + i, p.acdcKw, p.acdcPerGroup), x: 820, y: y });
       MODULE_AC_PHASES.forEach(function (ph, k) { net(pin('QF' + i, String(2 * k + 2)), pin('GA' + i, ph), 'AC', { name: 'QF' + i + '-GA' + i + '-' + ph }); });
       dev({ id: 'FA' + i, sheet: SH.AC, tag: 'FA' + i, name: '组输出直流熔断 ' + i, spec: 'DC 1500V 400A', sym: C.makeFuse({ k: 'DC' }), x: 1080, y: y });
       net(pin('GA' + i, 'DC+'), pin('FA' + i, '1'), 'DC', { name: 'GA' + i + '-FA' + i + '+' });
       dev({ id: 'KA' + i, sheet: SH.AC, tag: 'KA' + i, name: '组' + i + '→母线A 接触器', spec: '2极联动 DC1500V 500A', sym: C.makeSwitch({ poles: 2, marker: 'km', coil: true, names: ['+', '-'], k: 'DC' }), x: 1280, y: y });
-      dev({ id: 'KB' + i, sheet: SH.AC, tag: 'KB' + i, name: '组' + i + '→母线B 接触器', spec: '2极联动 DC1500V 500A', sym: C.makeSwitch({ poles: 2, marker: 'km', coil: true, names: ['+', '-'], k: 'DC' }), x: 1280, y: y + 130 });
+      dev({ id: 'KB' + i, sheet: SH.AC, tag: 'KB' + i, name: '组' + i + '→母线B 接触器', spec: '2极联动 DC1500V 500A', sym: C.makeSwitch({ poles: 2, marker: 'km', coil: true, names: ['+', '-'], k: 'DC' }), x: 1280, y: y + 150 });
       net(pin('FA' + i, '2'), pin('KA' + i, '1'), 'DC', { name: 'FA' + i + '-KA' + i + '+' });
       net(pin('FA' + i, '2'), pin('KB' + i, '1'), 'DC', { name: 'FA' + i + '-KB' + i + '+' });
       net(pin('GA' + i, 'DC-'), pin('KA' + i, '3'), 'DC', { name: 'GA' + i + '-KA' + i + '-' });
@@ -425,6 +425,7 @@ window.EVSE_GROUPING = (function () {
     /* 传感器/电池/IMD 辅助回线（GND / 24V-）并入 24V- 母排 */
     const auxRtn = [['BI1', 'GND'], ['BI2', 'GND'], ['GB1', '24V-'], ['GB2', '24V-'], ['IMD1', '24V-'], ['IMD2', '24V-']];
     auxRtn.forEach(function (a) { rtnTaps.push({ id: 'R' + a[0], wires: ['V-'], side: 'S', label: a[0], gap: 34 }); });
+    for (let i = 1; i <= G; i++) rtnTaps.push({ id: 'STOP' + i, wires: ['V-'], side: 'S', label: 'GA' + i + 'STOP-', gap: 34 });
     dev({ id: 'WRTN', sheet: SH.CTL, tag: 'WRTN', name: '线圈/辅助回线母排 24V-', spec: '接触器线圈 A2 + 传感器/电池/IMD 回线', sym: C.makeBus({ bars: [{ name: 'V-', k: 'AUX' }], taps: rtnTaps, dropPitch: 12, barPitch: 14 }), x: 700, y: 1150 });
     net(pin('T1', 'V-'), pin('WRTN', 'IN.V-'), 'AUX', { name: 'T1-WRTN' });
     coilIds.forEach(function (id) { net(pin(id, 'A2'), pin('WRTN', id + '.V-'), 'AUX', { name: id + '-线圈回线' }); });
@@ -447,10 +448,16 @@ window.EVSE_GROUPING = (function () {
     enTargets.push('GDC1', 'GDC2', 'DCU1', 'DCU2');
     const scTaps = [{ id: 'IN1', wires: ['SC'], side: 'N', label: 'SR1.SC1', gap: 60 }, { id: 'IN2', wires: ['SC'], side: 'N', label: 'SR1.SC2', gap: 60 }];
     enTargets.forEach(function (t) { scTaps.push({ id: t, wires: ['SC'], side: 'S', label: t, gap: 44 }); });
+    for (let i = 1; i <= G; i++) scTaps.push({ id: 'STOP' + i, wires: ['SC'], side: 'S', label: 'GA' + i + 'STOP', gap: 40 });
     dev({ id: 'WSC', sheet: SH.CTL, tag: 'WSC', name: '安全使能母排 SC', spec: 'SR1 双通道触点 → 控制器使能(封脉冲)', sym: C.makeBus({ bars: [{ name: 'SC', k: 'SAF' }], taps: scTaps, dropPitch: 12, barPitch: 14 }), x: 1100, y: 1400 });
     net(pin('SR1', '2'), pin('WSC', 'IN1.SC'), 'SAF', { name: 'SR1-SC1-WSC' });
     net(pin('SR1', '4'), pin('WSC', 'IN2.SC'), 'SAF', { name: 'SR1-SC2-WSC' });
     enTargets.forEach(function (t) { net(pin('WSC', t + '.SC'), pin(t, 'EN'), 'SAF', { name: 'WSC-' + t + '-EN' }); });
+    /* AC/DC 模块 STOP+/STOP- 安全停止输入（9~15V 使能）：接安全使能母排与 0V 回线 */
+    for (let i = 1; i <= G; i++) {
+      net(pin('GA' + i, 'STOP+'), pin('WSC', 'STOP' + i + '.SC'), 'SAF', { name: 'GA' + i + '-STOP+' });
+      net(pin('GA' + i, 'STOP-'), pin('WRTN', 'STOP' + i + '.V-'), 'SAF', { name: 'GA' + i + '-STOP-' });
+    }
 
     /* 电池 CAN → BMS；电池电流信号 BI.OUT → BMS */
     for (let c = 1; c <= 2; c++) {
@@ -498,7 +505,7 @@ window.EVSE_GROUPING = (function () {
   }
 
   function reflow(design) {
-    const spacing = { 1: { x: 2.2, y: 2.0 }, 2: { x: 1.5, y: 1.5 }, 3: { x: 1.7, y: 1.7 }, 4: { x: 1.8, y: 1.8 }, 5: { x: 1.5, y: 1.5 } };
+    const spacing = { 1: { x: 2.4, y: 2.1 }, 2: { x: 1.5, y: 1.5 }, 3: { x: 1.7, y: 1.7 }, 4: { x: 1.8, y: 1.8 }, 5: { x: 1.5, y: 1.5 } };
     design.devices.forEach(function (d) {
       const s = spacing[d.sheet];
       if (!s || d.x == null || d.y == null) return;

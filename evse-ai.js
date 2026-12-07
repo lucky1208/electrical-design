@@ -18,19 +18,37 @@ window.EVSE_AI = (function () {
   'use strict';
 
   const LS = 'evse.ai.cfg.v1';
+  const SS = 'evse.ai.secret.v1';
   const DEF = { url: 'https://api.openai.com/v1', key: '', model: 'gpt-4o-mini', search: false, searchMode: 'off', searchKey: '', temp: 0.1 };
+  let MEM = { key: '', searchKey: '' }; /* 同页内存缓存：即使 storage 不可用，key 也在本会话有效 */
 
+  /* AUDIT-SEC(S1): API Key / 搜索 Key 不再明文持久化到 localStorage。
+   * 机密只存 sessionStorage（关闭标签页即清除）+ 内存；非机密配置存 localStorage。
+   * 旧版本残留在 localStorage 的 key 会在首次 load 时迁移并清除。 */
   function cfg(next) {
     if (next) {
       const c = Object.assign({}, load(), next);
-      try { localStorage.setItem(LS, JSON.stringify(c)); } catch (e) {}
+      MEM = { key: c.key || '', searchKey: c.searchKey || '' };
+      const pub = Object.assign({}, c); delete pub.key; delete pub.searchKey;
+      try { localStorage.setItem(LS, JSON.stringify(pub)); } catch (e) {}
+      try { sessionStorage.setItem(SS, JSON.stringify(MEM)); } catch (e) {}
       return c;
     }
     return load();
   }
   function load() {
-    try { return Object.assign({}, DEF, JSON.parse(localStorage.getItem(LS) || '{}')); }
-    catch (e) { return Object.assign({}, DEF); }
+    let pub = {}, sec = {};
+    try { pub = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { pub = {}; }
+    try { sec = JSON.parse(sessionStorage.getItem(SS) || '{}'); } catch (e) { sec = {}; }
+    /* 迁移：旧版把 key 存在 localStorage —— 搬到内存/sessionStorage 并从 localStorage 删除 */
+    if (pub.key || pub.searchKey) {
+      MEM = { key: pub.key || MEM.key || '', searchKey: pub.searchKey || MEM.searchKey || '' };
+      try { sessionStorage.setItem(SS, JSON.stringify(MEM)); } catch (e) {}
+      sec = MEM;
+      const cleaned = Object.assign({}, pub); delete cleaned.key; delete cleaned.searchKey;
+      try { localStorage.setItem(LS, JSON.stringify(cleaned)); } catch (e) {}
+    }
+    return Object.assign({}, DEF, pub, MEM, sec);
   }
   function ready() { const c = load(); return !!(c.url && c.key && c.model); }
 

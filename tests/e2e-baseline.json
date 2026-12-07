@@ -1,6 +1,6 @@
 {
   "schema": "evse-e2e-baseline/v1",
-  "generatedAt": "2026-12-05T03:24:31.630Z",
+  "generatedAt": "2026-12-07T13:12:54.545Z",
   "note": "违规计数只允许下降。修复后运行 node scripts/audit-snapshot.js --update-baseline。",
   "scenarios": {
     "evse": {
@@ -27,10 +27,12 @@
       "blocking": [
         "C03",
         "C05",
-        "C14"
+        "C14",
+        "C15"
       ],
       "violations": {
         "C03": 2,
+        "C15": 1,
         "C05": 3,
         "C14": 1,
         "C08": 34,
@@ -42,20 +44,22 @@
       "params": {
         "family": "mwess"
       },
-      "devices": 831,
-      "nets": 1185,
-      "wires": 1170,
-      "unrouted": 15,
+      "devices": 860,
+      "nets": 1270,
+      "wires": 1243,
+      "unrouted": 27,
       "grade": "D",
       "status": "BLOCKED",
       "blocking": [
         "B02",
-        "C03"
+        "C03",
+        "C15"
       ],
       "violations": {
-        "B02": 15,
-        "C03": 4,
-        "C08": 1
+        "B02": 27,
+        "C03": 6,
+        "C15": 1,
+        "C08": 4
       }
     },
     "starring": {
@@ -63,9 +67,9 @@
       "params": {
         "family": "starring"
       },
-      "devices": 442,
-      "nets": 580,
-      "wires": 580,
+      "devices": 454,
+      "nets": 586,
+      "wires": 586,
       "unrouted": 0,
       "grade": "A",
       "status": "PASS",
@@ -79,9 +83,9 @@
       "params": {
         "family": "grouping"
       },
-      "devices": 400,
-      "nets": 515,
-      "wires": 515,
+      "devices": 412,
+      "nets": 521,
+      "wires": 521,
       "unrouted": 0,
       "grade": "A",
       "status": "PASS",

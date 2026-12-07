@@ -2136,6 +2136,17 @@ window.EVSE_GEO = (function () {
     const hopExamples = crossingAudit.missingHops.slice(0, 5).map(function (x) { return (x.interior ? '交叉' : '端点接触') + ' ' + x.a.w.id + '/' + x.b.w.id + '@' + Math.round(x.x) + ',' + Math.round(x.y); });
     add('C', 'C03', '异网交叉须有跨越；端点接触必须分离', crossingAudit.missingHops.length === 0,
       crossingAudit.missingHops.length ? crossingAudit.missingHops.length + ' 处交叉/端点接触需处理：' + hopExamples.join('、') : crossingAudit.distinctNetCrossings + ' 处异网交叉均有对应跨越标记', crossingAudit.missingHops.length ? 'error' : 'pass');
+    /* AUDIT-PRO(C15): 端子压线——独立几何验证器（不依赖布线器）只读 devices/nets/wires，
+     * 判定“他网走线段内部穿过引脚电点/穿器件本体”。工程图任何导线不得压在别的端子上，
+     * 跳线弧不能证明不连接，一律阻断。 */
+    if (window.EVSE_GEOMCHECK && typeof window.EVSE_GEOMCHECK.check === 'function') {
+      const _gc = window.EVSE_GEOMCHECK.check(design);
+      design.geocheck = _gc;
+      const _pc = _gc.summary.distinctPinCrossings, _bc = _gc.summary.bodyCrossings;
+      add('C', 'C15', '导线不得压在他网端子上（独立几何验证器）', _pc === 0 && _bc === 0,
+        (_pc || _bc) ? '端子压线 ' + _pc + ' 处、穿器件本体 ' + _bc + ' 处（跳线弧不解消；须改道或拆页）' : '0 端子压线、0 穿体',
+        (_pc || _bc) ? 'error' : 'pass');
+    }
     const juncExamples = crossingAudit.missingJunctions.slice(0, 5).map(function (x) { return Math.round(x.x) + ',' + Math.round(x.y); });
     add('C', 'C04', '真实连接点画实心结点', crossingAudit.missingJunctions.length === 0,
       crossingAudit.missingJunctions.length ? crossingAudit.missingJunctions.length + ' 处连接缺少结点：' + juncExamples.join('、') : design.junctions.length + ' 个结点；检测到的连接点均已标记', crossingAudit.missingJunctions.length ? 'error' : 'pass');
@@ -2436,7 +2447,23 @@ window.EVSE_GEO = (function () {
     }
     const blocking = items.filter(function (i) { return !i.ok && i.level === 'error'; });
     if (blocking.length) grade = 'D';
-    design.audit = { items: items, score: score, total: total, applicableWeight: applicableWeight, rubricWeight: RUBRIC.reduce(function (a, r) { return a + r.weight; }, 0), grade: grade, status: blocking.length ? 'BLOCKED' : 'PASS', blocking: blocking, rubric: RUBRIC, stats: { segs: segCount, bends: bends, len: Math.round(totalLen), hops: design.hops.length, junc: design.junctions.length, pins: design.devices.reduce(function (a, d) { return a + d.sym.pins.length; }, 0) } };
+    /* AUDIT-PRO: 三态判定——几何自洽 / 网表完整 / 工程可交付 三个独立标识。
+     * 未验证（ok=null）不代表合格：交付必需项（A/B/C/G）存在 UNVERIFIED 时不得标为可交付，
+     * 单一 "A/PASS" 不再作为可交付凭据。 */
+    const _ids = function (list) { return list.map(function (i) { return i.id; }); };
+    const netlistFail = blocking.filter(function (i) { return /^B0[1-5]$/.test(i.id); });
+    const geoFail = blocking.filter(function (i) { return /^C/.test(i.id); });
+    const unverified = items.filter(function (i) { return i.ok == null; });
+    const warnCritical = items.filter(function (i) { return !i.ok && i.level === 'warn' && /^[ABG]/.test(i.id); });
+    const verdict = {
+      netlist: netlistFail.length ? 'FAIL' : 'PASS',
+      geometry: geoFail.length ? 'FAIL' : 'PASS',
+      deliverable: blocking.length ? 'NO' : (unverified.length || warnCritical.length) ? 'REVIEW' : 'YES',
+      unverified: _ids(unverified),
+      warnCritical: _ids(warnCritical),
+      reasons: _ids(blocking).concat(unverified.length ? ['未验证规则 ' + _ids(unverified).join('/')] : []).concat(warnCritical.length ? ['工程级告警 ' + _ids(warnCritical).join('/')] : [])
+    };
+    design.audit = { items: items, score: score, total: total, applicableWeight: applicableWeight, rubricWeight: RUBRIC.reduce(function (a, r) { return a + r.weight; }, 0), grade: grade, status: blocking.length ? 'BLOCKED' : 'PASS', blocking: blocking, verdict: verdict, rubric: RUBRIC, stats: { segs: segCount, bends: bends, len: Math.round(totalLen), hops: design.hops.length, junc: design.junctions.length, pins: design.devices.reduce(function (a, d) { return a + d.sym.pins.length; }, 0) } };
     return design;
   }
 

@@ -20,6 +20,7 @@ global.window = global;
   'evse-vendor-kb.js',
   'evse-source.js',
   'evse-geo.js',
+  'evse-geocheck.js',
   'evse-labelfix.js',
   'evse-render.js',
   'evse-bom.js'

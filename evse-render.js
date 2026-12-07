@@ -192,6 +192,25 @@ window.EVSE_RENDER = (function () {
         s += '<line class="whit" data-k="wire" data-id="' + esc(w.id) + '" data-seg="' + i + '" x1="' + n2(num(sg.x1)) + '" y1="' + n2(num(sg.y1)) + '" x2="' + n2(num(sg.x2)) + '" y2="' + n2(num(sg.y2)) + '" stroke="transparent" stroke-width="7"/>';
       });
     });
+    /* AUDIT-PRO: 未布线网络在图上以红色虚线占位并标注——绝不允许静默断路。
+     * 源器件所在页绘制；跨页对端不在本页时画短引出线。 */
+    if (o.showUnrouted !== false) {
+      const _routed = {};
+      design.wires.forEach(function (w) { _routed[w.net] = 1; });
+      const _dm = {}; design.devices.forEach(function (d) { _dm[d.id] = d; });
+      design.nets.forEach(function (n) {
+        if (_routed[n.id]) return;
+        const da = _dm[n.a.d], db = _dm[n.b.d];
+        if (!da || !db || da.x == null) return;
+        if (da.sheet !== no) return;
+        const A = window.EVSE_GEO.pinAbs(_dm, n.a);
+        if (!A) return;
+        const B = (db.sheet === no && db.x != null) ? window.EVSE_GEO.pinAbs(_dm, n.b) : null;
+        const bx = B ? B.x : A.x + 34, by = B ? B.y : A.y;
+        s += '<line x1="' + n2(A.x) + '" y1="' + n2(A.y) + '" x2="' + n2(bx) + '" y2="' + n2(by) + '" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6 4"/>';
+        s += '<text x="' + n2((A.x + bx) / 2) + '" y="' + n2((A.y + by) / 2 - 3) + '" font-size="7" fill="#dc2626" text-anchor="middle">未布线 ' + esc(n.id) + '</text>';
+      });
+    }
     (design.junctions || []).forEach(function (j, i) {
       s += (j.sheet !== no) ? '' : '<circle class="junc" data-k="junc" data-id="J' + i + '" cx="' + n2(j.x) + '" cy="' + n2(j.y) + '" r="2.6" fill="#101418"/>'
         + '<circle class="junchit" data-k="junc" data-id="J' + i + '" cx="' + n2(j.x) + '" cy="' + n2(j.y) + '" r="8" fill="transparent" style="cursor:move"/>';
@@ -226,6 +245,19 @@ window.EVSE_RENDER = (function () {
     let s = '<rect x="0" y="0" width="' + (F.w + 120) + '" height="' + (F.h + 120) + '" fill="#ffffff"/>';
     s += '<rect x="' + F.x + '" y="' + F.y + '" width="' + F.w + '" height="' + F.h + '" fill="none" stroke="#101418" stroke-width="2.4"/>';
     s += '<rect x="' + (F.x + 14) + '" y="' + (F.y + 14) + '" width="' + (F.w - 28) + '" height="' + (F.h - 28) + '" fill="none" stroke="#101418" stroke-width="0.8"/>';
+    /* AUDIT-PRO: 未完成连接横幅（工程图不得静默断路；红字+红框，醒目） */
+    (function () {
+      const unr = (design.nets || []).filter(function (n) {
+        const routed = (design.wires || []).some(function (w) { return w.net === n.id; });
+        if (routed) return false;
+        const da = (design.devices || []).filter(function (d) { return d.id === n.a.d; })[0];
+        return da && da.sheet === no;
+      }).length;
+      if (unr > 0) {
+        s += '<rect x="' + (F.x + 30) + '" y="' + (F.y + 22) + '" width="520" height="28" fill="#fee2e2" stroke="#dc2626" stroke-width="1.4"/>';
+        s += '<text x="' + (F.x + 42) + '" y="' + (F.y + 42) + '" style="font-size:15px;font-weight:700;fill:#dc2626">⚠ 本页未完成连接 ' + unr + ' 条（红色虚线）—— 非工程交付状态</text>';
+      }
+    })();
     /* 分区标尺 A/B/C… 1/2/3… */
     const cols = Math.floor((F.w - 28) / 200), rows = Math.floor((F.h - 28) / 200);
     for (let i = 1; i < cols; i++) {
@@ -389,7 +421,17 @@ window.EVSE_RENDER = (function () {
 
   function fullSVG(design, no, opts) {
     const r = sheet(design, no, opts);
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + r.w + '" height="' + r.h + '" viewBox="0 0 ' + r.w + ' ' + r.h + '" font-family="Arial Narrow, Helvetica Neue, Helvetica, Microsoft YaHei, sans-serif">' + r.svg + '</svg>';
+    let extra = '';
+    /* AUDIT-PRO: 导出水印——当图纸不满足工程可交付（blocking/未布线/未验证）时，
+     * 导出强制打 "NOT FOR CONSTRUCTION"，防止误当作施工/认证图。 */
+    if (opts && opts.watermark) {
+      const cx = r.w / 2, cy = r.h / 2, base = Math.min(r.w, r.h);
+      extra = '<g opacity="0.13" transform="rotate(-30 ' + cx + ' ' + cy + ')">'
+        + '<text x="' + cx + '" y="' + cy + '" text-anchor="middle" font-size="' + Math.round(base / 13) + '" font-weight="800" fill="#dc2626">NOT FOR CONSTRUCTION</text>'
+        + '<text x="' + cx + '" y="' + (cy + Math.round(base / 9)) + '" text-anchor="middle" font-size="' + Math.round(base / 26) + '" font-weight="700" fill="#dc2626">非工程交付状态 · 须专业复核</text>'
+        + '</g>';
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + r.w + '" height="' + r.h + '" viewBox="0 0 ' + r.w + ' ' + r.h + '" font-family="Arial Narrow, Helvetica Neue, Helvetica, Microsoft YaHei, sans-serif">' + r.svg + extra + '</svg>';
   }
 
   return { sheet, fullSVG, wiresSVG, devSVG, frameSVG, TS };

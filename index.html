@@ -621,6 +621,7 @@
 <script src="evse-source.js"></script>
 <script src="evse-calc.js"></script>
 <script src="evse-geo.js"></script>
+<script src="evse-geocheck.js"></script>
 <script src="evse-labelfix.js"></script>
 <script src="evse-render.js"></script>
 <script src="evse-sim.js"></script>
@@ -1669,8 +1670,11 @@
   window.EVSE_CURRENT_DESIGN = function () { return D; };
   function exportSvg() {
     if (!exportGuard('SVG')) return;
-    dl('EVSE-CONCEPT-10' + ST.sheet + '.svg', window.EVSE_RENDER.fullSVG(D, ST.sheet, viewOpts()), 'image/svg+xml');
-    msg('已导出 页' + ST.sheet + ' SVG');
+    var v = D.audit && D.audit.verdict;
+    var wm = !v || v.deliverable !== 'YES';
+    var o = viewOpts(); o.watermark = wm;
+    dl('EVSE-CONCEPT-10' + ST.sheet + '.svg', window.EVSE_RENDER.fullSVG(D, ST.sheet, o), 'image/svg+xml');
+    msg('已导出 页' + ST.sheet + ' SVG' + (wm ? '（不满足工程可交付，已加 NOT FOR CONSTRUCTION 水印）' : ''));
   }
   function exportJson() {
     if (!exportGuard('网表 JSON')) return;
@@ -3033,9 +3037,14 @@
     if (!D) return;
     var A = D.audit;
     var blocked = A.blocking && A.blocking.length;
-    $('grade').textContent = blocked ? 'D' : A.grade;
-    $('grade').style.color = blocked || A.total < 65 ? '#D42A2A' : A.total >= 88 ? '#17A34A' : A.total >= 78 ? '#E08600' : '#D42A2A';
-    $('total').textContent = A.total + '/100 · 适用权重 ' + (A.applicableWeight == null ? 100 : A.applicableWeight) + '/' + (A.rubricWeight || 100) + (blocked ? ' · ' + blocked + ' 阻断' : '');
+    /* AUDIT-PRO: 三态标识替代单一 A/PASS——几何自洽 / 网表完整 / 工程可交付。 */
+    var V = A.verdict || { geometry: '?', netlist: '?', deliverable: '?' };
+    var _c = function (s) { return s === 'PASS' ? '#17A34A' : (s === 'FAIL' || s === 'NO') ? '#D42A2A' : '#E08600'; };
+    $('grade').textContent = V.deliverable === 'NO' ? '不可交付' : V.deliverable === 'REVIEW' ? '待复核' : '可交付';
+    $('grade').style.color = _c(V.deliverable);
+    $('total').innerHTML = '几何 <b style="color:' + _c(V.geometry) + '">' + esc(V.geometry) + '</b> · 网表 <b style="color:' + _c(V.netlist) + '">' + esc(V.netlist) + '</b> · 可交付 <b style="color:' + _c(V.deliverable) + '">' + esc(V.deliverable) + '</b>'
+      + (A.total != null ? ' · 评分 ' + A.total + '/100' : '') + (blocked ? ' · ' + blocked + ' 阻断' : '')
+      + (V.reasons && V.reasons.length ? '<div style="font-size:10px;color:#6f7a87;margin-top:3px">原因：' + esc(V.reasons.join('；')) + '</div>' : '');
     $('score').innerHTML = A.score.map(function (x) {
       var r = x.applicable ? x.pct : 0;
       var scoreText = x.applicable ? (x.got + ' / ' + x.weight + '（' + x.pass + '/' + x.total + '）') : 'N/A · 未自动验证';
