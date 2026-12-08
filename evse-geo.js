@@ -2147,6 +2147,64 @@ window.EVSE_GEO = (function () {
         (_pc || _bc) ? '端子压线 ' + _pc + ' 处、穿器件本体 ' + _bc + ' 处（跳线弧不解消；须改道或拆页）' : '0 端子压线、0 穿体',
         (_pc || _bc) ? 'error' : 'pass');
     }
+    /* 阶段1（C16）：异网交叉预算——专业图应靠拆页/总线/网络标号控制交叉，而非堆跳线弧。
+     * 建议阈值：每页 ≤30、单线 ≤5（需与公司制图规范对齐后固化为强制项）。 */
+    (function () {
+      const perSheet = {}, perWire = {};
+      const base = function (x) { return String(x == null ? '' : x).replace(/[ab]$/, ''); };
+      crossingPairs(design).forEach(function (pr) {
+        if (!pr.interior) return;
+        const na = pr.a.w && pr.a.w.net, nb = pr.b.w && pr.b.w.net;
+        if (na && nb && base(na) === base(nb)) return;
+        perSheet[pr.sheet] = (perSheet[pr.sheet] || 0) + 1;
+        if (pr.a.w) perWire[pr.a.w.id] = (perWire[pr.a.w.id] || 0) + 1;
+        if (pr.b.w) perWire[pr.b.w.id] = (perWire[pr.b.w.id] || 0) + 1;
+      });
+      const maxSheet = Object.keys(perSheet).reduce(function (a, k) { return Math.max(a, perSheet[k]); }, 0);
+      const maxWire = Object.keys(perWire).reduce(function (a, k) { return Math.max(a, perWire[k]); }, 0);
+      design.crossingStats = { perSheet: perSheet, maxSheet: maxSheet, maxWire: maxWire };
+      add('C', 'C16', '异网交叉预算（每页 ≤30、单线 ≤5）', maxSheet <= 30 && maxWire <= 5,
+        '最多单页交叉 ' + maxSheet + '、单线最多 ' + maxWire + '；超出应改表示（拆页/总线/网络标号），而非堆跳线弧',
+        (maxSheet <= 30 && maxWire <= 5) ? 'pass' : 'warn');
+    })();
+    /* 阶段1（F05）：打印字高——按 applyISO 声明的图幅比例换算，位号应 ≥2.5mm（GB/T 14691 字号系列，需对照现行版）。 */
+    (function () {
+      const mm = (design.sheets || []).map(function (s) { return s.printTagMM; }).filter(function (x) { return typeof x === 'number' && x > 0; });
+      const minMM = mm.length ? Math.min.apply(null, mm) : 0;
+      design.printMinTagMM = minMM;
+      add('F', 'F05', '打印字高 ≥2.5mm（按声明图幅/比例）', minMM >= 2.5,
+        minMM ? '最小位号字高 ' + minMM + 'mm（1:1 时 2.75mm）' : '未声明图幅比例',
+        minMM >= 2.5 ? 'pass' : 'warn');
+    })();
+    /* 阶段3（F06）：设计电流与额定裕度——按族参数估算，熔断器 1.25×、接触器/断路器 1.0× 校核。
+     * 结果为“假设级”核算，须以厂家数据与实测复核；不通过时为工程级告警。 */
+    if (design.calcSummary) {
+      const cs = design.calcSummary;
+      add('F', 'F06', '设计电流与器件额定裕度（假设级核算）', cs.failed === 0,
+        '校核 ' + cs.checked + ' 项，通过 ' + cs.passed + '，不足 ' + cs.failed +
+        (cs.failed ? '：' + cs.failedRows.slice(0, 6).map(function (r) { return r.tag + '(' + r.rated + 'A<' + r.required + 'A)'; }).join('、') : '') +
+        '；' + (cs.note || ''),
+        cs.failed === 0 ? 'pass' : 'warn');
+    } else {
+      add('F', 'F06', '设计电流与器件额定裕度（假设级核算）', null, '未加载 evse-devicelib，未核算', 'info');
+    }
+    /* 阶段5（E06）：符号标准类别编号覆盖率（IEC 60617 / GB-T 4728，类别级） */
+    if (design.symbolStd) {
+      add('E', 'E06', '符号按 IEC 60617 / GB-T 4728 类别编号覆盖', design.symbolStd.ratio >= 95,
+        design.symbolStd.covered + '/' + design.symbolStd.total + ' 已绑定类别编号（' + design.symbolStd.ratio + '%）；' + design.symbolStd.note,
+        design.symbolStd.ratio >= 95 ? 'pass' : 'warn');
+    } else {
+      add('E', 'E06', '符号按标准类别编号覆盖', null, '未加载 evse-symbollib', 'info');
+    }
+    /* 阶段5（F07）：需求条款 → 器件追溯矩阵 */
+    if (design.traceability) {
+      const tr = design.traceability;
+      add('F', 'F07', '需求条款逐条追溯到器件（' + tr.total + ' 条）', tr.missing.length === 0,
+        tr.covered + '/' + tr.total + ' 条已覆盖' + (tr.missing.length ? '；缺 ' + tr.missing.join('/') : '') + '；' + tr.note,
+        tr.missing.length ? 'warn' : 'pass');
+    } else {
+      add('F', 'F07', '需求追溯矩阵', null, '未加载 evse-traceability', 'info');
+    }
     const juncExamples = crossingAudit.missingJunctions.slice(0, 5).map(function (x) { return Math.round(x.x) + ',' + Math.round(x.y); });
     add('C', 'C04', '真实连接点画实心结点', crossingAudit.missingJunctions.length === 0,
       crossingAudit.missingJunctions.length ? crossingAudit.missingJunctions.length + ' 处连接缺少结点：' + juncExamples.join('、') : design.junctions.length + ' 个结点；检测到的连接点均已标记', crossingAudit.missingJunctions.length ? 'error' : 'pass');
@@ -2454,7 +2512,7 @@ window.EVSE_GEO = (function () {
     const netlistFail = blocking.filter(function (i) { return /^B0[1-5]$/.test(i.id); });
     const geoFail = blocking.filter(function (i) { return /^C/.test(i.id); });
     const unverified = items.filter(function (i) { return i.ok == null; });
-    const warnCritical = items.filter(function (i) { return !i.ok && i.level === 'warn' && /^[ABG]/.test(i.id); });
+    const warnCritical = items.filter(function (i) { return !i.ok && i.level === 'warn' && /^[ABG]|^C16$|^F05$/.test(i.id); });
     const verdict = {
       netlist: netlistFail.length ? 'FAIL' : 'PASS',
       geometry: geoFail.length ? 'FAIL' : 'PASS',
@@ -3223,6 +3281,58 @@ window.EVSE_GEO = (function () {
        * dedicated right column, starting 90 units beyond the diagram frame. */
       s.frame.w = diagramW + (design.params && (design.params.family === 'mwess' || design.params.family === 'starring' || design.params.family === 'grouping') ? MWESS_BOM_W + MWESS_BOM_GAP + MWESS_BOM_PAD : 0);
       s.frame.h = Math.max(s.frame.h, 2000, Math.ceil((b.y1 + dy + SAFE + 164 - s.frame.y) / 20) * 20);
+    });
+    return design;
+  }
+
+  /* ============================================================
+   * 阶段1：固定 ISO 图幅 + 声明打印比例
+   * 1 画布单位 = 0.25 mm（与 DXF 导出一致）。按内容边界选择最小 ISO A 系列图幅；
+   * 若 A0 仍放不下，则按标准比例 1:2 / 1:2.5 / 1:5 / 1:10 缩小出图，并在图框注明。
+   * 图幅尺寸写入 s.frame（覆盖内容），标题栏显示 "A3 1:1 / A0 1:2.5"。
+   * 文字打印尺寸 = 字号(单位) × 0.25 / scale（mm），由 F05 规则校验 ≥2.5mm。
+   * ============================================================ */
+  const ISO_SHEETS = [['A4', 297, 210], ['A3', 420, 297], ['A2', 594, 420], ['A1', 841, 594], ['A0', 1189, 841]];
+  const ISO_SCALES = [1, 2, 2.5, 5, 10];
+  function applyISO(design) {
+    if (!design || !design.sheets) return design;
+    const MARGIN = 80; /* 画布单位：四周留白（≈20mm） */
+    const bigFam = design.params && (design.params.family === 'mwess' || design.params.family === 'starring' || design.params.family === 'grouping');
+    const BOMW = bigFam ? 1290 : 0; /* 明细表右列 */
+    const boxes = design.boxes || [], wires = design.wires || [];
+    design.sheets.forEach(function (s) {
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      const add = function (x, y) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
+      design.devices.forEach(function (d) {
+        if (d.sheet !== s.no || d.x == null) return;
+        const w = Number(d.sym.w) || 0, h = Number(d.sym.h) || 0;
+        add(d.x, d.y); add(d.x + w, d.y + h);
+      });
+      boxes.forEach(function (b) { if (b.sheet === s.no) { add(b.x, b.y); add(b.x + b.w, b.y + b.h); } });
+      wires.forEach(function (w) { if (w.sheet !== s.no) return; (w.pts || []).forEach(function (p) { add(p[0], p[1]); }); });
+      if (!Number.isFinite(x0)) { s.iso = 'A3'; s.scale = 1; return; }
+      const cw = x1 - x0 + MARGIN * 2 + BOMW, ch = y1 - y0 + MARGIN * 2;
+      /* 选图幅：优先 1:1 的最小红幅；1:1 放不下则 A0 逐级缩小比例（1:2/1:2.5/1:5/1:10…），
+       * 保证打印比例合理、字高尽量大。图幅画布尺寸 = mm × 4 × scale。 */
+      let pick = null;
+      for (let si = 0; si < ISO_SHEETS.length && !pick; si++) {
+        const nm = ISO_SHEETS[si][0], wmm = ISO_SHEETS[si][1], hmm = ISO_SHEETS[si][2];
+        if (cw <= wmm * 4 && ch <= hmm * 4) pick = { iso: nm, wmm: wmm, hmm: hmm, scale: 1, fw: wmm * 4, fh: hmm * 4 };
+      }
+      if (!pick) {
+        const wmm = 1189, hmm = 841;
+        const scales = [2, 2.5, 5, 10, 20, 50];
+        for (let ki = 0; ki < scales.length && !pick; ki++) {
+          const sc = scales[ki];
+          if (cw <= wmm * 4 * sc && ch <= hmm * 4 * sc) pick = { iso: 'A0', wmm: wmm, hmm: hmm, scale: sc, fw: wmm * 4 * sc, fh: hmm * 4 * sc };
+        }
+        if (!pick) { const sc = 100; pick = { iso: 'A0', wmm: wmm, hmm: hmm, scale: sc, fw: wmm * 4 * sc, fh: hmm * 4 * sc }; }
+      }
+      s.iso = pick.iso; s.scale = pick.scale; s.sheetMM = [pick.wmm, pick.hmm];
+      /* 图框覆盖内容并取标准图幅（内容可能超过标准可打印区时按内容兜底，避免裁切） */
+      s.frame = { x: 60, y: 60, w: Math.max(pick.fw, Math.ceil((x1 + MARGIN) / 20) * 20), h: Math.max(pick.fh, Math.ceil((y1 + MARGIN) / 20) * 20) };
+      /* 打印字高（mm）：以位号 11 单位计，1 单位=0.25mm，按比例缩小 */
+      s.printTagMM = Math.round(11 * 0.25 / pick.scale * 100) / 100;
     });
     return design;
   }
@@ -4048,7 +4158,7 @@ window.EVSE_GEO = (function () {
       fixC08(d);
       fixClear8(d);
       if (window.EVSE_LABELFIX) window.EVSE_LABELFIX.run(d);
-      snapEnds(d); forceOrtho(d); fitRoutedFrames(d); crossings(d); fixCrossXrefs(d); fixC08(d); repairLabelCross(d); repairBodyCross(d); enforceC13(d); nudgeC14(d); crossings(d); nudgeC14(d); emergencyRoute(d); ripupRoute(d); ripupRoute(d); enforceC13(d); detouch(d); snapEnds(d); forceOrtho(d); if (window.EVSE_LABELFIX) window.EVSE_LABELFIX.run(d); deSpike(d); crossings(d); audit(d);
+      snapEnds(d); forceOrtho(d); fitRoutedFrames(d); crossings(d); fixCrossXrefs(d); fixC08(d); repairLabelCross(d); repairBodyCross(d); enforceC13(d); nudgeC14(d); crossings(d); nudgeC14(d); emergencyRoute(d); ripupRoute(d); ripupRoute(d); enforceC13(d); detouch(d); snapEnds(d); forceOrtho(d); if (window.EVSE_LABELFIX) window.EVSE_LABELFIX.run(d); deSpike(d); crossings(d); if (window.EVSE_DEVICELIB) window.EVSE_DEVICELIB.apply(d); if (window.EVSE_SYMBOLLIB) window.EVSE_SYMBOLLIB.apply(d); if (window.EVSE_TRACEABILITY) d.traceability = window.EVSE_TRACEABILITY.matrix(d); applyISO(d); audit(d);
       report('正在完成禁布区、重叠与 ERC/DRC 审计');
       if (window.EVSE_GEO) window.EVSE_GEO.lastDesign = d;
       return d;
@@ -4098,7 +4208,7 @@ window.EVSE_GEO = (function () {
     detouch(d); snapEnds(d); forceOrtho(d);
     if (window.EVSE_LABELFIX) window.EVSE_LABELFIX.run(d);
     report('正在完成禁布区、重叠与 ERC/DRC 审计');
-    crossings(d); audit(d);
+    crossings(d); if (window.EVSE_DEVICELIB) window.EVSE_DEVICELIB.apply(d); if (window.EVSE_SYMBOLLIB) window.EVSE_SYMBOLLIB.apply(d); if (window.EVSE_TRACEABILITY) d.traceability = window.EVSE_TRACEABILITY.matrix(d); applyISO(d); audit(d);
     if (window.EVSE_GEO) window.EVSE_GEO.lastDesign = d; /* V5-EX1: 导出模块取当前方案 */
     return d;
   }

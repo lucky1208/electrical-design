@@ -272,13 +272,14 @@ window.EVSE_RENDER = (function () {
       s += '<text x="' + (F.x + 7) + '" y="' + (y - 92) + '" text-anchor="middle" style="' + TS.dim + '">' + String.fromCharCode(64 + i) + '</text>';
     }
     /* 标题栏 */
-    const TW = 560, TH = 150, tx = F.x + F.w - 14 - TW, ty = F.y + F.h - 14 - TH;
+    const TW = 560, TH = 175, tx = F.x + F.w - 14 - TW, ty = F.y + F.h - 14 - TH;
     s += '<rect x="' + tx + '" y="' + ty + '" width="' + TW + '" height="' + TH + '" fill="#fff" stroke="#101418" stroke-width="1.6"/>';
     const tb = (design.params && design.params.tb) || {}; /* V13: 自定义标题栏（新建图纸对话框写入）；无则保持生成方案原样 */
     const rowsT = [
       ['项目', design.params.name, '图号', tb.dwgNo || ('EVSE-CONCEPT-10' + no)],
       ['图名', sh.title.split('·')[0].trim(), '页次', no + ' / ' + design.sheets.length],
-      ['标准', tb.std || (design.params.std === 'gb' ? 'GB/T 20234.3 · GB/T 27930' : 'IEC 62196-3 · DIN 70121'), '版本', tb.ver || 'P01'],
+      ['标准', tb.std || (design.params.std === 'gb' ? 'GB/T 20234.3 · GB/T 27930' : 'IEC 62196-3 · DIN 70121'), '图幅', (sh.iso || 'A3') + ' 1:' + (sh.scale || 1)],
+      ['版本', tb.ver || 'P01', '打印字高', (sh.printTagMM == null ? '—' : sh.printTagMM + 'mm')],
       ['编制', tb.author || 'AUTO_GENERATED', '校核', tb.checker || 'UNASSIGNED'],
       ['批准', tb.approver || 'UNASSIGNED', '状态', tb.status || 'CONCEPT_DRAFT']
     ];

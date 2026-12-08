@@ -8,6 +8,9 @@ importScripts(
   'evse-vendor-kb.js',
   'evse-source.js',
   'evse-geo.js',
+  'evse-devicelib.js',
+  'evse-symbollib.js',
+  'evse-traceability.js',
   'evse-geocheck.js',
   'evse-labelfix.js'
 );

@@ -28,7 +28,7 @@ let loaded = false;
 function loadModules() {
   if (loaded) return;
   global.window = global;
-  ['evse-core.js', 'evse-mwess-core.js', 'evse-starring-core.js', 'evse-grouping-core.js', 'evse-vendor-kb.js', 'evse-source.js', 'evse-geo.js', 'evse-geocheck.js', 'evse-labelfix.js'].forEach(function (f) {
+  ['evse-core.js', 'evse-mwess-core.js', 'evse-starring-core.js', 'evse-grouping-core.js', 'evse-vendor-kb.js', 'evse-source.js', 'evse-geo.js', 'evse-devicelib.js', 'evse-symbollib.js', 'evse-traceability.js', 'evse-geocheck.js', 'evse-labelfix.js'].forEach(function (f) {
     require(path.join(ROOT, f));
   });
   loaded = true;

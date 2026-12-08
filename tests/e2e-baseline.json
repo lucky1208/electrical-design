@@ -1,6 +1,6 @@
 {
   "schema": "evse-e2e-baseline/v1",
-  "generatedAt": "2026-12-07T13:12:54.545Z",
+  "generatedAt": "2026-12-08T13:15:55.340Z",
   "note": "违规计数只允许下降。修复后运行 node scripts/audit-snapshot.js --update-baseline。",
   "scenarios": {
     "evse": {
@@ -33,6 +33,10 @@
       "violations": {
         "C03": 2,
         "C15": 1,
+        "C16": 1,
+        "F05": 1,
+        "F06": 1,
+        "E06": 153,
         "C05": 3,
         "C14": 1,
         "C08": 34,
@@ -59,6 +63,11 @@
         "B02": 27,
         "C03": 6,
         "C15": 1,
+        "C16": 1,
+        "F05": 1,
+        "F06": 1,
+        "E06": 815,
+        "F07": 7,
         "C08": 4
       }
     },
@@ -75,7 +84,10 @@
       "status": "PASS",
       "blocking": [],
       "violations": {
-        "B03": 1
+        "B03": 1,
+        "C16": 1,
+        "F05": 1,
+        "F06": 1
       }
     },
     "grouping": {
@@ -91,7 +103,10 @@
       "status": "PASS",
       "blocking": [],
       "violations": {
-        "B03": 1
+        "B03": 1,
+        "C16": 1,
+        "F05": 1,
+        "F06": 1
       }
     }
   }

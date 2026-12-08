@@ -311,6 +311,11 @@
       <button class="btn" id="bDxf" title="导出当前页 DXF 2000（毫米单位，含符号基元/文字/图层）">DXF</button>
       <button class="btn" id="bCsvNet" title="导出网表 CSV">CSV网表</button>
       <button class="btn" id="bCsvBom" title="导出 BOM CSV">CSV-BOM</button>
+      <button class="btn" id="bCsvWire" title="导出接线表 CSV（线号→起止端子→线型/长度）">接线表</button>
+      <button class="btn" id="bCsvCable" title="导出电缆清册 CSV">电缆清册</button>
+      <button class="btn" id="bCsvTerm" title="导出端子排 CSV（逐器件引脚→网络→对端）">端子排</button>
+      <button class="btn" id="bCsvIo" title="导出 I/O 清单 CSV">I/O</button>
+      <button class="btn" id="bDelivStatus" title="导出交付状态（三态判定/追溯/计算/签署位）">交付状态</button>
       <button class="btn" id="bPdf" title="打印为 PDF（另存）">打印PDF</button>
       <div class="rsep"></div>
       <button class="btn" id="bShare" title="把当前方案参数压进链接并复制">分享方案链接</button>
@@ -621,12 +626,16 @@
 <script src="evse-source.js"></script>
 <script src="evse-calc.js"></script>
 <script src="evse-geo.js"></script>
+<script src="evse-devicelib.js"></script>
+<script src="evse-symbollib.js"></script>
+<script src="evse-traceability.js"></script>
 <script src="evse-geocheck.js"></script>
 <script src="evse-labelfix.js"></script>
 <script src="evse-render.js"></script>
 <script src="evse-sim.js"></script>
 <script src="evse-manual-kb.js"></script>
   <script src="evse-bom.js"></script>
+<script src="evse-deliverables.js"></script>
 <script src="evse-ai.js"></script>
 <script src="evse-export.js"></script>
 <div id="scopedw" style="display:none;position:fixed;right:10px;top:64px;width:420px;background:#12161c;border:1px solid #2b333d;border-radius:8px;padding:10px;z-index:60;box-shadow:0 10px 34px rgba(0,0,0,.55)">
@@ -3368,6 +3377,29 @@ if (docHref) {
     $('bDxf').onclick = function () { var ex = window.EVSE_EXPORT; if (ex) ex.exportDXFNow(); };
     $('bCsvNet').onclick = function () { var ex = window.EVSE_EXPORT; if (ex) ex.exportCSVNow(); };
     $('bCsvBom').onclick = function () { var ex = window.EVSE_EXPORT; if (ex) ex.exportBOMCSVNow(); };
+    /* 阶段4：交付物导出（接线表/电缆清册/端子排/I-O），与原理图同源 */
+    (function () {
+      var DEL = window.EVSE_DELIVERABLES;
+      if (!DEL) return;
+      var run = function (label, fn, file) {
+        if (!exportGuard(label)) return;
+        var d = D; if (!d) { msg('请先生成或打开图纸'); return; }
+        dl(file, DEL.toCSV(fn(d)), 'text/csv;charset=utf-8');
+        msg('已导出 ' + label + '（共 ' + fn(d).length + ' 行）');
+      };
+      if ($('bCsvWire')) $('bCsvWire').onclick = function () { run('接线表', function (d) { return DEL.connectionTable(d); }, 'EVSE-接线表.csv'); };
+      if ($('bCsvCable')) $('bCsvCable').onclick = function () { run('电缆清册', function (d) { return DEL.cableSchedule(d); }, 'EVSE-电缆清册.csv'); };
+      if ($('bCsvTerm')) $('bCsvTerm').onclick = function () { run('端子排', function (d) { return DEL.terminalDiagram(d); }, 'EVSE-端子排.csv'); };
+      if ($('bCsvIo')) $('bCsvIo').onclick = function () { run('I/O 清单', function (d) { return DEL.ioList(d); }, 'EVSE-IO清单.csv'); };
+      if ($('bDelivStatus')) $('bDelivStatus').onclick = function () {
+        if (!exportGuard('交付状态')) return;
+        var d = D; if (!d) { msg('请先生成或打开图纸'); return; }
+        var s = DEL.signOff(d);
+        var rows = Object.keys(s).map(function (k) { return { field: k, value: typeof s[k] === 'object' ? JSON.stringify(s[k]) : s[k] }; });
+        dl('EVSE-交付状态.csv', DEL.toCSV(rows), 'text/csv;charset=utf-8');
+        msg('已导出交付状态：可交付=' + s.deliverable + '，须专业签署');
+      };
+    })();
     $('bPdf').onclick = function () { var ex = window.EVSE_EXPORT; if (ex) ex.printPDF(); };
     $('bAi').onclick = openAi;
     $('bNl').onclick = nlParse;
