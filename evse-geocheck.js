@@ -67,6 +67,7 @@ window.EVSE_GEOMCHECK = (function () {
     const list = [];
     design.devices.forEach(function (dv) {
       if (dv.x == null || dv.xref) return;
+      if (dv.sym && dv.sym.isBus) return; /* 母排是线状图形，可带跨越通过，不作为实体框 */
       const w = Number(dv.sym.w) || 0, h = Number(dv.sym.h) || 0;
       if (w <= 0 || h <= 0) return; /* 细长符号（熔断器/电阻）未覆盖，与报告口径一致 */
       list.push({ id: dv.id, sheet: dv.sheet, x: dv.x - 8, y: dv.y - 8, w: w + 16, h: h + 16 });
@@ -152,7 +153,7 @@ window.EVSE_GEOMCHECK = (function () {
     /* 3) 未布线网络 */
     const routed = {};
     (design.wires || []).forEach(function (w) { routed[w.net] = 1; });
-    design.nets.forEach(function (n) { if (!routed[n.id]) out.unrouted.push({ id: n.id, name: n.name }); });
+    design.nets.forEach(function (n) { if (!routed[n.id] && !n.byLabel) out.unrouted.push({ id: n.id, name: n.name }); });
 
     /* 4) 图幅 */
     (design.sheets || []).forEach(function (s) {

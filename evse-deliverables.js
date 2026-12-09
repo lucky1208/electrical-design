@@ -59,6 +59,7 @@ window.EVSE_DELIVERABLES = (function () {
         to: fmtPin(B, n.b.p),
         lengthMM: w ? wireLenMM(w) : 0,
         routed: !!w,
+        representation: n.byLabel ? '网络标号' : '导线',
         color: info.color,
         crossSection: info.sec,
         cableType: info.type

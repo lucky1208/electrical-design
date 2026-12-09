@@ -63,3 +63,18 @@ test('geocheck 检出未布线网络', function () {
   const r = window.EVSE_GEOMCHECK.check(design);
   assert.equal(r.summary.unrouted, 1);
 });
+
+test('geocheck 将网络标号表示的连接视为已连接（不算未布线）', function () {
+  const A = mkDev('A', 0, 0, [pin('1', 20, 0)]);
+  const B = mkDev('B', 200, 100, [pin('2', 200, 100)]);
+  const design = {
+    devices: [A, B],
+    nets: [{ id: 'N1', a: { d: 'A', p: '1' }, b: { d: 'B', p: '2' }, byLabel: true }],
+    wires: [],
+    sheets: [{ no: 1, id: 'S1', frame: { x: 0, y: 0, w: 800, h: 600 } }],
+    map: {}, hops: [], junctions: []
+  };
+  design.devices.forEach(function (d) { design.map[d.id] = d; });
+  const r = window.EVSE_GEOMCHECK.check(design);
+  assert.equal(r.summary.unrouted, 0);
+});

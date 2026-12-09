@@ -27,7 +27,7 @@ Object.keys(e2e.SCENARIOS).forEach(function (key) {
     run.design.wires.forEach(function (w) { byNet[w.net] = (byNet[w.net] || 0) + 1; });
     run.design.nets.forEach(function (n) {
       const routed = byNet[n.id] || 0;
-      assert.ok(routed > 0 || n.err, key + ': network ' + n.id + ' is silently unrouted');
+      assert.ok(routed > 0 || n.err || n.byLabel, key + ': network ' + n.id + ' is silently unrouted');
       assert.ok(!(routed > 0 && n.err), key + ': network ' + n.id + ' has both wire and error');
     });
 

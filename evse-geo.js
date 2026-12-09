@@ -1980,14 +1980,15 @@ window.EVSE_GEO = (function () {
     });
     const routedByNet = {};
     (design.wires || []).forEach(function (w) { routedByNet[w.net] = (routedByNet[w.net] || 0) + 1; });
-    const missingRoute = design.nets.filter(function (n) { return !routedByNet[n.id]; });
-    const routeFailed = design.nets.filter(function (n) { return n.err === 'ROUTE_NO_CLEAR_PATH'; });
+    const missingRoute = design.nets.filter(function (n) { return !routedByNet[n.id] && !n.byLabel; });
+    const routeFailed = design.nets.filter(function (n) { return n.err === 'ROUTE_NO_CLEAR_PATH' && !n.byLabel; });
     const otherNetErrors = design.nets.filter(function (n) { return n.err && n.err !== 'ROUTE_NO_CLEAR_PATH'; });
     /* AUDIT-FIX(F08): routeFailed 也须阻断——reroute/snapEnds 失败会留下 err+wire 并存，
      * 旧判据只查"无走线"，err+wire 静默通过 B02。 */
     const b02ok = badPin.length === 0 && missingRoute.length === 0 && otherNetErrors.length === 0 && routeFailed.length === 0;
-    add('B', 'B02', '每条网络均绑定真实端子并完成走线', b02ok,
-      b02ok ? design.nets.length + ' 条网络全部 pin→pin 且有唯一走线'
+    const _byLabelN = design.nets.filter(function (n) { return n.byLabel; }).length;
+    add('B', 'B02', '每条网络均绑定真实端子并完成走线（或网络标号）', b02ok,
+      b02ok ? design.nets.length + ' 条网络全部 pin→pin（' + (design.nets.length - _byLabelN) + ' 条导线 + ' + _byLabelN + ' 条网络标号）'
         : '端子无法解析 ' + badPin.length + ' 条；无合法路径 ' + routeFailed.length + ' 条；未生成走线 ' + missingRoute.length + ' 条；其他网络错误 ' + otherNetErrors.length + ' 条');
     const shared = {};
     design.nets.forEach(function (n) { if (n.cls === 'CTL' || n.cls === 'COMM' || n.cls === 'SAF') { const k = n.a.d + '/' + n.a.p; shared[k] = (shared[k] || 0) + 1; } });
@@ -3337,6 +3338,45 @@ window.EVSE_GEO = (function () {
     return design;
   }
 
+  /* ============================================================
+   * 阶段1：网络标号（net label）替代点对点长线
+   * 控制/通信/辅助/安全类网络（CTL/COMM/AUX/SAF）在同页内若走线过长或未布线，
+   * 改用“网络标号”表示：在两端引脚处标注信号名，不画长线。这是专业图控制回路的
+   * 标准表达（EPLAN 网络标号），可显著减少交叉、释放通道给功率回路。
+   * 仅同页网络转换；跨页网络仍由 xref 跨页符表示。
+   * ============================================================ */
+  const LABEL_CLASSES = /^(CTL|COMM|AUX|SAF|PE)$/;
+  function netLenOf(w) {
+    let L = 0; const pts = (w && w.pts) || [];
+    for (let i = 0; i < pts.length - 1; i++) L += Math.abs(pts[i + 1][0] - pts[i][0]) + Math.abs(pts[i + 1][1] - pts[i][1]);
+    return L;
+  }
+  function applyNetLabels(design, opt) {
+    const M = design.map || {};
+    const THRESH = (opt && opt.threshold) || 260;
+    const conv = [];
+    design.nets.forEach(function (n) {
+      if (!LABEL_CLASSES.test(n.cls || '')) return;
+      if (n.xpair) return; /* 跨页网络两半由 xref 表示 */
+      const A = M[n.a.d], B = M[n.b.d];
+      if (!A || !B || A.sheet !== B.sheet) return; /* 仅同页 */
+      const ws = (design.wires || []).filter(function (w) { return w.net === n.id; });
+      const L = ws.reduce(function (a, w) { return a + netLenOf(w); }, 0);
+      if (n.err || !ws.length || L > THRESH) conv.push(n);
+    });
+    if (!conv.length) return 0;
+    const ids = {};
+    conv.forEach(function (n) { ids[n.id] = 1; n.byLabel = true; n.err = null; });
+    const removedWire = {};
+    (design.wires || []).forEach(function (w) { if (ids[w.net]) removedWire[w.id] = 1; });
+    design.wires = (design.wires || []).filter(function (w) { return !ids[w.net]; });
+    design.hops = (design.hops || []).filter(function (h) { return !removedWire[h.w]; });
+    design.netLabels = (design.netLabels || []).concat(conv.map(function (n) {
+      return { net: n.id, name: n.name || n.id, cls: n.cls, a: n.a, b: n.b };
+    }));
+    return conv.length;
+  }
+
   function bodyViolationCount(design) {
     const devs = design.devices.filter(function (d) { return d.x != null && !d.sym.isBus && !d.sym.isXref && !d.pwr; }).map(deviceKeepout);
     let n = 0;
@@ -4158,7 +4198,7 @@ window.EVSE_GEO = (function () {
       fixC08(d);
       fixClear8(d);
       if (window.EVSE_LABELFIX) window.EVSE_LABELFIX.run(d);
-      snapEnds(d); forceOrtho(d); fitRoutedFrames(d); crossings(d); fixCrossXrefs(d); fixC08(d); repairLabelCross(d); repairBodyCross(d); enforceC13(d); nudgeC14(d); crossings(d); nudgeC14(d); emergencyRoute(d); ripupRoute(d); ripupRoute(d); enforceC13(d); detouch(d); snapEnds(d); forceOrtho(d); if (window.EVSE_LABELFIX) window.EVSE_LABELFIX.run(d); deSpike(d); crossings(d); if (window.EVSE_DEVICELIB) window.EVSE_DEVICELIB.apply(d); if (window.EVSE_SYMBOLLIB) window.EVSE_SYMBOLLIB.apply(d); if (window.EVSE_TRACEABILITY) d.traceability = window.EVSE_TRACEABILITY.matrix(d); applyISO(d); audit(d);
+      snapEnds(d); forceOrtho(d); fitRoutedFrames(d); crossings(d); fixCrossXrefs(d); fixC08(d); repairLabelCross(d); repairBodyCross(d); enforceC13(d); nudgeC14(d); crossings(d); nudgeC14(d); emergencyRoute(d); ripupRoute(d); ripupRoute(d); enforceC13(d); detouch(d); snapEnds(d); forceOrtho(d); if (window.EVSE_LABELFIX) window.EVSE_LABELFIX.run(d); deSpike(d); crossings(d); if (window.EVSE_DEVICELIB) window.EVSE_DEVICELIB.apply(d); if (window.EVSE_SYMBOLLIB) window.EVSE_SYMBOLLIB.apply(d); if (window.EVSE_TRACEABILITY) d.traceability = window.EVSE_TRACEABILITY.matrix(d); applyNetLabels(d); applyISO(d); audit(d);
       report('正在完成禁布区、重叠与 ERC/DRC 审计');
       if (window.EVSE_GEO) window.EVSE_GEO.lastDesign = d;
       return d;
@@ -4208,7 +4248,7 @@ window.EVSE_GEO = (function () {
     detouch(d); snapEnds(d); forceOrtho(d);
     if (window.EVSE_LABELFIX) window.EVSE_LABELFIX.run(d);
     report('正在完成禁布区、重叠与 ERC/DRC 审计');
-    crossings(d); if (window.EVSE_DEVICELIB) window.EVSE_DEVICELIB.apply(d); if (window.EVSE_SYMBOLLIB) window.EVSE_SYMBOLLIB.apply(d); if (window.EVSE_TRACEABILITY) d.traceability = window.EVSE_TRACEABILITY.matrix(d); applyISO(d); audit(d);
+    crossings(d); if (window.EVSE_DEVICELIB) window.EVSE_DEVICELIB.apply(d); if (window.EVSE_SYMBOLLIB) window.EVSE_SYMBOLLIB.apply(d); if (window.EVSE_TRACEABILITY) d.traceability = window.EVSE_TRACEABILITY.matrix(d); applyNetLabels(d); applyISO(d); audit(d);
     if (window.EVSE_GEO) window.EVSE_GEO.lastDesign = d; /* V5-EX1: 导出模块取当前方案 */
     return d;
   }

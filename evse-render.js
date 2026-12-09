@@ -199,7 +199,7 @@ window.EVSE_RENDER = (function () {
       design.wires.forEach(function (w) { _routed[w.net] = 1; });
       const _dm = {}; design.devices.forEach(function (d) { _dm[d.id] = d; });
       design.nets.forEach(function (n) {
-        if (_routed[n.id]) return;
+        if (_routed[n.id] || n.byLabel) return;
         const da = _dm[n.a.d], db = _dm[n.b.d];
         if (!da || !db || da.x == null) return;
         if (da.sheet !== no) return;
@@ -209,6 +209,26 @@ window.EVSE_RENDER = (function () {
         const bx = B ? B.x : A.x + 34, by = B ? B.y : A.y;
         s += '<line x1="' + n2(A.x) + '" y1="' + n2(A.y) + '" x2="' + n2(bx) + '" y2="' + n2(by) + '" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="6 4"/>';
         s += '<text x="' + n2((A.x + bx) / 2) + '" y="' + n2((A.y + by) / 2 - 3) + '" font-size="7" fill="#dc2626" text-anchor="middle">未布线 ' + esc(n.id) + '</text>';
+      });
+    }
+    /* 阶段1：网络标号——控制/通信/辅助/安全类网络以信号名标注引脚端点，不画长线（专业控制回路表达） */
+    if (o.netLabels !== false && (design.nets || []).some(function (n) { return n.byLabel; })) {
+      const _dm = {}; design.devices.forEach(function (d) { _dm[d.id] = d; });
+      design.nets.forEach(function (n) {
+        if (!n.byLabel) return;
+        const da = _dm[n.a.d]; if (!da || da.sheet !== no) return;
+        const label = '=' + String(n.name || n.id).replace(/^N0*/, '');
+        const col = (C[n.cls] || C.CTL).color;
+        [[n.a, _dm[n.a.d]], [n.b, _dm[n.b.d]]].forEach(function (pair) {
+          const ep = pair[0], dv = pair[1];
+          if (!dv || dv.x == null) return;
+          const q = (dv.sym.pins || []).filter(function (x) { return String(x.n) === String(ep.p); })[0] || null;
+          const A = window.EVSE_GEO.pinAbs(_dm, ep); if (!A) return;
+          const dir = q ? q.d : 'E';
+          const off = ({ N: [0, -12], S: [0, 15], W: [-10, 3], E: [10, 3] })[dir] || [10, 3];
+          const anchor = dir === 'W' ? 'end' : 'start';
+          s += '<text class="netlbl" x="' + n2(A.x + off[0]) + '" y="' + n2(A.y + off[1]) + '" font-size="6" fill="' + col + '" text-anchor="' + anchor + '" opacity="0.9">' + esc(label) + '</text>';
+        });
       });
     }
     (design.junctions || []).forEach(function (j, i) {

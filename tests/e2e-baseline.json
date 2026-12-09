@@ -1,6 +1,6 @@
 {
   "schema": "evse-e2e-baseline/v1",
-  "generatedAt": "2026-12-08T13:15:55.340Z",
+  "generatedAt": "2026-12-08T14:03:40.613Z",
   "note": "违规计数只允许下降。修复后运行 node scripts/audit-snapshot.js --update-baseline。",
   "scenarios": {
     "evse": {
@@ -20,7 +20,7 @@
       },
       "devices": 229,
       "nets": 323,
-      "wires": 323,
+      "wires": 289,
       "unrouted": 0,
       "grade": "D",
       "status": "BLOCKED",
@@ -37,9 +37,9 @@
         "F05": 1,
         "F06": 1,
         "E06": 153,
-        "C05": 3,
+        "C05": 2,
         "C14": 1,
-        "C08": 34,
+        "C08": 15,
         "G08": 1
       }
     },
@@ -50,8 +50,8 @@
       },
       "devices": 860,
       "nets": 1270,
-      "wires": 1243,
-      "unrouted": 27,
+      "wires": 996,
+      "unrouted": 16,
       "grade": "D",
       "status": "BLOCKED",
       "blocking": [
@@ -60,15 +60,14 @@
         "C15"
       ],
       "violations": {
-        "B02": 27,
-        "C03": 6,
+        "B02": 16,
+        "C03": 1,
         "C15": 1,
         "C16": 1,
         "F05": 1,
         "F06": 1,
         "E06": 815,
-        "F07": 7,
-        "C08": 4
+        "F07": 7
       }
     },
     "starring": {
@@ -78,7 +77,7 @@
       },
       "devices": 454,
       "nets": 586,
-      "wires": 586,
+      "wires": 529,
       "unrouted": 0,
       "grade": "A",
       "status": "PASS",
@@ -97,7 +96,7 @@
       },
       "devices": 412,
       "nets": 521,
-      "wires": 521,
+      "wires": 466,
       "unrouted": 0,
       "grade": "A",
       "status": "PASS",
