@@ -3330,10 +3330,12 @@ window.EVSE_GEO = (function () {
         if (!pick) { const sc = 100; pick = { iso: 'A0', wmm: wmm, hmm: hmm, scale: sc, fw: wmm * 4 * sc, fh: hmm * 4 * sc }; }
       }
       s.iso = pick.iso; s.scale = pick.scale; s.sheetMM = [pick.wmm, pick.hmm];
+      /* 文字随比例放大：打印后字高恒 11×0.25=2.75mm（≥2.5mm，比例与打印一致） */
+      s.textScale = pick.scale;
       /* 图框覆盖内容并取标准图幅（内容可能超过标准可打印区时按内容兜底，避免裁切） */
       s.frame = { x: 60, y: 60, w: Math.max(pick.fw, Math.ceil((x1 + MARGIN) / 20) * 20), h: Math.max(pick.fh, Math.ceil((y1 + MARGIN) / 20) * 20) };
-      /* 打印字高（mm）：以位号 11 单位计，1 单位=0.25mm，按比例缩小 */
-      s.printTagMM = Math.round(11 * 0.25 / pick.scale * 100) / 100;
+      /* 打印字高（mm）：文字已按 textScale 放大，故恒为 11×0.25=2.75mm */
+      s.printTagMM = Math.round(11 * 0.25 * (s.textScale || 1) / pick.scale * 100) / 100;
     });
     return design;
   }

@@ -430,12 +430,26 @@ window.EVSE_RENDER = (function () {
     /* V10: 已接线 pin 集合 → devSVG 不画外伸腿（线即引线，消除双线重合） */
     const cp = {};
     (design.wires || []).forEach(function (w) { if (w.a) cp[w.a.dev + ':' + w.a.pin] = 1; if (w.b) cp[w.b.dev + ':' + w.b.pin] = 1; });
-    opts.connPins = cp;
+    const connPins = cp;
+    opts.connPins = connPins;
+    let ws = wiresSVG(design, no, opts);
+    let ds = design.devices.filter(function (d) { return d.sheet === no && d.x != null; }).map(function (d) { return devSVG(d, opts); }).join('');
+    /* 阶段1：图面文字（位号/引脚名/网络标号/线号）随图幅比例放大，打印后字高恒为 2.75mm；
+     * 标题栏/图框保持固定画布尺寸（避免固定行高溢出），作为已知限制记录。 */
+    const ts = Number(sh.textScale) || 1;
+    if (ts !== 1) {
+      const scaleFonts = function (svg) {
+        const r2 = function (n) { return Math.round(Number(n) * ts * 100) / 100; };
+        return svg.replace(/font-size:([\d.]+)px/g, function (m, n) { return 'font-size:' + r2(n) + 'px'; })
+                  .replace(/font-size="([\d.]+)"/g, function (m, n) { return 'font-size="' + r2(n) + '"'; });
+      };
+      ws = scaleFonts(ws); ds = scaleFonts(ds);
+    }
     return {
       w: F.w + 120, h: F.h + 120,
       svg: '<g id="lay-frame">' + frameSVG(design, no, opts) + '</g>'
-        + '<g id="lay-wires">' + wiresSVG(design, no, opts) + '</g>'
-        + '<g id="lay-devs">' + design.devices.filter(function (d) { return d.sheet === no && d.x != null; }).map(function (d) { return devSVG(d, opts); }).join('') + '</g>'
+        + '<g id="lay-wires">' + ws + '</g>'
+        + '<g id="lay-devs">' + ds + '</g>'
         + '<g id="lay-sel"></g>'
     };
   }
