@@ -291,9 +291,10 @@ window.EVSE_RENDER = (function () {
       s += '<line x1="' + F.x + '" y1="' + y + '" x2="' + (F.x + 14) + '" y2="' + y + '" stroke="#101418" stroke-width="0.8"/>';
       s += '<text x="' + (F.x + 7) + '" y="' + (y - 92) + '" text-anchor="middle" style="' + TS.dim + '">' + String.fromCharCode(64 + i) + '</text>';
     }
-    /* 标题栏 */
-    const TW = 560, TH = 175, tx = F.x + F.w - 14 - TW, ty = F.y + F.h - 14 - TH;
-    s += '<rect x="' + tx + '" y="' + ty + '" width="' + TW + '" height="' + TH + '" fill="#fff" stroke="#101418" stroke-width="1.6"/>';
+    /* 标题栏（按打印比例缩放，使打印后标题物理尺寸与字高恒定） */
+    const ts = Number(sh.textScale) || 1;
+    const TW = 560 * ts, TH = 175 * ts, tx = F.x + F.w - 14 - TW, ty = F.y + F.h - 14 - TH;
+    s += '<rect x="' + tx + '" y="' + ty + '" width="' + TW + '" height="' + TH + '" fill="#fff" stroke="#101418" stroke-width="' + (1.6 * ts) + '"/>';
     const tb = (design.params && design.params.tb) || {}; /* V13: 自定义标题栏（新建图纸对话框写入）；无则保持生成方案原样 */
     const rowsT = [
       ['项目', design.params.name, '图号', tb.dwgNo || ('EVSE-CONCEPT-10' + no)],
@@ -303,15 +304,17 @@ window.EVSE_RENDER = (function () {
       ['编制', tb.author || 'AUTO_GENERATED', '校核', tb.checker || 'UNASSIGNED'],
       ['批准', tb.approver || 'UNASSIGNED', '状态', tb.status || 'CONCEPT_DRAFT']
     ];
+    const td = 'font-size:' + (7.5 * ts) + 'px;fill:#5b6472';
+    const tt = 'font-size:' + (10 * ts) + 'px;font-weight:600;fill:#101418';
     rowsT.forEach(function (r, i) {
-      const y = ty + 26 + i * 25;
-      s += '<line x1="' + tx + '" y1="' + (y - 18) + '" x2="' + (tx + TW) + '" y2="' + (y - 18) + '" stroke="#101418" stroke-width="0.6"/>';
-      s += '<text x="' + (tx + 8) + '" y="' + y + '" style="' + TS.dim + '">' + esc(r[0]) + '</text>';
-      s += '<text x="' + (tx + 62) + '" y="' + y + '" style="' + TS.title + '">' + esc(r[1]) + '</text>';
-      s += '<text x="' + (tx + 330) + '" y="' + y + '" style="' + TS.dim + '">' + esc(r[2]) + '</text>';
-      s += '<text x="' + (tx + 386) + '" y="' + y + '" style="' + TS.title + '">' + esc(r[3]) + '</text>';
+      const y = ty + (26 + i * 25) * ts;
+      s += '<line x1="' + tx + '" y1="' + (y - 18 * ts) + '" x2="' + (tx + TW) + '" y2="' + (y - 18 * ts) + '" stroke="#101418" stroke-width="' + (0.6 * ts) + '"/>';
+      s += '<text x="' + (tx + 8 * ts) + '" y="' + y + '" style="' + td + '">' + esc(r[0]) + '</text>';
+      s += '<text x="' + (tx + 62 * ts) + '" y="' + y + '" style="' + tt + '">' + esc(r[1]) + '</text>';
+      s += '<text x="' + (tx + 330 * ts) + '" y="' + y + '" style="' + td + '">' + esc(r[2]) + '</text>';
+      s += '<text x="' + (tx + 386 * ts) + '" y="' + y + '" style="' + tt + '">' + esc(r[3]) + '</text>';
     });
-    s += '<text x="' + (tx + 8) + '" y="' + (ty + TH - 6) + '" style="font-size:7px;fill:#94a3b8">方案级概念草图，须经电气专业复核；不构成生产/施工图或合规证明。</text>';
+    s += '<text x="' + (tx + 8 * ts) + '" y="' + (ty + TH - 6 * ts) + '" style="font-size:' + (7 * ts) + 'px;fill:#94a3b8">方案级概念草图，须经电气专业复核；不构成生产/施工图或合规证明。</text>';
     /* 图例 */
     const lx = F.x + 30, ly = ty - 30;
     const keys = ['AC', 'DC', 'ESS', 'AUX', 'CTL', 'COMM', 'SAF', 'PE'];
