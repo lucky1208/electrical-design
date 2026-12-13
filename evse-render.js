@@ -76,13 +76,12 @@ window.EVSE_RENDER = (function () {
     return '<g' + (rot ? ' transform="rotate(' + num(rot) + ' ' + tx + ' ' + ty + ')"' : '') + '>' + hit + t + '</g>';
   }
 
-  function devSVG(dv, opts) {
-    const o = opts || {};
+  function devSVG(dv, opts) {    const o = opts || {};
     let s = '<g class="dev" data-k="dev" data-id="' + esc(dv.id) + '" transform="translate(' + n2(num(dv.x)) + ',' + n2(num(dv.y)) + ')">';
     if (dv.rot) s += '<g transform="rotate(' + num(dv.rot) + ',' + n2(num(dv.sym.w) / 2) + ',' + n2(num(dv.sym.h) / 2) + ')">';
     s += '<rect class="devhit" x="-14" y="-14" width="' + (num(dv.sym.w) + 28) + '" height="' + (num(dv.sym.h) + 28) + '" fill="transparent"/>';
     if (!dv.sym.isBus && !dv.sym.isXref && !dv.pwr) s += '<rect x="-8" y="-8" width="' + (num(dv.sym.w) + 16) + '" height="' + (num(dv.sym.h) + 16) + '" fill="none" stroke="#1e5cc8" stroke-width="0.7" stroke-dasharray="4 3" opacity="0.4"/>'; /* V7-PIN3: 蓝色禁布框常显 = 走线/挪动禁入区 */
-    dv.sym.draw.forEach(function (pr) { s += primSVG(pr); });
+    dv.sym.draw.forEach(function (pr) { if (pr[7] === 'desc' && !o.devName) return; s += primSVG(pr); });
     dv.sym.pins.forEach(function (p) {
       const v = OFF[p.d] || [1, 0];
       const ext = 0; /* V11b: 外伸腿取消；平齐由框线=pin 线保证 */
@@ -132,6 +131,20 @@ window.EVSE_RENDER = (function () {
     if (dv.rot) s += '</g>';
     s += '</g>';
     return s;
+  }
+
+  /* 符号内嵌描述文字（标题/副标题）——默认隐藏，选中时叠加显示。 */
+  function descSVG(dv, scale) {
+    const sc = Number(scale) || 1;
+    if (!dv || !dv.sym) return '';
+    let out = '';
+    (dv.sym.draw || []).forEach(function (pr) {
+      if (pr[0] !== 'T' || pr[7] !== 'desc') return;
+      const size = (Number(pr[4]) || 7.5) * sc;
+      const style = (TS[pr[6]] || TS.dim).replace(/font-size:[\d.]+px/, 'font-size:' + size + 'px');
+      out += '<text x="' + n2(num(pr[1])) + '" y="' + n2(num(pr[2])) + '" text-anchor="' + (anch[pr[5]] || 'start') + '" style="' + style + '">' + esc(pr[3]) + '</text>';
+    });
+    return out;
   }
 
   /* 走线：把 hop 烘进 path（半圆跨越），另出透明命中线段。
@@ -472,5 +485,5 @@ window.EVSE_RENDER = (function () {
     return '<svg xmlns="http://www.w3.org/2000/svg" width="' + r.w + '" height="' + r.h + '" viewBox="0 0 ' + r.w + ' ' + r.h + '" font-family="Arial Narrow, Helvetica Neue, Helvetica, Microsoft YaHei, sans-serif">' + r.svg + extra + '</svg>';
   }
 
-  return { sheet, fullSVG, wiresSVG, devSVG, frameSVG, TS };
+  return { sheet, fullSVG, wiresSVG, devSVG, frameSVG, descSVG, TS };
 })();

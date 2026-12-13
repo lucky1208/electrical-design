@@ -986,8 +986,11 @@
     };
     add('name', dv.name, 10, 'font-size:' + (8 * ts) + 'px;fill:#3c4553;font-weight:600');
     add('spec', dv.spec, 19, 'font-size:' + (7 * ts) + 'px;fill:#6b7480');
-    if (!out) return '';
+    /* 符号内嵌标题/副标题（makeBox 的 title/sub 等）默认隐藏，选中时一并显示 */
+    var desc = (window.EVSE_RENDER && window.EVSE_RENDER.descSVG) ? window.EVSE_RENDER.descSVG(dv, ts) : '';
+    if (!out && !desc) return '';
     if (dv.rot) out = '<g transform="rotate(' + dv.rot + ',' + (dv.x + dv.sym.w / 2) + ',' + (dv.y + dv.sym.h / 2) + ')">' + out + '</g>';
+    if (desc) out += '<g transform="translate(' + dv.x + ',' + dv.y + ')' + (dv.rot ? ' rotate(' + dv.rot + ',' + (dv.sym.w / 2) + ',' + (dv.sym.h / 2) + ')' : '') + '>' + desc + '</g>';
     return out;
   }
   function drawSel() {

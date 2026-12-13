@@ -369,8 +369,8 @@ window.EVSE_CORE = (function () {
     const tx0 = (n, pt) => Math.round((w - (n - 1) * pt) / 2);
     T.forEach(function (p, i) { addBoxPin(p, tx0(T.length, opt.tpitch || 22) + i * (opt.tpitch || 22), -10, 'N'); });
     B.forEach(function (p, i) { addBoxPin(p, tx0(B.length, opt.bpitch || 22) + i * (opt.bpitch || 22), h + 10, 'S'); });
-    if (opt.title) d.push(['T', w / 2, opt.titleY || 15, opt.title, opt.titleSize || 10, 'm', 'title']);
-    if (opt.sub) d.push(['T', w / 2, (opt.titleY || 15) + 12, opt.sub, 7.5, 'm', 'dim']);
+    if (opt.title) d.push(['T', w / 2, opt.titleY || 15, opt.title, opt.titleSize || 10, 'm', 'title', 'desc']);
+    if (opt.sub) d.push(['T', w / 2, (opt.titleY || 15) + 12, opt.sub, 7.5, 'm', 'dim', 'desc']);
     if (opt.glyph === 'acdc') { d.push(['L', 0, h, w, 0], acGlyph(w * 0.28, h * 0.3, 7)); dcGlyph(w * 0.72, h * 0.72, 8).forEach(function (g) { d.push(g); }); }
     if (opt.glyph === 'dcdc') { d.push(['L', 0, h, w, 0]); dcGlyph(w * 0.26, h * 0.28, 8).forEach(function (g) { d.push(g); }); dcGlyph(w * 0.74, h * 0.74, 8).forEach(function (g) { d.push(g); }); }
     if (opt.glyph === 'dcac') { d.push(['L', 0, h, w, 0]); dcGlyph(w * 0.26, h * 0.28, 8).forEach(function (g) { d.push(g); }); d.push(acGlyph(w * 0.74, h * 0.74, 7)); }
@@ -564,7 +564,7 @@ window.EVSE_CORE = (function () {
       d.push(['C', cx + p[1], cy + p[2], p[3]]);
       if (p[3] >= 5) d.push(['T', cx + p[1], cy + p[2] + 2.6, p[0], 6.2, 'm', 'dim']);
     });
-    d.push(['T', 40, 16, (STDDEF[std] || STDDEF.ccs2).label, 8.5, 'm', 'title']);
+    d.push(['T', 40, 16, (STDDEF[std] || STDDEF.ccs2).label, 8.5, 'm', 'title', 'desc']);
     termNames.forEach(function (nm, i) {
       const y = 30 + i * 15;
       d.push(['L', -10, y, 4, y], ['CF', 4, y, 1.6], ['T', 8, y + 2.6, nm, 6.8, 's', 'dim']);
@@ -576,7 +576,7 @@ window.EVSE_CORE = (function () {
 
   /* 电子锁 */
   S.lock = function () {
-    const d = [['R', 0, 0, 76, 56], ['R', 14, 18, 30, 20], ['L', 44, 28, 60, 28], ['P', 'M 60 28 l -6 -2.5 l 0 5 z'], ['T', 38, 13, '电子锁', 8, 'm', 'title']], pins = [];
+    const d = [['R', 0, 0, 76, 56], ['R', 14, 18, 30, 20], ['L', 44, 28, 60, 28], ['P', 'M 60 28 l -6 -2.5 l 0 5 z'], ['T', 38, 13, '电子锁', 8, 'm', 'title', 'desc']], pins = [];
     [['V+', 'AUX', 'in'], ['V-', 'AUX', 'in']].forEach(function (p, i) { const y = 18 + i * 20; d.push(['L', -10, y, 0, y]); pins.push(P(p[0], p[0], -10, y, 'W', p[1], p[2], 0)); });
     [['FB1', 'CTL', 'out'], ['FB2', 'CTL', 'out']].forEach(function (p, i) { const y = 18 + i * 20; d.push(['L', 76, y, 86, y]); pins.push(P(p[0], p[0], 86, y, 'E', p[1], p[2], 0)); });
     return { w: 86, h: 56, draw: d, pins: pins, nameIn: true, tagAt: { x: 0, y: -34, a: 's' } };
@@ -590,7 +590,7 @@ window.EVSE_CORE = (function () {
       d.push(['L', x, 34, x, 62, 2.6], ['L', x + 10, 42, x + 10, 54]);
     }
     d.push(['L', 26, 48, 14, 48], ['L', 88, 48, 100, 48], ['D', 62, 48, 78, 48]);
-    d.push(['T', 78, 20, '电池箱 ' + n, 9, 'm', 'title'], ['T', 78, 86, 'LFP 簇', 7, 'm', 'dim']);
+    d.push(['T', 78, 20, '电池箱 ' + n, 9, 'm', 'title', 'desc'], ['T', 78, 86, 'LFP 簇', 7, 'm', 'dim', 'desc']);
     [['+', 'ESS', 'out'], ['-', 'ESS', 'out']].forEach(function (p, i) {
       const y = 30 + i * 36; d.push(['L', 156, y, 166, y]);
       pins.push(P(p[0], p[0], 166, y, 'E', p[1], p[2], 0));
