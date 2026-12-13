@@ -728,7 +728,7 @@
   var ST = {
     sheet: 1, tool: 'sel', sel: null, msel: [], openKb: {}, flow: '', sim: false, SIM: null,
     params: normalizeEvse({ name: '示范站 240kW 储能超充桩' }),
-    opts: { pinNo: true, pinName: true, devName: true, wireNo: false },
+    opts: { pinNo: true, pinName: true, devName: false, wireNo: false },
     layers: { AC: 1, DC: 1, ESS: 1, AUX: 1, CTL: 1, COMM: 1, SAF: 1, PE: 1 }
   };
   var D = null, view = { x: 40, y: 40, k: .3 }, host, svgEl, world, sheetSize, hist = [], fut = [], drag = null, pending = null;
@@ -967,16 +967,43 @@
       el.style.display = 'flex';
     } else el.style.display = 'none';
   }
+  /* 选中器件时在图上叠加显示"名称/规格"（平时只显示位号）；遵循文字偏移与旋转。 */
+  function devNameOverlay(dv) {
+    if (!dv || !dv.sym || !dv.sym.tagAt) return '';
+    var sh = (D.sheets || []).filter(function (x) { return x.no === ST.sheet; })[0] || {};
+    var ts = Number(sh.textScale) || 1;
+    var t = dv.sym.tagAt, legacy = dv.tagOff || { dx: 0, dy: 0 };
+    var bx = dv.x + t.x + legacy.dx, by = dv.y + t.y + legacy.dy;
+    var below = t.a === 'e' ? -4 : 0;
+    var anch = ({ w: 'start', e: 'end', m: 'middle', s: 'start' })[t.a] || 'start';
+    var out = '';
+    var add = function (field, text, yOff, style) {
+      if (!text) return;
+      var L = (dv.lbl && dv.lbl[field]) || { dx: 0, dy: 0, rot: 0 };
+      var tx = bx + below + (L.dx || 0), ty = by + yOff + (L.dy || 0);
+      var rot = L.rot ? ' transform="rotate(' + L.rot + ' ' + tx + ' ' + ty + ')"' : '';
+      out += '<text x="' + tx + '" y="' + ty + '" text-anchor="' + anch + '" style="' + style + '"' + rot + '>' + esc(String(text)) + '</text>';
+    };
+    add('name', dv.name, 10, 'font-size:' + (8 * ts) + 'px;fill:#3c4553;font-weight:600');
+    add('spec', dv.spec, 19, 'font-size:' + (7 * ts) + 'px;fill:#6b7480');
+    if (!out) return '';
+    if (dv.rot) out = '<g transform="rotate(' + dv.rot + ',' + (dv.x + dv.sym.w / 2) + ',' + (dv.y + dv.sym.h / 2) + ')">' + out + '</g>';
+    return out;
+  }
   function drawSel() {
     var g = world && world.querySelector('#lay-sel'); if (!g) return;
-    var s = '', sel = ST.sel;
+    var s = '', sel = ST.sel, showName = !ST.opts.devName;
     (ST.msel || []).forEach(function (mid) { /* v2.35 多选高亮 */
       var md = D.map[mid]; if (!md || md.sheet !== ST.sheet) return;
       s += '<rect x="' + (md.x - 10) + '" y="' + (md.y - 10) + '" width="' + (md.sym.w + 20) + '" height="' + (md.sym.h + 20) + '" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3" opacity=".85"/>';
+      if (showName) s += devNameOverlay(md);
     });
     if (sel && sel.k === 'dev') {
       var dv = D.map[sel.id];
-      if (dv) s = '<rect x="' + (dv.x - 12) + '" y="' + (dv.y - 12) + '" width="' + (dv.sym.w + 24) + '" height="' + (dv.sym.h + 24) + '" fill="none" stroke="#0ea5e9" stroke-width="1.6" stroke-dasharray="6 4"/>';
+      if (dv) {
+        s += '<rect x="' + (dv.x - 12) + '" y="' + (dv.y - 12) + '" width="' + (dv.sym.w + 24) + '" height="' + (dv.sym.h + 24) + '" fill="none" stroke="#0ea5e9" stroke-width="1.6" stroke-dasharray="6 4"/>';
+        if (showName && (ST.msel || []).indexOf(sel.id) < 0) s += devNameOverlay(dv);
+      }
     } else if (sel && sel.k === 'pin' && sel.pt) {
       s = '<circle cx="' + sel.pt.x + '" cy="' + sel.pt.y + '" r="6" fill="none" stroke="#0ea5e9" stroke-width="1.8"/>';
     } else if (sel && sel.k === 'junc' && sel.pt) {
