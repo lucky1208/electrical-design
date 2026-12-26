@@ -130,7 +130,9 @@ window.EVSE_GEO = (function () {
     const px = (id, pid) => { const q = pinOf(M[id], pid); return q ? q.x : 0; };
     const tap = (busId, pid) => { const q = pinOf(M[busId], pid); return q ? M[busId].x + q.x : 0; };
     const has = (id) => !!M[id];
-    const put = (id, x, y) => { if (M[id]) { M[id].x = x; M[id].y = y; } };
+    /* FIX-2026-12: 模块支路断路器 QM{i} 要在 WB1 与模块之间占 ~64px 垂直空间：第 1 页 y≥1060 的器件整体下移 DY */
+    const DY = M['QM1'] ? 100 : 0;
+    const put = (id, x, y) => { if (M[id]) { M[id].x = x; M[id].y = (M[id].sheet === 1 && y >= 1060) ? y + DY : y; } };
     const p = design.params, guns = p.guns, mod = design.modShown;
     if (!M['M1']) throw new Error('参数异常：未生成充电模块（请检查额定功率与模块功率）');
 
@@ -146,7 +148,7 @@ window.EVSE_GEO = (function () {
     put('QF2', tap('WB1', 'SPD.L1'), 1180);
     put('QF3', acIn + 200, 430); /* AUDIT-FIX(P0): 辅源断路器，QF1 右侧空位 */
     put('FV1', tap('WB1', 'SPD.L1') + 200, 1320); /* V3-LAY: 右移避开直流母线引脚列 */
-    for (let i = 1; i <= mod; i++) put('M' + i, tap('WB1', 'M' + i + '.L1') - px('M' + i, 'L1'), 1060);
+    for (let i = 1; i <= mod; i++) { put('QM' + i, tap('WB1', 'M' + i + '.L1'), 1024); put('M' + i, tap('WB1', 'M' + i + '.L1') - px('M' + i, 'L1'), 1060); }
     put('WBC', M['M1'].x + px('M1', 'DC+') - 26, 1300);
     const dcChainX = tap('WBC', 'OUT.DC+');
     put('FU1', dcChainX, 1390);
@@ -163,6 +165,7 @@ window.EVSE_GEO = (function () {
       put('K' + g + 'N', xp + 230, 1950);
       put('XS' + g, xp + 120, 2150);
       put('YV' + g, xp + 30, 2320);
+      put('KA' + g, xp + 30, 2460); /* FIX-2026-12: 国标枪 A+/A− 辅助电源继电器（置于电子锁下方的空白区；放枪座左侧时，第 2 枪会贴上第 1 枪的 SC 检测框） */
       put('KF' + g, xp + 440, 1900);
       put('SC' + g, xp + 440, 2110);
     }
@@ -170,6 +173,7 @@ window.EVSE_GEO = (function () {
       const cl = Math.max(1, p.essClusters);
       put('WB3', 240, 2620);
       put('M9', 300, 2420);
+      if (has('QM9')) { if (p.coupling === 'dc') put('QM9', tap('WB2', 'ESS.DC+'), 1900); else put('QM9', tap('WB1', 'PCS.L1'), 1022); }
       for (let i = 1; i <= cl; i++) {
         const bx = tap('WB3', 'B' + i + '.B+'), bn = tap('WB3', 'B' + i + '.B-'), br = tap('WB3', 'B' + i + 'R.B+');
         put('KB' + i + 'P', bx, 2700);
@@ -537,7 +541,7 @@ window.EVSE_GEO = (function () {
     const obst = {};
     design.sheets.forEach(function (s) { obst[s.no] = []; });
     design.devices.forEach(function (d) {
-      if (d.sym.isBus || d.x == null || d.pwr) return; /* v2.0.4: 旗标非实体 */
+      if (d.sym.isBus || d.x == null || d.pwr) return; /* v2.0.4: 旗标非实体（实测改为障碍反使端子压线 7→10，故保持原状，改由 relocateFlags 后处理） */
       (obst[d.sheet] || []).push(deviceKeepout(d));
     });
     const used = {}; design.sheets.forEach(function (s) { used[s.no] = newUsed(); });
@@ -2482,6 +2486,20 @@ window.EVSE_GEO = (function () {
       }
     }
 
+    /* --- FIX-2026-12：独立网表校核（N 系列）与输入一致性（M 系列）--- */
+    if (window.EVSE_NETCHECK) {
+      try { window.EVSE_NETCHECK.check(design).forEach(function (i) { add(i.cat, i.id, i.title, i.ok, i.detail, i.level); }); }
+      catch (e) { add('B', 'N00', '独立网表校核执行失败', false, String(e && e.message || e), 'warn'); }
+    }
+    const M_TITLE = {
+      M01: '枪额定电流在所选充电标准的连接器能力内', M02: '直流母线电压在所选充电标准的电压范围内', M03: '额定功率与模块功率匹配（实装功率）',
+      M04: '枪数不多于功率模块数', M05: '枪侧总额定功率覆盖实装功率', M06: '图中模块数与实装模块数', M07: '储能单簇容量合理',
+      M08: '储能功率/电压假设', M09: '储能耦合方式对母线额定值的影响', M10: '未启用储能时储能输入被忽略', M11: '网侧/直流母线电压取值依据', M12: '国标枪辅助电源（A+/A−）'
+    };
+    (design.inputChecks || []).forEach(function (c) {
+      add('A', c.id, M_TITLE[c.id] || c.id, c.level === 'info', c.msg, c.level === 'info' ? 'info' : c.level === 'warn' ? 'warn' : 'error');
+    });
+
     /* --- 计分 --- */
     const score = RUBRIC.map(function (r) {
       const list = items.filter(function (i) { return i.cat === r.id && i.level !== 'info'; });
@@ -2510,7 +2528,7 @@ window.EVSE_GEO = (function () {
      * 未验证（ok=null）不代表合格：交付必需项（A/B/C/G）存在 UNVERIFIED 时不得标为可交付，
      * 单一 "A/PASS" 不再作为可交付凭据。 */
     const _ids = function (list) { return list.map(function (i) { return i.id; }); };
-    const netlistFail = blocking.filter(function (i) { return /^B0[1-5]$/.test(i.id); });
+    const netlistFail = blocking.filter(function (i) { return /^B0[1-5]$|^N0[1-5]$/.test(i.id); });
     const geoFail = blocking.filter(function (i) { return /^C/.test(i.id); });
     const unverified = items.filter(function (i) { return i.ok == null; });
     const warnCritical = items.filter(function (i) { return !i.ok && i.level === 'warn' && /^[ABG]|^C16$|^F05$/.test(i.id); });
@@ -4172,6 +4190,317 @@ window.EVSE_GEO = (function () {
     return fixed;
   }
 
+  /* ============================================================
+   * FIX-2026-12 终局修正 A：电源旗标重新摆放
+   * ------------------------------------------------------------
+   * 旗标（pwr）是有文字和横线的实体符号，但布线器按"非实体"处理，别的网线常常从旗标上穿过
+   * （独立校验器 EVSE_GEOMCHECK 报 bodyCrossings）。把旗标直接设为障碍会挤占引脚密集区通道，
+   * 反而增加端子压线（实测 7→10）。因此改为"布线后移位"：只沿宿主引脚出线轴向外移动旗标，
+   * 重画旗标自己的 2 点短线，不触碰任何已布好的网线。
+   * 候选位须同时满足：旗标外框（+8）无他网线穿过、不压其它器件/旗标/引脚，短线不与他网线相交或并行过近。
+   * ============================================================ */
+  function geoRects(design, skipId) {
+    const out = [];
+    design.devices.forEach(function (v) {
+      if (v.x == null || v.id === skipId || v.xref || !v.sym) return;
+      const dm = devDims(v);
+      if (!(dm.w > 0 && dm.h > 0)) return;
+      out.push({ id: v.id, sheet: v.sheet, x: v.x, y: v.y, w: dm.w, h: dm.h, bus: !!v.sym.isBus, pwr: !!v.pwr, att: !!v.attach });
+    });
+    return out;
+  }
+  function segInRect(s, r, pad) { /* 线段穿过矩形内部（与 EVSE_GEOMCHECK 同口径，pad=外扩量） */
+    const lo = Math.min, hi = Math.max, x = r.x - pad, y = r.y - pad, w = r.w + pad * 2, h = r.h + pad * 2;
+    return s.v ? (s.x1 > x + 0.01 && s.x1 < x + w - 0.01 && hi(s.y1, s.y2) > y + 0.01 && lo(s.y1, s.y2) < y + h - 0.01)
+      : (s.y1 > y + 0.01 && s.y1 < y + h - 0.01 && hi(s.x1, s.x2) > x + 0.01 && lo(s.x1, s.x2) < x + w - 0.01);
+  }
+  function segConflict(s, t, clear) { /* 同一页两线段：相交 / 共线重叠 / 平行过近（<clear） */
+    const lo = Math.min, hi = Math.max;
+    if (s.v === t.v) {
+      const c1 = s.v ? s.x1 : s.y1, c2 = t.v ? t.x1 : t.y1;
+      if (Math.abs(c1 - c2) >= clear) return false;
+      const a0 = s.v ? lo(s.y1, s.y2) : lo(s.x1, s.x2), a1 = s.v ? hi(s.y1, s.y2) : hi(s.x1, s.x2);
+      const b0 = t.v ? lo(t.y1, t.y2) : lo(t.x1, t.x2), b1 = t.v ? hi(t.y1, t.y2) : hi(t.x1, t.x2);
+      return a0 < b1 + 0.01 && b0 < a1 + 0.01;
+    }
+    const v = s.v ? s : t, h = s.v ? t : s;
+    return v.x1 >= lo(h.x1, h.x2) - 0.01 && v.x1 <= hi(h.x1, h.x2) + 0.01 && h.y1 >= lo(v.y1, v.y2) - 0.01 && h.y1 <= hi(v.y1, v.y2) + 0.01;
+  }
+  const FLAG_PAD = 3; /* 旗标外框净空：线离旗标字形 ≥3px 即不压字；器件外框仍按 8px */
+  function relocateFlags(design) {
+    const M = design.map, core = window.EVSE_CORE;
+    if (!core || !core.S || !core.S.pwrflag) return 0;
+    const flags = design.devices.filter(function (d) { return d.pwr && d.attach && d.x != null; });
+    if (!flags.length) return 0;
+    const stubOf = {};
+    design.wires.forEach(function (w) { const n = netById(design, w.net); if (!n) return; [n.a.d, n.b.d].forEach(function (id) { if (M[id] && M[id].pwr) stubOf[id] = { w: w, n: n }; }); });
+    const segsBySheet = {}, pinsBySheet = {};
+    design.wires.forEach(function (w) { (segsBySheet[w.sheet] = segsBySheet[w.sheet] || []).push({ w: w, segs: segsOf(w.pts) }); });
+    design.devices.forEach(function (v) {
+      if (v.x == null) return;
+      (v.sym.pins || []).forEach(function (p) { const a = pinAbs(M, { d: v.id, p: p.n }); if (a) (pinsBySheet[v.sheet] = pinsBySheet[v.sheet] || []).push({ x: a.x, y: a.y, dev: v.id }); });
+    });
+    let moved = 0;
+    const conflictsAt = function (f, st, rect, stubSegs, pad) {
+      const list = segsBySheet[f.sheet] || [];
+      let bad = 0;
+      list.forEach(function (it) {
+        if (it.w === st.w) return;
+        it.segs.forEach(function (s) {
+          if (segInRect(s, rect, pad)) bad++;
+          else if (stubSegs) stubSegs.forEach(function (ss) { if (segConflict(ss, s, pad)) bad++; });
+        });
+      });
+      return bad;
+    };
+    flags.forEach(function (f) {
+      const st = stubOf[f.id]; if (!st) return;
+      const host = st.n.a.d === f.id ? st.n.b : st.n.a;
+      const hp = pinAbs(M, host); if (!hp) return;
+      const v = DIRV[hp.d]; if (!v) return;
+      const perp = v[0] === 0 ? [1, 0] : [0, 1];
+      const q = f.sym.pins[0], dm = devDims(f);
+      const here = { x: f.x, y: f.y, w: dm.w, h: dm.h };
+      if (!conflictsAt(f, st, here, null, FLAG_PAD)) return; /* 当前位无冲突 */
+      const rects = geoRects(design, f.id).concat((design.boxes || []).filter(function (b) { return b.kind === 'xref' && b.id !== f.id && b.sheet === f.sheet; }).map(function (b) { return { id: b.id, sheet: b.sheet, x: b.x, y: b.y, w: b.w, h: b.h, bus: false, pwr: false, att: true }; }));
+      const pins = pinsBySheet[f.sheet] || [];
+      /* 候选：沿出线轴外移 dist，必要时横向偏移 lat（短线走 3 段：出 10→横移→再出），代价 = dist + 1.6|lat| */
+      const tries = [];
+      [8, FLAG_PAD].forEach(function (pad) {
+        [0, 14, -14, 22, -22, 32, -32, 44, -44, 60, -60, 80, -80].forEach(function (lat) {
+          for (let dist = (lat ? 26 : 20); dist <= 170; dist += 6) tries.push({ pad: pad, dist: dist, lat: lat, cost: (pad === 8 ? 0 : 1000) + dist + 1.6 * Math.abs(lat) });
+        });
+      });
+      tries.sort(function (a, b) { return a.cost - b.cost; });
+      for (let ti = 0; ti < tries.length; ti++) {
+        const dist = tries[ti].dist, pad = tries[ti].pad, lat = tries[ti].lat;
+        const ax = hp.x + v[0] * dist + perp[0] * lat, ay = hp.y + v[1] * dist + perp[1] * lat, nx = ax - q.x, ny = ay - q.y;
+        const rc = { x: nx, y: ny, w: dm.w, h: dm.h };
+        const path = lat === 0 ? [[hp.x, hp.y], [ax, ay]]
+          : [[hp.x, hp.y], [hp.x + v[0] * 10, hp.y + v[1] * 10], [hp.x + v[0] * 10 + perp[0] * lat, hp.y + v[1] * 10 + perp[1] * lat], [ax, ay]];
+        const stubSegs = segsOf(path);
+        if (conflictsAt(f, st, rc, stubSegs, pad)) continue;
+        if (rects.some(function (r) { return r.sheet === f.sheet && (r.id === host.d ? overlap(rc, { x: r.x, y: r.y, w: r.w, h: r.h }) : overlap({ x: rc.x - 4, y: rc.y - 4, w: rc.w + 8, h: rc.h + 8 }, { x: r.x - 2, y: r.y - 2, w: r.w + 4, h: r.h + 4 })); })) continue;
+        if (rects.some(function (r) { return r.sheet === f.sheet && r.id !== host.d && stubSegs.some(function (ss) { return segInRect(ss, r, 4); }); })) continue;
+        const pinHit = pins.some(function (pp) {
+          if (pp.dev === host.d && Math.abs(pp.x - hp.x) < 0.6 && Math.abs(pp.y - hp.y) < 0.6) return false;
+          if (pp.dev === f.id) return false;
+          const onStub = stubSegs.some(function (ss) {
+            return ss.v ? (Math.abs(pp.x - ss.x1) < 3 && pp.y > Math.min(ss.y1, ss.y2) - 3 && pp.y < Math.max(ss.y1, ss.y2) + 3)
+              : (Math.abs(pp.y - ss.y1) < 3 && pp.x > Math.min(ss.x1, ss.x2) - 3 && pp.x < Math.max(ss.x1, ss.x2) + 3);
+          });
+          const inFlag = pp.x > rc.x - 3 && pp.x < rc.x + rc.w + 3 && pp.y > rc.y - 3 && pp.y < rc.y + rc.h + 3;
+          return onStub || inFlag;
+        });
+        if (pinHit) continue;
+        f.x = nx; f.y = ny; f.attach.dist = dist;
+        const w = st.w, hostFirst = st.n.a.d !== f.id;
+        const rp = path.map(function (q2) { return [Math.round(q2[0]), Math.round(q2[1])]; });
+        w.pts = hostFirst ? rp : rp.slice().reverse();
+        w.a = pinAbs(M, st.n.a); w.b = pinAbs(M, st.n.b);
+        (segsBySheet[f.sheet] || []).forEach(function (it) { if (it.w === w) it.segs = segsOf(w.pts); });
+        (design.boxes || []).forEach(function (b) { if (b.id === f.id) { b.x = f.x - 2; b.y = f.y - 2; } });
+        moved++;
+        return;
+      }
+    });
+    return moved;
+  }
+
+  /* ============================================================
+   * FIX-2026-12 终局修正 B：线端进线方向
+   * ------------------------------------------------------------
+   * 部分走线末段沿"引脚列"垂直于出线方向贴着器件爬行（FALLBACK-ORTH / A* 末段），
+   * 会从相邻引脚的电点上压过去（端子压线）。这里把末段改为：从引脚沿出线方向先走 L，
+   * 再在引脚列之外的车道上拐弯。候选须不压引脚、不穿他器件外框、不与他网线共线/过近，
+   * 在满足上述条件的候选中取交叉最少、L 最短者。
+   * ============================================================ */
+  function fixEndApproach(design) {
+    const M = design.map;
+    const rectsAll = geoRects(design, null);
+    const segsBySheet = {}, pinsBySheet = {};
+    design.wires.forEach(function (w) { (segsBySheet[w.sheet] = segsBySheet[w.sheet] || []).push({ w: w, segs: segsOf(w.pts) }); });
+    design.devices.forEach(function (v) {
+      if (v.x == null) return;
+      (v.sym.pins || []).forEach(function (p) { const a = pinAbs(M, { d: v.id, p: p.n }); if (a) (pinsBySheet[v.sheet] = pinsBySheet[v.sheet] || []).push({ x: a.x, y: a.y, dev: v.id }); });
+    });
+    let fixed = 0;
+    design.wires.forEach(function (w) {
+      const n = netById(design, w.net); if (!n || w.pts.length < 3) return;
+      [true, false].forEach(function (front) {
+        const pts = w.pts; if (pts.length < 3) return;
+        const E = front ? pts[0] : pts[pts.length - 1], P1 = front ? pts[1] : pts[pts.length - 2];
+        const ref = [n.a, n.b].map(function (r) { return { r: r, a: pinAbs(M, r) }; }).filter(function (o) { return o.a && Math.abs(o.a.x - E[0]) < 0.6 && Math.abs(o.a.y - E[1]) < 0.6; })[0];
+        if (!ref) return;
+        const v = DIRV[ref.a.d]; if (!v) return;
+        const dx = P1[0] - E[0], dy = P1[1] - E[1];
+        const perp = v[1] === 0 ? (Math.abs(dx) < 0.01 && Math.abs(dy) > 0.01) : (Math.abs(dy) < 0.01 && Math.abs(dx) > 0.01);
+        if (!perp) return;
+        const rects = rectsAll.filter(function (r) { return r.sheet === w.sheet && !r.bus && r.id !== ref.r.d && r.id !== (ref.r === n.a ? n.b.d : n.a.d); });
+        const pins = (pinsBySheet[w.sheet] || []).filter(function (pp) { return !(Math.abs(pp.x - E[0]) < 0.6 && Math.abs(pp.y - E[1]) < 0.6); });
+        const others = (segsBySheet[w.sheet] || []).filter(function (it) { return it.w !== w; });
+        let best = null;
+        [10, 14, 18, 24, 30, 38, 48].forEach(function (L) {
+          const S = [E[0] + v[0] * L, E[1] + v[1] * L];
+          const T = v[1] === 0 ? [S[0], P1[1]] : [P1[0], S[1]];
+          const cand = [E, S, T, P1];
+          const segs = segsOf(cand);
+          if (!segs.length) return;
+          let bad = false, cross = 0;
+          segs.forEach(function (s) {
+            if (bad) return;
+            if (rects.some(function (r) { return segInRect(s, r, 8); })) { bad = true; return; }
+            if (pins.some(function (pp) {
+              return s.v ? (Math.abs(s.x1 - pp.x) < 3 && pp.y > Math.min(s.y1, s.y2) - 3 && pp.y < Math.max(s.y1, s.y2) + 3)
+                : (Math.abs(s.y1 - pp.y) < 3 && pp.x > Math.min(s.x1, s.x2) - 3 && pp.x < Math.max(s.x1, s.x2) + 3);
+            })) { bad = true; return; }
+            others.forEach(function (it) {
+              it.segs.forEach(function (t) {
+                if (bad) return;
+                if (s.v === t.v) { if (segConflict(s, t, 8)) bad = true; }
+                else if (segConflict(s, t, 0)) {
+                  /* 垂直相交：仅允许"真交叉"（交点不在任一端点上），否则算 T 接/端点接触 */
+                  const vv = s.v ? s : t, hh = s.v ? t : s, lo = Math.min, hi = Math.max;
+                  const onEnd = Math.abs(vv.x1 - lo(hh.x1, hh.x2)) < 0.6 || Math.abs(vv.x1 - hi(hh.x1, hh.x2)) < 0.6 || Math.abs(hh.y1 - lo(vv.y1, vv.y2)) < 0.6 || Math.abs(hh.y1 - hi(vv.y1, vv.y2)) < 0.6;
+                  if (onEnd) bad = true; else cross++;
+                }
+              });
+            });
+          });
+          if (bad) return;
+          if (!best || cross < best.cross) best = { cross: cross, S: S, T: T };
+        });
+        if (!best) return;
+        const np = [E, best.S, best.T].map(function (q) { return [Math.round(q[0]), Math.round(q[1])]; });
+        if (Math.abs(best.T[0] - P1[0]) < 0.01 && Math.abs(best.T[1] - P1[1]) < 0.01) np.pop();
+        if (front) w.pts = np.concat(pts.slice(1));
+        else w.pts = pts.slice(0, pts.length - 1).concat(np.slice().reverse());
+        (segsBySheet[w.sheet] || []).forEach(function (it) { if (it.w === w) it.segs = segsOf(w.pts); });
+        fixed++;
+      });
+    });
+    return fixed;
+  }
+
+
+  /* ============================================================
+   * FIX-2026-12 终局修正 C：异网平行/共线走线分离
+   * ------------------------------------------------------------
+   * 症状：EMC 滤波器 L1 与 N 两条线在 y=322 共线重叠 80px（C14），图上看起来是 L1/N 并成一根线——
+   *       属于"看起来短路"的严重制图错误。原 nudgeC14 只尝试整线重布/小幅挪动，遇到拐点两侧都被占用时放弃。
+   * 做法：对"异网、同向、间距<8px 且区间重叠"的线段对，把其中一条的内部线段（两端均为拐点）
+   *       在车道方向平移 8·k（k=1..8，正负交替），平移后相邻两段随端点伸缩。
+   *       候选须：不与他网线共线/过近，不压引脚，不穿他器件外框；新增交叉只允许"真交叉"，
+   *       取交叉最少、位移最小者。迭代至无冲突或无进展。
+   * ============================================================ */
+  function shareEnd(wa, wb) { /* 两条线共用端点（同一引脚/结点）＝同一电气节点，贴边并行属正常分支 */
+    const ea = [wa.pts[0], wa.pts[wa.pts.length - 1]], eb = [wb.pts[0], wb.pts[wb.pts.length - 1]];
+    return ea.some(function (p) { return eb.some(function (q) { return Math.abs(p[0] - q[0]) < 0.6 && Math.abs(p[1] - q[1]) < 0.6; }); });
+  }
+  function separateParallel(design) {
+    const M = design.map;
+    let total = 0, base = null;
+    for (let pass = 0; pass < 6; pass++) {
+      base = repairVec(design);
+      if (!base.c14 && !base.c05 && !base.c03) break;
+      const rects = geoRects(design, null).concat((design.boxes || []).filter(function (b) { return b.kind === 'xref'; }).map(function (b) { return { id: b.id, sheet: b.sheet, x: b.x, y: b.y, w: b.w, h: b.h, bus: false, pwr: false, att: true }; }));
+      const pinsBySheet = {};
+      design.devices.forEach(function (v) {
+        if (v.x == null) return;
+        (v.sym.pins || []).forEach(function (p) { const a = pinAbs(M, { d: v.id, p: p.n }); if (a) (pinsBySheet[v.sheet] = pinsBySheet[v.sheet] || []).push({ x: a.x, y: a.y, dev: v.id }); });
+      });
+      const bySheet = {};
+      design.wires.forEach(function (w) { (bySheet[w.sheet] = bySheet[w.sheet] || []).push(w); });
+      let changed = 0;
+      const c14Set = {};
+      c14Conflicts(design).forEach(function (c) { c14Set[[c.a.w.id, c.b.w.id].sort().join('|')] = 1; });
+      Object.keys(bySheet).forEach(function (sh) {
+        const ws = bySheet[sh];
+        const recs = [];
+        ws.forEach(function (w) { for (let i = 0; i + 1 < w.pts.length; i++) { const a = w.pts[i], b = w.pts[i + 1]; if (Math.abs(a[0] - b[0]) < 0.01 && Math.abs(a[1] - b[1]) < 0.01) continue; recs.push({ w: w, i: i, s: { x1: a[0], y1: a[1], x2: b[0], y2: b[1], v: Math.abs(a[0] - b[0]) < 0.01 } }); } });
+        const used = new Set();
+        for (let a = 0; a < recs.length; a++) {
+          for (let b = a + 1; b < recs.length; b++) {
+            const A = recs[a], B = recs[b];
+            if (A.w === B.w || A.w.net === B.w.net || A.s.v !== B.s.v) continue;
+            if (shareEnd(A.w, B.w) && !c14Set[[A.w.id, B.w.id].sort().join('|')]) continue; /* 共用引脚的短引出段是允许的；超长共线才由 C14 报出 */
+            if (used.has(A.w.id) || used.has(B.w.id)) continue;
+            if (!segConflict(A.s, B.s, 8)) continue;
+            const order = [A, B];
+            let done = false;
+            for (let oi = 0; oi < 2 && !done; oi++) {
+              const R = order[oi], w = R.w, i = R.i;
+              const wn = netById(design, w.net), endDevs = wn ? [wn.a.d, wn.b.d] : [];
+              if (i < 1 || i + 1 > w.pts.length - 2) { continue; } /* 仅内部线段可平移 */
+              const v = R.s.v, cur = v ? R.s.x1 : R.s.y1;
+              const cands = [];
+              for (let k = 1; k <= 8; k++) {
+                [1, -1].forEach(function (sg) {
+                  const nc = cur + sg * 8 * k, np = w.pts.map(function (q) { return q.slice(); });
+                  if (v) { np[i][0] = nc; np[i + 1][0] = nc; } else { np[i][1] = nc; np[i + 1][1] = nc; }
+                  const mine = segsOf([np[i - 1], np[i], np[i + 1], np[i + 2]]);
+                  let bad = false, cross = 0;
+                  mine.forEach(function (m, mj) {
+                    if (bad) return;
+                    /* 被平移的中段：对所有器件（含端点器件）留 8px；两侧邻段：端点器件只要求不入本体，其余器件仍留 8px */
+                    if (rects.some(function (r) { return r.sheet === sh && !r.bus && segInRect(m, r, (mj === 1 || endDevs.indexOf(r.id) < 0) ? 8 : 1); })) { bad = true; return; }
+                    if ((pinsBySheet[sh] || []).some(function (pp) {
+                      const isEnd = (Math.abs(pp.x - np[0][0]) < 0.6 && Math.abs(pp.y - np[0][1]) < 0.6) || (Math.abs(pp.x - np[np.length - 1][0]) < 0.6 && Math.abs(pp.y - np[np.length - 1][1]) < 0.6);
+                      if (isEnd) return false;
+                      return m.v ? (Math.abs(m.x1 - pp.x) < 3 && pp.y > Math.min(m.y1, m.y2) - 3 && pp.y < Math.max(m.y1, m.y2) + 3)
+                        : (Math.abs(m.y1 - pp.y) < 3 && pp.x > Math.min(m.x1, m.x2) - 3 && pp.x < Math.max(m.x1, m.x2) + 3);
+                    })) { bad = true; return; }
+                    recs.forEach(function (o) {
+                      if (bad || o.w === w || o.w.net === w.net || shareEnd(o.w, w)) return;
+                      if (o.s.v === m.v) { if (segConflict(m, o.s, 8)) bad = true; }
+                      else if (segConflict(m, o.s, 0)) {
+                        const lo = Math.min, hi = Math.max, vv = m.v ? m : o.s, hh = m.v ? o.s : m;
+                        const onEnd = Math.abs(vv.x1 - lo(hh.x1, hh.x2)) < 0.6 || Math.abs(vv.x1 - hi(hh.x1, hh.x2)) < 0.6 || Math.abs(hh.y1 - lo(vv.y1, vv.y2)) < 0.6 || Math.abs(hh.y1 - hi(vv.y1, vv.y2)) < 0.6;
+                        if (onEnd) bad = true; else cross++;
+                      }
+                    });
+                  });
+                  if (bad) return;
+                  /* 新线段不得与被移走前的邻段产生自相交：相邻两段退化（长度 0）则视为无效 */
+                  const degenerate = (Math.abs(np[i - 1][0] - np[i][0]) < 0.01 && Math.abs(np[i - 1][1] - np[i][1]) < 0.01) || (Math.abs(np[i + 1][0] - np[i + 2][0]) < 0.01 && Math.abs(np[i + 1][1] - np[i + 2][1]) < 0.01);
+                  if (degenerate) return;
+                  cands.push({ cost: cross * 100 + k, pts: np });
+                });
+              }
+              /* 预筛后的候选逐个套用，并用平台自己的 repairVec（C02/C03/C05/C07/C10~C14）把关：
+               * 只有"目标冲突下降且其它指标不恶化"才接受——避免像第一版那样修好 C14 却引出 C02/C11/C12/C13。 */
+              cands.sort(function (x, y) { return x.cost - y.cost; });
+              for (let ci = 0; ci < Math.min(cands.length, 6) && !done; ci++) {
+                const oldPts = w.pts, oldVia = w.via;
+                w.pts = cands[ci].pts; w.via = (oldVia || '') + '+PAR-SEP';
+                const v = repairVec(design);
+                if (vecLe(v, base) && (v.c14 < base.c14 || v.c05 < base.c05 || v.c03 < base.c03)) { base = v; used.add(w.id); changed++; done = true; }
+                else { w.pts = oldPts; w.via = oldVia; }
+              }
+              if (!done) crossings(design);
+            }
+          }
+        }
+      });
+      total += changed;
+      if (!changed) break;
+    }
+    return total;
+  }
+  /* 近正交微偏（<1px）吸附：C01 非正交多由取整残差造成 */
+  function snapNearOrtho(design) {
+    let n = 0;
+    design.wires.forEach(function (w) {
+      const P = w.pts;
+      for (let i = 0; i + 1 < P.length; i++) {
+        const dx = Math.abs(P[i][0] - P[i + 1][0]), dy = Math.abs(P[i][1] - P[i + 1][1]);
+        if (dx > 0.001 && dx < 1 && dy >= 1) { if (i > 0) P[i][0] = P[i + 1][0]; else if (i + 1 < P.length - 1) P[i + 1][0] = P[i][0]; else continue; n++; }
+        else if (dy > 0.001 && dy < 1 && dx >= 1) { if (i > 0) P[i][1] = P[i + 1][1]; else if (i + 1 < P.length - 1) P[i + 1][1] = P[i][1]; else continue; n++; }
+      }
+    });
+    return n;
+  }
+
   function generate(params) {
     let d;
     const report = function (text) { if (typeof globalThis !== 'undefined' && typeof globalThis.__EVSE_PROGRESS === 'function') globalThis.__EVSE_PROGRESS(String(text)); };
@@ -4249,11 +4578,16 @@ window.EVSE_GEO = (function () {
     /* AUDIT-FIX: 应急布线后补双向 detouch 清角点接触；终局 LABELFIX 清 C08（动文字不动线，零布线风险） */
     detouch(d); snapEnds(d); forceOrtho(d);
     if (window.EVSE_LABELFIX) window.EVSE_LABELFIX.run(d);
+    /* FIX-2026-12: 终局两道几何修正（旗标移位 / 线端进线方向），再复核 */
+    d.endApproachFixed = fixEndApproach(d); deSpike(d); forceOrtho(d); snapEnds(d);
+    d.parallelSeparated = separateParallel(d); snapNearOrtho(d); deSpike(d);
+    d.flagsMoved = relocateFlags(d);
+    crossings(d);
     report('正在完成禁布区、重叠与 ERC/DRC 审计');
     crossings(d); if (window.EVSE_DEVICELIB) window.EVSE_DEVICELIB.apply(d); if (window.EVSE_SYMBOLLIB) window.EVSE_SYMBOLLIB.apply(d); if (window.EVSE_TRACEABILITY) d.traceability = window.EVSE_TRACEABILITY.matrix(d); applyNetLabels(d); applyISO(d); audit(d);
     if (window.EVSE_GEO) window.EVSE_GEO.lastDesign = d; /* V5-EX1: 导出模块取当前方案 */
     return d;
   }
 
-  return { MIN_CLEAR, ESC, SNAP, place, route, routeNets, separate, snapEnds, forceOrtho, crossings, detouch, reroute, rerouteDevice, hubAlign, dragSegment, dragJunction, audit, generate, repairBodyCross, segsOf, pinAbs, pinOf, rotateDev: function (design, id) { const d = design.map[id]; if (!d) return false; d.rot = ((d.rot || 0) + 90) % 360; return true; }, devDims: devDims, RUBRIC, textBands, overlap, labelBandOf: labelBand, hitRectOf: function (s, b) { return hitRect(s, { x: b.x, y: b.y, w: b.w, h: b.h }); } };
+  return { MIN_CLEAR, ESC, SNAP, place, route, routeNets, separate, snapEnds, forceOrtho, crossings, detouch, reroute, rerouteDevice, hubAlign, dragSegment, dragJunction, audit, generate, repairBodyCross, fixEndApproach, relocateFlags, separateParallel, snapNearOrtho, segsOf, pinAbs, pinOf, rotateDev: function (design, id) { const d = design.map[id]; if (!d) return false; d.rot = ((d.rot || 0) + 90) % 360; return true; }, devDims: devDims, RUBRIC, textBands, overlap, labelBandOf: labelBand, hitRectOf: function (s, b) { return hitRect(s, { x: b.x, y: b.y, w: b.w, h: b.h }); } };
 })();

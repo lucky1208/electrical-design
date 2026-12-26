@@ -18,6 +18,11 @@ window.EVSE_LABELFIX = (function () {
     { dx: -160, dy: 0 }, { dx: 160, dy: 0 },
     { dx: 62, dy: 20 }, { dx: -62, dy: 20 }, { dx: 112, dy: 20 }, { dx: -112, dy: 20 }
   ];
+  /* FIX-2026-12: 追加细粒度候选位。旧候选位以 ±62/±112 跳步，在器件间隙只有 ~40px 的密集区
+   * （如 6 枪场景的 PE2 标签）全部候选位都压本体/xref 框；追加位排在末尾，只在前面候选位都更差时才会被选中。 */
+  [-32, 32, -48, 48, -80, 80, -140, 140, -200, 200].forEach(function (dx) {
+    [0, -12, 12].forEach(function (dy) { SLOTS.push({ dx: dx, dy: dy }); });
+  });
   const GRID = 128;
 
   function run(design) {
@@ -69,7 +74,7 @@ window.EVSE_LABELFIX = (function () {
             const s2 = solid[j];
             if (s2.sheet !== b.sheet) continue;
             /* V12: 自体 body 重叠不再豁免（C07 error 重于 C08 warn） */
-            if (ovl(s2, b)) { c += 300; if (c >= bestC) break; }
+            if (ovl(s2, b)) { c += (s2.kind === 'body' ? 5000 : 300); if (c >= bestC) break; } /* FIX-2026-12: 压器件本体 = C07 error，必须重于压线（C08 warn）和压 xref 框；旧权重一律 300，当所有候选位都有线/框时会反过来选压本体（6 枪场景 PE2 标签压 CCU 本体） */
           }
         }
         if (c < bestC) {

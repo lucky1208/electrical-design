@@ -1,6 +1,6 @@
 {
   "schema": "evse-audit-snapshot/v1",
-  "generatedAt": "2026-12-08T13:31:57.350Z",
+  "generatedAt": "2026-12-26T06:50:55.850Z",
   "scenario": {
     "key": "starring",
     "name": "星环架构 默认（6 页）",
@@ -8,10 +8,10 @@
       "family": "starring"
     }
   },
-  "ms": 72700,
+  "ms": 62724,
   "devices": 454,
   "nets": 586,
-  "wires": 586,
+  "wires": 529,
   "unrouted": 0,
   "pageCount": 6,
   "grade": "A",
@@ -20,19 +20,18 @@
   "violations": {
     "B03": 1,
     "C16": 1,
-    "F05": 1,
     "F06": 1
   },
   "levelCounts": {
-    "pass": 49,
-    "warn": 5,
+    "pass": 52,
+    "warn": 4,
     "info": 11
   },
   "stats": {
-    "segs": 1374,
-    "bends": 788,
-    "len": 314771,
-    "hops": 747,
+    "segs": 1142,
+    "bends": 613,
+    "len": 202305,
+    "hops": 512,
     "junc": 74,
     "pins": 1102
   },
@@ -160,10 +159,10 @@
     {
       "id": "B02",
       "cat": "B",
-      "title": "每条网络均绑定真实端子并完成走线",
+      "title": "每条网络均绑定真实端子并完成走线（或网络标号）",
       "ok": true,
       "level": "pass",
-      "detail": "586 条网络全部 pin→pin 且有唯一走线"
+      "detail": "586 条网络全部 pin→pin（529 条导线 + 57 条网络标号）"
     },
     {
       "id": "B03",
@@ -219,7 +218,7 @@
       "title": "全部走线正交（无斜线）",
       "ok": true,
       "level": "pass",
-      "detail": "1374 段全部水平/垂直"
+      "detail": "1142 段全部水平/垂直"
     },
     {
       "id": "C02",
@@ -235,7 +234,7 @@
       "title": "异网交叉须有跨越；端点接触必须分离",
       "ok": true,
       "level": "pass",
-      "detail": "740 处异网交叉均有对应跨越标记"
+      "detail": "370 处异网交叉均有对应跨越标记"
     },
     {
       "id": "C15",
@@ -251,15 +250,15 @@
       "title": "异网交叉预算（每页 ≤30、单线 ≤5）",
       "ok": false,
       "level": "warn",
-      "detail": "最多单页交叉 221、单线最多 51；超出应改表示（拆页/总线/网络标号），而非堆跳线弧"
+      "detail": "最多单页交叉 141、单线最多 10；超出应改表示（拆页/总线/网络标号），而非堆跳线弧"
     },
     {
       "id": "F05",
       "cat": "F",
       "title": "打印字高 ≥2.5mm（按声明图幅/比例）",
-      "ok": false,
-      "level": "warn",
-      "detail": "最小位号字高 1.38mm（1:1 时 2.75mm）"
+      "ok": true,
+      "level": "pass",
+      "detail": "最小位号字高 2.75mm（1:1 时 2.75mm）"
     },
     {
       "id": "F06",
@@ -347,7 +346,7 @@
       "title": "走线端点终结在真实物理端子上",
       "ok": true,
       "level": "pass",
-      "detail": "1172 个端点全部钉在端子上"
+      "detail": "1058 个端点全部钉在端子上"
     },
     {
       "id": "C07",
@@ -379,7 +378,7 @@
       "title": "平均拐点数 ≤ 4（原理图审美：短直、少拐）",
       "ok": true,
       "level": "pass",
-      "detail": "平均 1.34 个拐点 / 条"
+      "detail": "平均 1.16 个拐点 / 条"
     },
     {
       "id": "D02",
@@ -403,7 +402,7 @@
       "title": "走线总长受控",
       "ok": true,
       "level": "pass",
-      "detail": "合计 314.8k 单位，1374 段"
+      "detail": "合计 202.3k 单位，1142 段"
     },
     {
       "id": "E01",
@@ -556,6 +555,22 @@
       "ok": true,
       "level": "warn",
       "detail": "交流进线保护（SPD/EMC 待按工程补充）"
+    },
+    {
+      "id": "N01",
+      "cat": "B",
+      "title": "器件引脚无悬空（独立网表校核）",
+      "ok": true,
+      "level": "pass",
+      "detail": "全部引脚均已入网"
+    },
+    {
+      "id": "N02",
+      "cat": "B",
+      "title": "无极性短路（全部触点闭合时 +/− 不同节点）",
+      "ok": true,
+      "level": "pass",
+      "detail": "导通图中未发现同一电压域的 +/− 并为一点"
     }
   ]
 }

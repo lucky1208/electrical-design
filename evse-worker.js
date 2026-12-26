@@ -12,6 +12,7 @@ importScripts(
   'evse-symbollib.js',
   'evse-traceability.js',
   'evse-geocheck.js',
+  'evse-netcheck.js',
   'evse-labelfix.js'
 );
 

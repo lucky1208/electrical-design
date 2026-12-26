@@ -209,9 +209,9 @@ window.EVSE_RENDER = (function () {
      * 源器件所在页绘制；跨页对端不在本页时画短引出线。 */
     if (o.showUnrouted !== false) {
       const _routed = {};
-      design.wires.forEach(function (w) { _routed[w.net] = 1; });
-      const _dm = {}; design.devices.forEach(function (d) { _dm[d.id] = d; });
-      design.nets.forEach(function (n) {
+      (design.wires || []).forEach(function (w) { _routed[w.net] = 1; });
+      const _dm = {}; (design.devices || []).forEach(function (d) { _dm[d.id] = d; }); /* FIX-2026-12: 导入的不完整工程可能缺 devices/nets，不应抛异常 */
+      (design.nets || []).forEach(function (n) {
         if (_routed[n.id] || n.byLabel) return;
         const da = _dm[n.a.d], db = _dm[n.b.d];
         if (!da || !db || da.x == null) return;
@@ -226,8 +226,8 @@ window.EVSE_RENDER = (function () {
     }
     /* 阶段1：网络标号——控制/通信/辅助/安全类网络以信号名标注引脚端点，不画长线（专业控制回路表达） */
     if (o.netLabels !== false && (design.nets || []).some(function (n) { return n.byLabel; })) {
-      const _dm = {}; design.devices.forEach(function (d) { _dm[d.id] = d; });
-      design.nets.forEach(function (n) {
+      const _dm = {}; (design.devices || []).forEach(function (d) { _dm[d.id] = d; }); /* FIX-2026-12: 导入的不完整工程可能缺 devices/nets，不应抛异常 */
+      (design.nets || []).forEach(function (n) {
         if (!n.byLabel) return;
         const da = _dm[n.a.d]; if (!da || da.sheet !== no) return;
         const label = '=' + String(n.name || n.id).replace(/^N0*/, '');
@@ -282,7 +282,7 @@ window.EVSE_RENDER = (function () {
     (function () {
       const unr = (design.nets || []).filter(function (n) {
         const routed = (design.wires || []).some(function (w) { return w.net === n.id; });
-        if (routed) return false;
+        if (routed || n.byLabel) return false; /* FIX-2026-12: 网络标号连接（byLabel）无线是设计行为，不是"未完成连接"——旧版横幅把它们全算成断路，与第 202 行红虚线口径不一致 */
         const da = (design.devices || []).filter(function (d) { return d.id === n.a.d; })[0];
         return da && da.sheet === no;
       }).length;

@@ -24,6 +24,7 @@ global.window = global;
   'evse-symbollib.js',
   'evse-traceability.js',
   'evse-geocheck.js',
+  'evse-netcheck.js',
   'evse-labelfix.js',
   'evse-render.js',
   'evse-bom.js'

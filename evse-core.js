@@ -17,7 +17,7 @@ window.EVSE_CORE = (function () {
   let RAILS = {};
   'use strict';
 
-  const VERSION = '2.1.0';
+  const VERSION = '2.2.0';
   const GRID = 10;
   const ERC_PIN_TYPES = ['unclassified', 'passive', 'input', 'output', 'bidirectional', 'power_input', 'power_output', 'power_bidirectional', 'no_connect'];
 
@@ -551,27 +551,41 @@ window.EVSE_CORE = (function () {
   };
   /* v2.32: 充电标准描述表（枪端子/协议/电压范围/后台单元命名） */
   const STDDEF = {
-    gb:      { label: '国标 DC 枪', sig: 'gb', terms: ['DC+', 'DC-', 'PE', 'S+', 'S-', 'CC1', 'CC2'], spec: 'GB/T 20234.3 9芯', proto: 'GB/T 27930 CAN 250k', vRange: '200-1000V', a2: '计费与后台通信网关', a2spec: 'OCPP 1.6J', a2title: '通信网关' },
+    gb:      { label: '国标 DC 枪', sig: 'gb', terms: ['DC+', 'DC-', 'PE', 'S+', 'S-', 'CC1', 'CC2', 'A+', 'A-'], spec: 'GB/T 20234.3 9芯', proto: 'GB/T 27930 CAN 250k', vRange: '200-1000V', a2: '计费与后台通信网关', a2spec: 'OCPP 1.6J', a2title: '通信网关' },
     ccs2:    { label: 'CCS2 DC 枪', sig: 'cp', terms: ['DC+', 'DC-', 'PE', 'CP', 'PP'], spec: 'IEC 62196-3 FF', proto: 'DIN 70121 / ISO 15118', vRange: '150-1000V', a2: 'SECC 通信控制器', a2spec: 'HomePlug Green PHY / OCPP', a2title: 'SECC' },
     ccs1:    { label: 'CCS1 DC 枪', sig: 'cp', terms: ['DC+', 'DC-', 'PE', 'CP', 'PP'], spec: 'IEC 62196-3 EE', proto: 'SAE J2847-2 / ISO 15118', vRange: '150-1000V', a2: 'SECC 通信控制器', a2spec: 'HomePlug Green PHY / OCPP', a2title: 'SECC' },
     nacs:    { label: 'NACS DC 枪', sig: 'cp', terms: ['DC+', 'DC-', 'PE', 'CP', 'PP'], spec: 'SAE J3400 5触点', proto: 'ISO 15118 PLC / PWM-CP', vRange: '150-1000V', a2: 'SECC 通信控制器', a2spec: 'HomePlug Green PHY / OCPP', a2title: 'SECC' },
     chademo: { label: 'CHAdeMO 枪', sig: 'chademo', terms: ['DC+', 'DC-', 'PE', 'CP', 'CAN_H', 'CAN_L'], spec: 'CHAdeMO 10针', proto: 'CHAdeMO CAN（车辆主导）', vRange: '50-500V', a2: 'CHAdeMO 后台网关', a2spec: 'CHAdeMO 协议 / OCPP 网关', a2title: '后台网关' },
   };
+  /* FIX-2026-12: 标准 → 电气默认值（输入→设计映射的依据）。
+   * 数值为"项目默认/常规上限"，须以所选枪座手册与当地电网为准；超出只告警（M01/M02），不静默放行。
+   *  acV    : 网侧线电压（GB 380；EU 400；US 480）。可用 params.acV 覆盖
+   *  busV   : 直流母线默认电压（params.busV 显式给出时优先）
+   *  typA/maxA : 连接器常规电流上限 / 绝对上限（> typA 需液冷或大电流枪型；> maxA 视为输入冲突）
+   *  vMin/vMax : 连接器电压范围 */
+  const STD_ELEC = {
+    gb:      { acV: 380, busV: 750, typA: 250, maxA: 800, vMin: 200, vMax: 1000, grid: 'GB 380V 三相四线 TN-S' },
+    ccs2:    { acV: 400, busV: 750, typA: 350, maxA: 500, vMin: 150, vMax: 1000, grid: 'EU 400V/230V' },
+    ccs1:    { acV: 480, busV: 750, typA: 350, maxA: 500, vMin: 150, vMax: 1000, grid: 'US 480V/277V' },
+    nacs:    { acV: 480, busV: 750, typA: 500, maxA: 650, vMin: 150, vMax: 1000, grid: 'US 480V/277V' },
+    chademo: { acV: 400, busV: 500, typA: 200, maxA: 400, vMin: 50, vMax: 500, grid: '400V（日本 200V 须显式给 acV）' }
+  };
   S.gun = function (std, termNames) {
     const face = GUN_FACE[std] || GUN_FACE.ccs2, cx = 96, cy = 60;
-    const d = [['R', 0, 0, 150, 120, 4], ['C', cx, cy, face.r], ['C', cx, cy, face.r - 5]], pins = [];
+    const tp = termNames.length > 7 ? 13 : 15, GH = Math.max(120, 26 + termNames.length * tp + 8); /* FIX-2026-12: 9 芯国标枪端子多于 7 个时拉高符号，避免引脚落在框外 */
+    const d = [['R', 0, 0, 150, GH, 4], ['C', cx, cy, face.r], ['C', cx, cy, face.r - 5]], pins = [];
     face.pins.forEach(function (p) {
       d.push(['C', cx + p[1], cy + p[2], p[3]]);
       if (p[3] >= 5) d.push(['T', cx + p[1], cy + p[2] + 2.6, p[0], 6.2, 'm', 'dim']);
     });
     d.push(['T', 40, 16, (STDDEF[std] || STDDEF.ccs2).label, 8.5, 'm', 'title', 'desc']);
     termNames.forEach(function (nm, i) {
-      const y = 30 + i * 15;
+      const y = 26 + i * tp + (tp === 15 ? 4 : 0);
       d.push(['L', -10, y, 4, y], ['CF', 4, y, 1.6], ['T', 8, y + 2.6, nm, 6.8, 's', 'dim']);
-      const k = nm === 'PE' ? 'PE' : (nm === 'DC+' || nm === 'DC-') ? 'DC' : (nm === 'S+' || nm === 'S-' || nm === 'CP' || nm === 'CAN_H' || nm === 'CAN_L') ? 'COMM' : 'CTL';
+      const k = nm === 'PE' ? 'PE' : (nm === 'DC+' || nm === 'DC-') ? 'DC' : (nm === 'A+' || nm === 'A-') ? 'AUX' : (nm === 'S+' || nm === 'S-' || nm === 'CP' || nm === 'CAN_H' || nm === 'CAN_L') ? 'COMM' : 'CTL';
       pins.push(P(nm, nm, -10, y, 'W', k, 'bi', 0));
     });
-    return { w: 150, h: 120, draw: d, pins: pins, noCross: true, tagAt: { x: 0, y: -34, a: 's' } };
+    return { w: 150, h: GH, draw: d, pins: pins, noCross: true, tagAt: { x: 0, y: -34, a: 's' } };
   };
 
   /* 电子锁 */
@@ -813,7 +827,6 @@ window.EVSE_CORE = (function () {
       moduleKw: 40, ess: false, essKwh: 200, essClusters: 2, coupling: 'dc', busV: 750
     }, par || {});
     p.name = String(p.name || '示范站 直流充电桩');
-    p.busV = Math.max(50, Number(p.busV) || 750);
     p.kw = Math.max(1, Number(p.kw) || 240);
     p.guns = Math.max(1, Math.min(6, Math.round(Number(p.guns) || 2)));
     p.gunA = Math.max(1, Number(p.gunA) || 250);
@@ -824,13 +837,55 @@ window.EVSE_CORE = (function () {
     p.coupling = p.coupling === 'ac' ? 'ac' : 'dc';
     if (!STDDEF[p.std]) p.std = 'gb';
     const SD = STDDEF[p.std];
+    const SE = STD_ELEC[p.std];
     const sig = SD.sig;
     const isGB = sig === 'gb';
-    const acV = 400;
+    const par0 = par || {};
+    /* FIX-2026-12: 网侧电压 / 母线电压随充电标准推导（旧版一律 400V / 750V）；显式给值优先 */
+    const acV = Number(par0.acV) > 0 ? Math.round(Number(par0.acV)) : SE.acV;
+    p.acV = acV;
+    p.busV = Number(par0.busV) > 0 ? Math.max(50, Number(par0.busV)) : SE.busV;
+    p.essC = Math.min(2, Math.max(0.1, Number(par0.essC) || 0.5));        /* 储能功率倍率（C）：假设值 */
+    p.essVbat = Math.min(1500, Math.max(100, Number(par0.essVbat) || 640)); /* 电池簇标称电压：假设 200S LFP */
     const modCount = Math.max(1, Math.ceil(p.kw / p.moduleKw));
     const modShown = Math.min(modCount, 4);
     const gunTerms = SD.terms;
-    const acA = Math.round(p.kw * 1000 / (1.732 * acV * 0.95) + 32);
+    const clN = Math.max(1, p.essClusters);
+    const instKw = modCount * p.moduleKw;                                     /* 实装模块总功率 */
+    const essKw = p.ess ? Math.round(p.essKwh * p.essC) : 0;                  /* 储能变换器功率 */
+    const essIbus = p.ess ? essKw * 1000 / p.essVbat : 0;                     /* 电池侧总电流 */
+    const clI = p.ess ? essIbus / clN : 0;                                    /* 单簇电流 */
+    const gridKw = instKw + (p.ess && p.coupling === 'ac' ? essKw : 0);       /* AC 耦合：电网同时给 PCS 充电 */
+    const acA = Math.ceil(gridKw * 1000 / (1.732 * acV * 0.95) + 32);
+    const modA = Math.round(p.moduleKw * 1000 / (1.732 * acV * 0.95) * 10) / 10;
+    const dcA = instKw * 1000 / p.busV;                                       /* 模块汇流电流 */
+    const busA = (instKw + (p.ess && p.coupling === 'dc' ? essKw : 0)) * 1000 / p.busV; /* 直流母线（DC 耦合含储能） */
+    const rPre = Math.max(10, Math.round(p.essVbat / 20 / 5) * 5);            /* 预充电阻：限流约 20A */
+    const iPre = p.essVbat / rPre;
+    const auxW = isGB ? Math.max(360, Math.ceil((60 + p.guns * 120) * 1.3 / 120) * 120) : 360; /* 12V 辅源：控制 60W + 每枪 A+/A− 12V×10A */
+    /* ---- 输入一致性校核（M 系列）：不静默放行冲突输入 ---- */
+    const checks = [];
+    const chk = function (id, level, msg) { checks.push({ id: id, level: level, msg: msg }); };
+    if (p.gunA > SE.maxA) chk('M01', 'error', '枪额定电流 ' + p.gunA + 'A 超过 ' + SD.label + ' 连接器上限 ' + SE.maxA + 'A，输入冲突，须改选大电流/液冷枪型或降低电流');
+    else if (p.gunA > SE.typA) chk('M01', 'warn', '枪额定电流 ' + p.gunA + 'A 超过 ' + SD.label + ' 常规上限 ' + SE.typA + 'A，需液冷/大电流枪型并以枪座手册复核');
+    if (p.busV > SE.vMax) chk('M02', 'error', '母线电压 ' + p.busV + 'V 超出 ' + SD.label + ' 连接器上限 ' + SE.vMax + 'V');
+    else if (p.busV < SE.vMin) chk('M02', 'error', '母线电压 ' + p.busV + 'V 低于 ' + SD.label + ' 连接器下限 ' + SE.vMin + 'V');
+    if (p.kw < p.moduleKw) chk('M03', 'warn', '额定功率 ' + p.kw + 'kW 小于单模块功率 ' + p.moduleKw + 'kW，按 1 个模块（' + p.moduleKw + 'kW）出图');
+    else if (instKw !== p.kw) chk('M03', 'info', '实装模块 ' + modCount + '×' + p.moduleKw + '=' + instKw + 'kW（额定 ' + p.kw + 'kW 向上取整），线缆/保护按实装功率选型');
+    if (p.guns > modCount) chk('M04', 'warn', '枪数 ' + p.guns + ' 多于模块数 ' + modCount + '：多枪同充时单枪功率不足，须确认功率分配策略');
+    const gunCapKw = p.guns * p.gunA * p.busV / 1000;
+    if (gunCapKw < instKw * 0.999) chk('M05', 'warn', '枪侧总额定功率 ' + Math.round(gunCapKw) + 'kW（' + p.guns + '×' + p.gunA + 'A×' + p.busV + 'V）小于实装 ' + instKw + 'kW，装机功率无法全部输出');
+    if (modCount > modShown) chk('M06', 'info', '图中仅画 ' + modShown + ' 个模块，其余 ' + (modCount - modShown) + ' 个同接线（×' + (modCount - modShown + 1) + '）；保护、导线、BOM 按 ' + modCount + ' 个计');
+    if (p.ess) {
+      if (p.essKwh / clN < 20) chk('M07', 'warn', '单簇容量 ' + Math.round(p.essKwh / clN * 10) / 10 + 'kWh 过小（' + p.essKwh + 'kWh / ' + clN + ' 簇），请核对容量与簇数');
+      chk('M08', 'info', '储能功率按 ' + p.essC + 'C 假设 = ' + essKw + 'kW；电池簇标称 ' + p.essVbat + 'V（假设 ' + Math.round(p.essVbat / 3.2) + 'S LFP）；簇电流 ' + Math.round(clI) + 'A（均为假设，须以电池包参数替换）');
+      if (p.coupling === 'ac') chk('M09', 'info', 'AC 耦合：PCS 接交流母排，网侧电流含 PCS 充电功率（' + essKw + 'kW）；QF1/KM1/XT1 按 ' + acA + 'A 选型');
+      else chk('M09', 'info', 'DC 耦合：储能经双向 DC/DC 接直流母线，母线电流含储能放电功率；WB2 按 ' + Math.round(busA * 1.3) + 'A 选型');
+    } else if (par0.essKwh != null || par0.essClusters != null || par0.coupling != null) {
+      chk('M10', 'info', '储能未启用，储能容量/簇数/耦合方式输入不影响本图');
+    }
+    chk('M11', 'info', '网侧电压 ' + acV + 'V（' + SE.grid + '）；直流母线 ' + p.busV + 'V（' + SD.label + ' 范围 ' + SD.vRange + '）');
+    if (isGB) chk('M12', 'info', '国标枪 A+/A−（低压辅助电源）经 KA 继电器由 CCU 控制供 12V（' + auxW + 'W 辅源）；24V 车型须改 24V 辅源并复核');
     const D = [], N = [];
     const dev = function (o) { if (o && o.sym) normSym(o.sym); o.electrical = normalizeElectrical(o.electrical); D.push(o); return o.id; };
     let netSeq = 0;
@@ -870,7 +925,7 @@ window.EVSE_CORE = (function () {
 
     for (let i = 1; i <= modShown; i++) {
       dev({
-        id: 'M' + i, sheet: SH1, zone: 'Z2', tag: 'M' + i, name: '充电功率模块', spec: p.moduleKw + 'kW ' + SD.vRange + (i === modShown && modCount > modShown ? ' ×' + (modCount - modShown + 1) + '（同接线）' : ''),
+        id: 'M' + i, sheet: SH1, zone: 'Z2', tag: 'M' + i, name: '充电功率模块', spec: p.moduleKw + 'kW ' + SD.vRange + ' · AC ' + acV + 'V ' + modA + 'A' + (i === modShown && modCount > modShown ? ' ×' + (modCount - modShown + 1) + '（同接线）' : ''),
         sym: makeBox({
           w: 150, minH: 96, glyph: 'acdc', title: '充电模块 M' + i, sub: p.moduleKw + 'kW AC/DC',
           top: PHASE4.map(function (nm) { return { n: nm, name: nm, k: 'AC', t: 'in' }; }), /* V12: PE 翻下侧 */
@@ -884,9 +939,9 @@ window.EVSE_CORE = (function () {
     wcTaps.push({ id: 'OUT', wires: ['DC+', 'DC-'], side: 'S', label: '汇流出', gap: 40 });
     dev({ id: 'WBC', sheet: SH1, zone: 'Z3', tag: 'WBC', name: '模块直流汇流排', spec: p.busV + 'V', sym: makeBus({ bars: [{ name: 'DC+', k: 'DC' }, { name: 'DC-', k: 'DC' }], taps: wcTaps, dropPitch: 46 }) });
 
-    dev({ id: 'FU1', sheet: SH1, zone: 'Z3', tag: 'FU1', name: '直流总快速熔断器', spec: 'aR ' + pickA(p.kw * 1000 / p.busV * 1.3) + 'A / 1000VDC', sym: makeFuse({}) });
-    dev({ id: 'TA1', sheet: SH1, zone: 'Z3', tag: 'TA1', name: '直流霍尔电流传感器', spec: '±' + pickA(p.kw * 1000 / p.busV * 1.5) + 'A 开环', sym: S.hall() });
-    dev({ id: 'PJ2', sheet: SH1, zone: 'Z3', tag: 'PJ2', name: '直流电能表', spec: '1000V / ' + pickA(p.kw * 1000 / p.busV * 1.3) + 'A', sym: S.meterDC() });
+    dev({ id: 'FU1', sheet: SH1, zone: 'Z3', tag: 'FU1', name: '直流总快速熔断器', spec: 'aR ' + pickA(dcA * 1.3) + 'A / 1000VDC', sym: makeFuse({}) });
+    dev({ id: 'TA1', sheet: SH1, zone: 'Z3', tag: 'TA1', name: '直流霍尔电流传感器', spec: '±' + pickA(dcA * 1.5) + 'A 开环', sym: S.hall() });
+    dev({ id: 'PJ2', sheet: SH1, zone: 'Z3', tag: 'PJ2', name: '直流电能表', spec: '1000V / ' + pickA(dcA * 1.3) + 'A', sym: S.meterDC() });
     dev({ id: 'RI1', sheet: SH1, zone: 'Z3', tag: 'RI1', name: '直流绝缘监测装置', spec: '判据按 GB/T 18487.1 项目确认', sym: S.imd() });
     dev({ id: 'K0', sheet: SH1, zone: 'Z3', tag: 'K0', name: '泄放接触器', spec: '1P 10A 线圈 DC24V · CCU 主动泄放（全站失电放电需硬件复核）', sym: makeSwitch({ poles: 1, marker: 'km', coil: true, names: ['DC+'], k: 'DC' }) });
     dev({ id: 'RS0', sheet: SH1, zone: 'Z3', tag: 'RS0', name: '母线泄放电阻', spec: '阻值待电容量核算', sym: makeRes({ k: 'DC' }) });
@@ -897,7 +952,7 @@ window.EVSE_CORE = (function () {
     dcTaps.push({ id: 'IN', wires: ['DC+', 'DC-'], side: 'N', label: '模块汇流', gap: 120 });
     dcTaps.push({ id: 'BLD', wires: ['DC+', 'DC-'], side: 'S', label: '泄放', gap: 700 });
     for (let g = 1; g <= p.guns; g++) dcTaps.push({ id: 'G' + g, wires: ['DC+', 'DC-'], side: 'S', label: '枪' + g, gap: 700 });
-    dev({ id: 'WB2', sheet: SH1, zone: 'Z3', tag: 'WB2', name: '充电直流主母线', spec: p.busV + 'V ' + pickA(p.kw * 1000 / p.busV * 1.3) + 'A', sym: makeBus({ bars: [{ name: 'DC+', k: 'DC' }, { name: 'DC-', k: 'DC' }], taps: dcTaps, barPitch: 18, dropPitch: 34 }) });
+    dev({ id: 'WB2', sheet: SH1, zone: 'Z3', tag: 'WB2', name: '充电直流主母线', spec: p.busV + 'V ' + pickA(busA * 1.3) + 'A', sym: makeBus({ bars: [{ name: 'DC+', k: 'DC' }, { name: 'DC-', k: 'DC' }], taps: dcTaps, barPitch: 18, dropPitch: 34 }) });
 
     for (let g = 1; g <= p.guns; g++) {
       dev({ id: 'FU' + (g + 1), sheet: SH1, zone: 'Z4', tag: 'FU' + (g + 1), name: '枪' + g + ' 直流快熔', spec: 'aR ' + pickA(p.gunA * 1.25) + 'A / 1000VDC', sym: makeFuse({}) });
@@ -909,24 +964,26 @@ window.EVSE_CORE = (function () {
       dev({ id: 'KF' + g, sheet: SH1, zone: 'Z4', tag: 'KF' + g, name: '枪' + g + ' 接触器粘连检测', spec: '阻容分压 + ADC（正/负极均覆盖）', sym: S.stickDet() });
       dev({ id: 'SC' + g, sheet: SH1, zone: 'Z4', tag: 'SC' + g, name: '枪' + g + ' 合闸前短路检测', spec: '双继电器 + 光耦隔离', sym: S.scDet() });
       dev({ id: 'XS' + g, sheet: SH1, zone: 'Z4', tag: 'XS' + g, name: '枪' + g + ' 充电连接器', spec: SD.spec + ' ' + p.gunA + 'A', sym: S.gun(p.std, gunTerms) });
+      /* FIX-2026-12: 国标枪 A+/A− 低压辅助电源——经 2P 继电器 KA 由 CCU 控制通断（GB/T 18487.1：握手前不应常带电） */
+      if (isGB) dev({ id: 'KA' + g, sheet: SH1, zone: 'Z4', tag: 'KA' + g, name: '枪' + g + ' 辅助电源继电器（A+/A−）', spec: '2P 10A 触点 12V · 线圈 DC24V · A+/A− 辅助电源（熔断/限流须按枪侧 BMS 取电复核）', sym: makeSwitch({ poles: 2, marker: 'km', coil: true, names: ['A+', 'A-'], k: 'AUX', pitch: 66 }) });
     }
 
     if (p.ess) {
       const cl = Math.max(1, p.essClusters);
       const essTaps = [{ id: 'CV', wires: ['B+', 'B-'], side: 'N', label: '变换器', gap: 120 }];
       for (let i = 1; i <= cl; i++) essTaps.push({ id: 'B' + i, wires: ['B+', 'B-'], side: 'S', label: '簇' + i, gap: 150 }, { id: 'B' + i + 'R', wires: ['B+'], side: 'S', label: '簇' + i + '预充', gap: 300 });
-      dev({ id: 'WB3', sheet: SH1, zone: 'Z5', tag: 'WB3', name: '储能直流母线', spec: '标称 ' + p.busV + 'V ' + Math.round(p.essKwh) + 'kWh', sym: makeBus({ bars: [{ name: 'B+', k: 'ESS' }, { name: 'B-', k: 'ESS' }], taps: essTaps, barPitch: 18, dropPitch: 34 }) });
+      dev({ id: 'WB3', sheet: SH1, zone: 'Z5', tag: 'WB3', name: '储能直流母线', spec: '电池侧标称 ' + p.essVbat + 'V（假设 ' + Math.round(p.essVbat / 3.2) + 'S LFP）' + Math.round(p.essKwh) + 'kWh · ' + pickA(essIbus * 1.25) + 'A', sym: makeBus({ bars: [{ name: 'B+', k: 'ESS' }, { name: 'B-', k: 'ESS' }], taps: essTaps, barPitch: 18, dropPitch: 34 }) });
       for (let i = 1; i <= cl; i++) {
         dev({ id: 'GB' + i, sheet: SH1, zone: 'Z5', tag: 'GB' + i, name: '电池簇 ' + i, spec: Math.round(p.essKwh / cl) + 'kWh LFP', sym: S.battery(i) });
-        dev({ id: 'FB' + i, sheet: SH1, zone: 'Z5', tag: 'FB' + i, name: '簇' + i + ' 熔断器', spec: 'gR ' + pickA(300) + 'A', sym: makeFuse({ k: 'ESS' }) });
-        dev({ id: 'KB' + i + 'P', sheet: SH1, zone: 'Z5', tag: 'KB' + i + 'P', name: '簇' + i + ' 主正接触器', spec: '200A 线圈 DC24V', sym: makeSwitch({ poles: 1, marker: 'km', coil: true, names: ['B+'], k: 'ESS' }) });
-        dev({ id: 'KB' + i + 'N', sheet: SH1, zone: 'Z5', tag: 'KB' + i + 'N', name: '簇' + i + ' 主负接触器', spec: '200A 线圈 DC24V', sym: makeSwitch({ poles: 1, marker: 'km', coil: true, names: ['B-'], k: 'ESS' }) });
-        dev({ id: 'KB' + i + 'R', sheet: SH1, zone: 'Z5', tag: 'KB' + i + 'R', name: '簇' + i + ' 预充接触器', spec: '50A 线圈 DC24V', sym: makeSwitch({ poles: 1, marker: 'km', coil: true, names: ['B+'], k: 'ESS' }) });
-        dev({ id: 'RB' + i, sheet: SH1, zone: 'Z5', tag: 'RB' + i, name: '簇' + i + ' 预充电阻', spec: '200W 30Ω', sym: makeRes({ k: 'ESS' }) });
+        dev({ id: 'FB' + i, sheet: SH1, zone: 'Z5', tag: 'FB' + i, name: '簇' + i + ' 熔断器', spec: 'gR ' + pickA(clI * 1.25) + 'A / 1000VDC', sym: makeFuse({ k: 'ESS' }) });
+        dev({ id: 'KB' + i + 'P', sheet: SH1, zone: 'Z5', tag: 'KB' + i + 'P', name: '簇' + i + ' 主正接触器', spec: pickA(clI * 1.25) + 'A 线圈 DC24V', sym: makeSwitch({ poles: 1, marker: 'km', coil: true, names: ['B+'], k: 'ESS' }) });
+        dev({ id: 'KB' + i + 'N', sheet: SH1, zone: 'Z5', tag: 'KB' + i + 'N', name: '簇' + i + ' 主负接触器', spec: pickA(clI * 1.25) + 'A 线圈 DC24V', sym: makeSwitch({ poles: 1, marker: 'km', coil: true, names: ['B-'], k: 'ESS' }) });
+        dev({ id: 'KB' + i + 'R', sheet: SH1, zone: 'Z5', tag: 'KB' + i + 'R', name: '簇' + i + ' 预充接触器', spec: pickA(iPre * 1.5) + 'A 线圈 DC24V', sym: makeSwitch({ poles: 1, marker: 'km', coil: true, names: ['B+'], k: 'ESS' }) });
+        dev({ id: 'RB' + i, sheet: SH1, zone: 'Z5', tag: 'RB' + i, name: '簇' + i + ' 预充电阻', spec: rPre + 'Ω（预充能量待电容量核算）', sym: makeRes({ k: 'ESS' }) });
       }
       if (p.coupling === 'dc') {
         dev({
-          id: 'M9', sheet: SH1, zone: 'Z5', tag: 'M9', name: '储能双向 DC/DC', spec: Math.round(p.essKwh / 2) + 'kW 级 待复核', sym: makeBox({
+          id: 'M9', sheet: SH1, zone: 'Z5', tag: 'M9', name: '储能双向 DC/DC', spec: essKw + 'kW（' + p.essC + 'C 假设）· 电池侧 ' + p.essVbat + 'V ↔ 母线 ' + p.busV + 'V', sym: makeBox({
             w: 140, minH: 100, glyph: 'dcdc', title: '双向 DC/DC', sub: '储能 ↔ 充电母线',
             left: [{ n: 'B+', name: 'B+', k: 'ESS', t: 'in' }, { n: 'B-', name: 'B-', k: 'ESS', t: 'in' }],
             right: [{ n: 'DC+', name: 'DC+', k: 'DC', t: 'out' }, { n: 'DC-', name: 'DC-', k: 'DC', t: 'out' }],
@@ -935,7 +992,7 @@ window.EVSE_CORE = (function () {
         });
       } else {
         dev({
-          id: 'M9', sheet: SH1, zone: 'Z5', tag: 'M9', name: '储能双向变流器 PCS', spec: Math.round(p.essKwh / 2) + 'kW 级 待复核', sym: makeBox({
+          id: 'M9', sheet: SH1, zone: 'Z5', tag: 'M9', name: '储能双向变流器 PCS', spec: essKw + 'kW（' + p.essC + 'C 假设）· 电池侧 ' + p.essVbat + 'V ↔ AC ' + acV + 'V', sym: makeBox({
             w: 140, minH: 110, glyph: 'dcac', title: 'PCS', sub: '储能 ↔ 交流母排',
             left: [{ n: 'B+', name: 'B+', k: 'ESS', t: 'in' }, { n: 'B-', name: 'B-', k: 'ESS', t: 'in' }],
             right: PHASE4.map(function (nm) { return { n: nm, name: nm, k: 'AC', t: 'out' }; }),
@@ -960,7 +1017,7 @@ window.EVSE_CORE = (function () {
       right: [{ n: 'V+', name: '12V+', k: 'AUX', t: 'out' }, { n: 'V-', name: '12V-', k: 'AUX', t: 'out' }]
     });
     t2sym.conductPairs = [['L', 'V+'], ['N', 'V-']];
-    dev({ id: 'T2', sheet: SH2, zone: 'Z7', tag: 'T2', name: '开关电源 DC12V', spec: '360W 12V', sym: t2sym });
+    dev({ id: 'T2', sheet: SH2, zone: 'Z7', tag: 'T2', name: '开关电源 DC12V', spec: auxW + 'W 12V', sym: t2sym });
     const COILS = [{ id: 'KM1' }, { id: 'K0' }];
     for (let g = 1; g <= p.guns; g++) COILS.push({ id: 'K' + g + 'P' }, { id: 'K' + g + 'N' });
     if (p.ess) for (let i = 1; i <= Math.max(1, p.essClusters); i++) COILS.push({ id: 'KB' + i + 'P' }, { id: 'KB' + i + 'N' }, { id: 'KB' + i + 'R' });
@@ -1013,6 +1070,7 @@ window.EVSE_CORE = (function () {
       ccuRight.push({ n: 'Y' + g + '.3', name: 'YV' + g, k: 'CTL', t: 'out' });
       ccuRight.push({ n: 'Y' + g + '.4', name: 'YV' + g + '-FB', k: 'CTL', t: 'in' });
       ccuRight.push({ n: 'Y' + g + '.5', name: 'SC' + g + '-EN', k: 'CTL', t: 'out' });
+      if (isGB) ccuRight.push({ n: 'Y' + g + '.6', name: 'KA' + g, k: 'CTL', t: 'out' });
       if (sig === 'cp') {
         ccuRight.push({ n: 'G' + g + '.1', name: 'PP-状态' + g, k: 'CTL', t: 'in' });
         ccuRight.push({ n: 'G' + g + '.2', name: '二极管存在' + g, k: 'CTL', t: 'in' });
@@ -1107,7 +1165,12 @@ window.EVSE_CORE = (function () {
 
     /* 模块交流进线 + 直流汇流 */
     for (let i = 1; i <= modShown; i++) {
-      PHASE4.forEach(function (nm) { net(pin('WB1', 'M' + i + '.' + nm), pin('M' + i, nm), 'AC', { name: 'AC-M' + i + '-' + nm }); });
+      /* FIX-2026-12: 每个模块 AC 支路加 4P 断路器 QM{i}（旧版模块直接挂母排：一个模块内部短路只能由总进线 QF1 切除，且无法单模块检修隔离） */
+      dev({ id: 'QM' + i, sheet: SH1, zone: 'Z2', tag: 'QM' + i, name: 'M' + i + ' 交流支路断路器', spec: '4P ' + pickA(modA * 1.25) + 'A C 曲线 Icu 待短路计算' + (i === modShown && modCount > modShown ? ' ×' + (modCount - modShown + 1) + '（同接线）' : ''), sym: makeSwitch({ poles: 4, marker: 'cb' }) });
+      PHASE4.forEach(function (nm, j) {
+        net(pin('WB1', 'M' + i + '.' + nm), pin('QM' + i, String(2 * j + 1)), 'AC', { name: 'AC-M' + i + '-' + nm + '-IN' });
+        net(pin('QM' + i, String(2 * j + 2)), pin('M' + i, nm), 'AC', { name: 'AC-M' + i + '-' + nm });
+      });
       net(pin('PE1', 'M' + i + '.PE'), pin('M' + i, 'PE'), 'PE', { name: 'PE-M' + i });
       net(pin('M' + i, 'DC+'), pin('WBC', 'M' + i + '.DC+'), 'DC', { name: 'DC-M' + i + '-P' });
       net(pin('M' + i, 'DC-'), pin('WBC', 'M' + i + '.DC-'), 'DC', { name: 'DC-M' + i + '-N' });
@@ -1134,6 +1197,10 @@ window.EVSE_CORE = (function () {
       net(pin('WB2', 'G' + g + '.DC-'), pin('K' + g + 'N', '1'), 'DC', { name: 'DC-G' + g + '-KN' });
       net(pin('K' + g + 'N', '2'), pin('XS' + g, 'DC-'), 'DC', { name: 'DC-G' + g + '-KN-GUN', wire: '枪线 DC-' });
       net(pin('PE1', 'G' + g + '.PE'), pin('XS' + g, 'PE'), 'PE', { name: 'PE-G' + g });
+      if (isGB) {
+        net(pin('KA' + g, '2'), pin('XS' + g, 'A+'), 'AUX', { name: 'AUX-G' + g + '-A+', wire: '枪线 A+' });
+        net(pin('KA' + g, '4'), pin('XS' + g, 'A-'), 'AUX', { name: 'AUX-G' + g + '-A-', wire: '枪线 A-' });
+      }
       /* 粘连检测：正/负极接触器进出侧四点采样（V-ST-01） */
       net(pin('K' + g + 'P', '1'), pin('KF' + g, '1'), 'DC', { name: 'DET-G' + g + '-KP-IN' });
       net(pin('K' + g + 'P', '2'), pin('KF' + g, '2'), 'DC', { name: 'DET-G' + g + '-KP-OUT' });
@@ -1162,11 +1229,19 @@ window.EVSE_CORE = (function () {
       net(pin('WB3', 'CV.B+'), pin('M9', 'B+'), 'ESS', { name: 'ESS-CV-P' });
       net(pin('WB3', 'CV.B-'), pin('M9', 'B-'), 'ESS', { name: 'ESS-CV-N' });
       net(pin('PE1', 'ESS.PE'), pin('M9', 'PE'), 'PE', { name: 'PE-M9' });
+      /* FIX-2026-12: 储能变换器与母线之间加断路器 QM9（隔离 + 短路保护）。旧版 M9 直接挂母线，检修/故障时无法单独隔离 */
       if (p.coupling === 'dc') {
-        net(pin('M9', 'DC+'), pin('WB2', 'ESS.DC+'), 'DC', { name: 'DC-ESS-IN-P' });
-        net(pin('M9', 'DC-'), pin('WB2', 'ESS.DC-'), 'DC', { name: 'DC-ESS-IN-N' });
+        dev({ id: 'QM9', sheet: SH1, zone: 'Z5', tag: 'QM9', name: '储能变换器直流断路器', spec: '2P DC1000V ' + pickA(essKw * 1000 / p.busV * 1.25) + 'A（隔离+短路保护，须直流分断能力）', sym: makeSwitch({ poles: 2, marker: 'cb', names: ['DC+', 'DC-'], k: 'DC', pitch: 34 }) });
+        net(pin('M9', 'DC+'), pin('QM9', '2'), 'DC', { name: 'DC-ESS-IN-P' });
+        net(pin('QM9', '1'), pin('WB2', 'ESS.DC+'), 'DC', { name: 'DC-ESS-IN-P-BUS' });
+        net(pin('M9', 'DC-'), pin('QM9', '4'), 'DC', { name: 'DC-ESS-IN-N' });
+        net(pin('QM9', '3'), pin('WB2', 'ESS.DC-'), 'DC', { name: 'DC-ESS-IN-N-BUS' });
       } else {
-        PHASE4.forEach(function (nm) { net(pin('M9', nm), pin('WB1', 'PCS.' + nm), 'AC', { name: 'AC-PCS-' + nm }); });
+        dev({ id: 'QM9', sheet: SH1, zone: 'Z5', tag: 'QM9', name: '储能变流器交流断路器', spec: '4P ' + pickA(essKw * 1000 / (1.732 * acV * 0.95) * 1.25) + 'A C 曲线 Icu 待短路计算', sym: makeSwitch({ poles: 4, marker: 'cb' }) });
+        PHASE4.forEach(function (nm, j) {
+          net(pin('M9', nm), pin('QM9', String(2 * j + 2)), 'AC', { name: 'AC-PCS-' + nm });
+          net(pin('QM9', String(2 * j + 1)), pin('WB1', 'PCS.' + nm), 'AC', { name: 'AC-PCS-' + nm + '-BUS' });
+        });
       }
     }
 
@@ -1279,6 +1354,10 @@ window.EVSE_CORE = (function () {
       xnet(pin('YV' + g, 'FB1'), pin('A1', 'Y' + g + '.4'), 'CTL', 'CTL-YV' + g + '-FB');
       xnet(pin('YV' + g, 'FB2'), pin('WB4', 'FB' + g + '.24V-'), 'AUX', 'AUX-YV' + g + '-FB-N'); /* AUDIT-FIX(P1): 同域回线 */
       if (sig === 'gb') {
+        xnet(pin('WB4', 'KA' + g + '.12V+'), pin('KA' + g, '1'), 'AUX', 'AUX-KA' + g + '-P');
+        xnet(pin('WB4', 'KA' + g + '.12V-'), pin('KA' + g, '3'), 'AUX', 'AUX-KA' + g + '-N');
+        xnet(pin('A1', 'Y' + g + '.6'), pin('KA' + g, 'A1'), 'CTL', 'CTL-KA' + g);
+        xnet(pin('WB4', 'CKA' + g + '.24VS-'), pin('KA' + g, 'A2'), 'AUX', 'AUX-KA' + g + '-COIL-N'); /* 经 SR1 极1 安全回线 */
         xnet(pin('XS' + g, 'S+'), pin('CG' + g, 'S+'), 'COMM', 'COMM-G' + g + '-S+');
         xnet(pin('XS' + g, 'S-'), pin('CG' + g, 'S-'), 'COMM', 'COMM-G' + g + '-S-');
         xnet(pin('XS' + g, 'CC1'), pin('CG' + g, 'CC1'), 'CTL', 'CTL-G' + g + '-CC1');
@@ -1468,6 +1547,8 @@ window.EVSE_CORE = (function () {
 
     return {
       version: VERSION, params: p, modCount: modCount, modShown: modShown, acA: acA,
+      derived: { acV: acV, busV: p.busV, instKw: instKw, modA: modA, dcA: Math.round(dcA * 10) / 10, busA: Math.round(busA * 10) / 10, essKw: essKw, essVbat: p.essVbat, essIbus: Math.round(essIbus * 10) / 10, clusterA: Math.round(clI * 10) / 10, gridKw: gridKw, auxW: auxW, connector: { typA: SE.typA, maxA: SE.maxA, vMin: SE.vMin, vMax: SE.vMax } },
+      inputChecks: checks,
       sheets: [{ no: 1, id: 'S1', title: '一次主回路 · 交流进线 / 功率变换 / 直流保护 / 枪回路 / 储能' },
         { no: 2, id: 'S2', title: '二次回路 · 辅助电源 / 控制 / 通信 / 安全联锁' }],
       devices: D, nets: N,

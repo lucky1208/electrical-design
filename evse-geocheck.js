@@ -70,18 +70,20 @@ window.EVSE_GEOMCHECK = (function () {
       if (dv.sym && dv.sym.isBus) return; /* 母排是线状图形，可带跨越通过，不作为实体框 */
       const w = Number(dv.sym.w) || 0, h = Number(dv.sym.h) || 0;
       if (w <= 0 || h <= 0) return; /* 细长符号（熔断器/电阻）未覆盖，与报告口径一致 */
-      list.push({ id: dv.id, sheet: dv.sheet, x: dv.x - 8, y: dv.y - 8, w: w + 16, h: h + 16 });
+      /* 电源旗标是 10px 高的小字形：外框净空取 3px（压字即错）；其它器件仍取 8px（V7-PIN4 口径） */
+      const pad = dv.pwr ? 3 : 8;
+      list.push({ id: dv.id, sheet: dv.sheet, x: dv.x - pad, y: dv.y - pad, w: w + pad * 2, h: h + pad * 2 });
     });
     return list;
   }
 
-  function iso(g) {
-    /* 返回能覆盖 (x,y) 的最小 ISO A 图幅名（考虑 1:1 出图） */
-    const A = { A4: [297, 210], A3: [420, 297], A2: [594, 420], A1: [841, 594], A0: [1189, 841] };
-    const order = ['A4', 'A3', 'A2', 'A1', 'A0'];
-    for (let i = 0; i < order.length; i++) {
-      const [w, h] = A[order[i]];
-      if (g <= Math.max(w / MM_PER_UNIT, h / MM_PER_UNIT)) return order[i];
+  function iso(wmm, hmm) {
+    /* FIX-2026-12: 返回能 1:1 容纳 wmm×hmm（单位：毫米）的最小 ISO A 图幅名。
+       旧版把毫米值再除以 MM_PER_UNIT 比较（单位混淆），2378×1682 mm（2A0）被误判成 "A1"，pagesOverA0 恒为 0。 */
+    const A = [['A4', 297, 210], ['A3', 420, 297], ['A2', 594, 420], ['A1', 841, 594], ['A0', 1189, 841]];
+    const lo = Math.min(wmm, hmm), hi = Math.max(wmm, hmm);
+    for (let i = 0; i < A.length; i++) {
+      if (hi <= A[i][1] && lo <= A[i][2]) return A[i][0];
     }
     return '>A0';
   }
@@ -160,7 +162,7 @@ window.EVSE_GEOMCHECK = (function () {
       const FR = s.frame || {};
       const wmm = Math.round((Number(FR.w) || 0) * MM_PER_UNIT), hmm = Math.round((Number(FR.h) || 0) * MM_PER_UNIT);
       const maxSide = Math.max(wmm, hmm);
-      out.pages.push({ no: s.no, id: s.id, wmm: wmm, hmm: hmm, minISO: iso(maxSide), a3scale: maxSide > 420 ? Math.round(420 / maxSide * 1000) / 1000 : 1, tagMM_at_A3: Math.round(11 * MM_PER_UNIT * (maxSide > 420 ? 420 / maxSide : 1) * 100) / 100 });
+      out.pages.push({ no: s.no, id: s.id, wmm: wmm, hmm: hmm, minISO: iso(wmm, hmm), a3scale: maxSide > 420 ? Math.round(420 / maxSide * 1000) / 1000 : 1, tagMM_at_A3: Math.round(11 * MM_PER_UNIT * (maxSide > 420 ? 420 / maxSide : 1) * 100) / 100 });
     });
 
     out.summary = {

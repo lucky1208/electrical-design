@@ -1,6 +1,6 @@
 {
   "schema": "evse-e2e-baseline/v1",
-  "generatedAt": "2026-12-09T13:59:06.826Z",
+  "generatedAt": "2026-12-26T06:34:27.308Z",
   "note": "违规计数只允许下降。修复后运行 node scripts/audit-snapshot.js --update-baseline。",
   "scenarios": {
     "evse": {
@@ -18,27 +18,24 @@
         "essClusters": 2,
         "coupling": "dc"
       },
-      "devices": 229,
-      "nets": 323,
-      "wires": 289,
+      "devices": 246,
+      "nets": 355,
+      "wires": 317,
       "unrouted": 0,
       "grade": "D",
       "status": "BLOCKED",
       "blocking": [
-        "C03",
         "C05",
         "C14",
         "C15"
       ],
       "violations": {
-        "C03": 2,
         "C15": 1,
         "C16": 1,
-        "F06": 1,
-        "E06": 153,
+        "E06": 164,
         "C05": 2,
         "C14": 1,
-        "C08": 15,
+        "C08": 21,
         "G08": 1
       }
     },
@@ -64,8 +61,7 @@
         "C15": 1,
         "C16": 1,
         "F06": 1,
-        "E06": 815,
-        "F07": 7
+        "E06": 815
       }
     },
     "starring": {
