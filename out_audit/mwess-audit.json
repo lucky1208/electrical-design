@@ -1,6 +1,6 @@
 {
   "schema": "evse-audit-snapshot/v1",
-  "generatedAt": "2026-12-26T06:49:53.116Z",
+  "generatedAt": "2026-12-27T14:11:35.678Z",
   "scenario": {
     "key": "mwess",
     "name": "MWESS 默认（7 页）",
@@ -8,7 +8,7 @@
       "family": "mwess"
     }
   },
-  "ms": 626385,
+  "ms": 473263,
   "devices": 860,
   "nets": 1270,
   "wires": 996,

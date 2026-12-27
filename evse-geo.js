@@ -4501,6 +4501,127 @@ window.EVSE_GEO = (function () {
     return n;
   }
 
+  /* ============================================================
+   * FIX-2026-12b: 通用“引脚进线方向”后处理（evse 族；只改 wire.pts，不改网表）
+   *   · 由 EVSE_GEOMCHECK 定位端子压线 / 电源旗标穿体；
+   *   · 对相关 wire 的端点按引脚朝外方向生成 L 形 dogleg 候选（L=10..104）；
+   *   · 用 repairVec（audit）硬指标计数 + geocheck 计数验收：目标计数下降、
+   *     其余硬指标不恶化才采用；否则原样回退。
+   *   · 若候选只新增 C05 相邻间距冲突，尝试 separateParallel 让邻线让位后复验。
+   * ============================================================ */
+  const _DG_DIR = { N: [0, -1], S: [0, 1], W: [-1, 0], E: [1, 0] };
+  function _dgSimplify(pts) {
+    const p = [pts[0].slice()];
+    for (let i = 1; i < pts.length; i++) {
+      const q = pts[i];
+      if (Math.abs(q[0] - p[p.length - 1][0]) < 1e-6 && Math.abs(q[1] - p[p.length - 1][1]) < 1e-6) continue;
+      p.push(q.slice());
+    }
+    let changed = true;
+    while (changed && p.length > 2) {
+      changed = false;
+      for (let i = 1; i < p.length - 1; i++) {
+        const a = p[i - 1], b = p[i], c = p[i + 1];
+        if ((Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(b[0] - c[0]) < 1e-6) || (Math.abs(a[1] - b[1]) < 1e-6 && Math.abs(b[1] - c[1]) < 1e-6)) { p.splice(i, 1); changed = true; break; }
+      }
+    }
+    for (let i = 0; i + 1 < p.length; i++) if (Math.abs(p[i][0] - p[i + 1][0]) > 1e-6 && Math.abs(p[i][1] - p[i + 1][1]) > 1e-6) return null;
+    return p;
+  }
+  function _dgVec(design) {
+    const r = repairVec(design);
+    const s = (design.geocheck && design.geocheck.summary) || {};
+    return { c02: r.c02, c03: r.c03, c05: r.c05, c07: r.c07, c10: r.c10, c11: r.c11, c12: r.c12, c13: r.c13, c14: r.c14,
+      pin: s.distinctPinCrossings | 0, body: s.bodyCrossings | 0, off: s.endpointOff | 0, nonOrtho: s.nonOrtho | 0 };
+  }
+  function _dgNoWorse(b, n) {
+    return n.c02 <= b.c02 && n.c03 <= b.c03 && n.c05 <= b.c05 && n.c07 <= b.c07 && n.c10 <= b.c10 &&
+      n.c11 <= b.c11 && n.c12 <= b.c12 && n.c13 <= b.c13 && n.c14 <= b.c14 && n.off <= b.off && n.nonOrtho <= b.nonOrtho;
+  }
+  function _dgCandidates(pts, v) {
+    const out = [], last = pts.length - 1, E = pts[last];
+    const Ls = [10, 18, 24, 36, 50];
+    for (let li = 0; li < Ls.length; li++) {
+      const L = Ls[li];
+      const A = [E[0] + v[0] * L, E[1] + v[1] * L];
+      for (let mode = 0; mode < 2; mode++) {
+        if (mode === 1 && last < 2) continue;
+        const base = mode === 0 ? pts.slice(0, last) : pts.slice(0, last - 1);
+        if (!base.length) continue;
+        const C = base[base.length - 1];
+        const aligned = Math.abs(C[0] - A[0]) < 1e-6 || Math.abs(C[1] - A[1]) < 1e-6;
+        const shapes = aligned ? [[A, E]] : [[[A[0], C[1]], A, E], [[C[0], A[1]], A, E]];
+        for (let si = 0; si < shapes.length; si++) {
+          const cand = _dgSimplify(base.concat(shapes[si].map(function (p) { return [p[0], p[1]]; })));
+          if (cand && cand.length >= 2) out.push(cand);
+        }
+      }
+    }
+    return out;
+  }
+  function postFixDoglegs(design) {
+    if (!window.EVSE_GEOMCHECK || !design || !design.params || design.params.family !== 'evse') return 0;
+    let fixed = 0;
+    for (let ph = 0; ph < 2; ph++) {
+      const mode = ph === 0 ? 'pin' : 'body';
+      for (let iter = 0; iter < 16; iter++) {
+        const base = _dgVec(design);
+        if (!(mode === 'pin' ? base.pin : base.body)) break;
+        const gc = design.geocheck || {};
+        const crosses = mode === 'pin' ? (gc.pinCrossings || []) : (gc.bodyCrossings || []);
+        const wires = [];
+        crosses.forEach(function (c) { if (c && c.wire && wires.indexOf(c.wire) < 0) wires.push(c.wire); });
+        let accepted = false;
+        for (let wi = 0; wi < wires.length && !accepted; wi++) {
+          const w = design.wires.filter(function (x) { return x.id === wires[wi]; })[0];
+          if (!w || !w.pts || w.pts.length < 2) continue;
+          const n = netById(design, w.net);
+          if (!n) continue;
+          for (let end = 0; end < 2 && !accepted; end++) {
+            const pts = w.pts.map(function (p) { return p.slice(); });
+            const E = end === 0 ? pts[0] : pts[pts.length - 1];
+            let ep = null;
+            [n.a, n.b].forEach(function (e) { const a = pinAbs(design.map, e); if (a && Math.abs(a.x - E[0]) < 0.8 && Math.abs(a.y - E[1]) < 0.8 && !ep) ep = e; });
+            if (!ep) continue;
+            const dv = design.map[ep.d];
+            const pin = dv && dv.sym && (dv.sym.pins || []).filter(function (p) { return String(p.n) === String(ep.p); })[0];
+            if (!pin) continue;
+            const v = _DG_DIR[pin.d]; if (!v) continue;
+            const work = end === 0 ? pts.slice().reverse() : pts;
+            const cands = _dgCandidates(work, v);
+            for (let ci = 0; ci < cands.length && !accepted; ci++) {
+              const newPts = end === 0 ? cands[ci].slice().reverse() : cands[ci];
+              const snap = JSON.parse(JSON.stringify(design.wires.map(function (x) { return x.pts; })));
+              w.pts = newPts;
+              /* 先做廉价预筛：只算独立几何验证器（不做全量 audit）。未降低压线/穿体就直接回退。 */
+              const gsum = ((window.EVSE_GEOMCHECK.check(design) || {}).summary) || {};
+              const gp = gsum.distinctPinCrossings | 0, gb = gsum.bodyCrossings | 0;
+              const cheapToward = mode === 'pin' ? (gp < base.pin && gb <= base.body) : (gb < base.body && gp <= base.pin);
+              if (!cheapToward) {
+                for (let k = 0; k < design.wires.length; k++) design.wires[k].pts = snap[k].map(function (q) { return q.slice(); });
+                continue;
+              }
+              let nv = _dgVec(design);
+              const toward = mode === 'pin' ? (nv.pin < base.pin && nv.body <= base.body) : (nv.body < base.body && nv.pin <= base.pin);
+              let ok = toward && _dgNoWorse(base, nv);
+              if (!ok && toward && nv.c05 > base.c05) {
+                try { separateParallel(design); } catch (e) { /* ignore */ }
+                nv = _dgVec(design);
+                ok = (mode === 'pin' ? (nv.pin < base.pin && nv.body <= base.body) : (nv.body < base.body && nv.pin <= base.pin)) && _dgNoWorse(base, nv);
+              }
+              if (ok) { accepted = true; fixed++; design._doglegFixes = (design._doglegFixes || 0) + 1; }
+              else {
+                for (let k = 0; k < design.wires.length; k++) design.wires[k].pts = snap[k].map(function (q) { return q.slice(); });
+              }
+            }
+          }
+        }
+        if (!accepted) break;
+      }
+    }
+    return fixed;
+  }
+
   function generate(params) {
     let d;
     const report = function (text) { if (typeof globalThis !== 'undefined' && typeof globalThis.__EVSE_PROGRESS === 'function') globalThis.__EVSE_PROGRESS(String(text)); };
@@ -4584,10 +4705,10 @@ window.EVSE_GEO = (function () {
     d.flagsMoved = relocateFlags(d);
     crossings(d);
     report('正在完成禁布区、重叠与 ERC/DRC 审计');
-    crossings(d); if (window.EVSE_DEVICELIB) window.EVSE_DEVICELIB.apply(d); if (window.EVSE_SYMBOLLIB) window.EVSE_SYMBOLLIB.apply(d); if (window.EVSE_TRACEABILITY) d.traceability = window.EVSE_TRACEABILITY.matrix(d); applyNetLabels(d); applyISO(d); audit(d);
+    crossings(d); if (window.EVSE_DEVICELIB) window.EVSE_DEVICELIB.apply(d); if (window.EVSE_SYMBOLLIB) window.EVSE_SYMBOLLIB.apply(d); if (window.EVSE_TRACEABILITY) d.traceability = window.EVSE_TRACEABILITY.matrix(d); applyNetLabels(d); d.doglegFixed = postFixDoglegs(d); applyISO(d); audit(d);
     if (window.EVSE_GEO) window.EVSE_GEO.lastDesign = d; /* V5-EX1: 导出模块取当前方案 */
     return d;
   }
 
-  return { MIN_CLEAR, ESC, SNAP, place, route, routeNets, separate, snapEnds, forceOrtho, crossings, detouch, reroute, rerouteDevice, hubAlign, dragSegment, dragJunction, audit, generate, repairBodyCross, fixEndApproach, relocateFlags, separateParallel, snapNearOrtho, segsOf, pinAbs, pinOf, rotateDev: function (design, id) { const d = design.map[id]; if (!d) return false; d.rot = ((d.rot || 0) + 90) % 360; return true; }, devDims: devDims, RUBRIC, textBands, overlap, labelBandOf: labelBand, hitRectOf: function (s, b) { return hitRect(s, { x: b.x, y: b.y, w: b.w, h: b.h }); } };
+  return { MIN_CLEAR, ESC, SNAP, place, route, routeNets, separate, snapEnds, forceOrtho, crossings, detouch, reroute, rerouteDevice, hubAlign, dragSegment, dragJunction, audit, generate, repairBodyCross, fixEndApproach, relocateFlags, separateParallel, postFixDoglegs, snapNearOrtho, segsOf, pinAbs, pinOf, rotateDev: function (design, id) { const d = design.map[id]; if (!d) return false; d.rot = ((d.rot || 0) + 90) % 360; return true; }, devDims: devDims, RUBRIC, textBands, overlap, labelBandOf: labelBand, hitRectOf: function (s, b) { return hitRect(s, { x: b.x, y: b.y, w: b.w, h: b.h }); } };
 })();
