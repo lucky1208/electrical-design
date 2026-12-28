@@ -343,6 +343,7 @@
       <div class="dcol" style="flex:1;min-width:320px">
         <div class="lbl">设计输入</div>
         <div id="fields"></div>
+        <div id="inputChecks" style="margin:4px 0 6px;font-size:11px;line-height:1.55"></div>
         <button class="gen" id="bGen" style="max-width:360px">确定性重新生成</button>
       </div>
     </div>
@@ -852,6 +853,14 @@
     });
   }
   function generate(fit) {
+    if ((ST.params.family || 'evse') === 'evse') {
+      var _ic = evseInputChecks();
+      var _errs = _ic.filter(function (c) { return c.level === 'error'; });
+      if (_errs.length) {
+        renderInputChecks();
+        throw new Error('输入检查未通过，禁止生成：' + _errs.map(function (c) { return c.id + ' ' + c.msg; }).join('；'));
+      }
+    }
     var oldParams = JSON.parse(JSON.stringify(ST.params || {}));
     ST.params = normalizeParams(ST.params.family, ST.params);
     delete ST.params.custom;
@@ -1968,6 +1977,31 @@
         msg('参数已修改：点击「确定性重新生成」更新图纸');
       });
     });
+    renderInputChecks();
+  }
+  /* 2026-12: M01–M12 输入一致性检查接到表单（此前只在生成后的审计清单里）。
+   * 计算走 evse-core.build()（快）；错误级在 generate() 入口阻止出图，警告级放行但提示。 */
+  function evseInputChecks() {
+    if (!window.EVSE_CORE || !window.EVSE_CORE.build || (ST.params.family || 'evse') !== 'evse') return [];
+    try {
+      var d0 = window.EVSE_CORE.build(normalizeParams('evse', ST.params));
+      return d0.inputChecks || [];
+    } catch (e) {
+      return [{ id: 'INPUT', level: 'error', msg: '输入检查失败：' + ((e && e.message) || e) }];
+    }
+  }
+  function renderInputChecks() {
+    var el = $('inputChecks'); if (!el) return;
+    var list = evseInputChecks();
+    var show = list.filter(function (c) { return c.level === 'error' || c.level === 'warn'; });
+    if (!show.length) {
+      el.innerHTML = '<span style="color:#6f7a87">输入检查：通过' + (list.length ? '（' + list.length + ' 条说明）' : '') + '</span>';
+      return;
+    }
+    el.innerHTML = show.map(function (c) {
+      var col = c.level === 'error' ? '#D42A2A' : '#E08600';
+      return '<div style="color:' + col + '"><b>' + esc(c.id) + (c.level === 'error' ? ' 错误' : ' 注意') + '</b> ' + esc(c.msg) + '</div>';
+    }).join('');
   }
   function calcStatusText(st) {
     return { pass: '通过', assumed: '假设', warn: '注意', fail: '不通过', unknown: '待证据', na: '不适用' }[st] || st;
