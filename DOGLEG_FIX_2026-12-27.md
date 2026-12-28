@@ -47,3 +47,10 @@
 - `npm run test:e2e` → 4/4 通过（evse 633s；mwess 473s；starring 53s；grouping 44s）。
 - 单测 78/78 通过。
 - 代价：EVSE 生成 282s → 633s（dogleg 每候选需 audit，已做 geocheck 预筛 + 缩减 L 候选；仍重，后续可优化为局部检查）。
+
+## 2026-12-28 追加：M01–M12 接到输入表单
+
+`index.html`：设计输入区新增 `#inputChecks`（`renderFields()` 末尾调用 `renderInputChecks()`，字段一改即重算）；
+检查来自 `EVSE_CORE.build(normalizeParams('evse', ST.params)).inputChecks`。错误级红色、警告级橙色、无则显示通过；
+`generate()` 入口遇到 error 级直接 throw（runBusy 显示“生成失败：输入检查未通过，禁止生成：…”），不再出图；
+警告级仅提示、可继续生成。此前 M01–M12 只在生成后的审计清单中出现。

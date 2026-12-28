@@ -1,6 +1,6 @@
 {
   "schema": "evse-audit-snapshot/v1",
-  "generatedAt": "2026-12-27T14:03:42.402Z",
+  "generatedAt": "2026-12-28T13:45:50.688Z",
   "scenario": {
     "key": "evse",
     "name": "EVSE 默认（双枪 + 储能）",
@@ -18,7 +18,7 @@
       "coupling": "dc"
     }
   },
-  "ms": 633167,
+  "ms": 533843,
   "devices": 246,
   "nets": 355,
   "wires": 317,

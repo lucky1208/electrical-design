@@ -1,6 +1,6 @@
 {
   "schema": "evse-e2e-baseline/v1",
-  "generatedAt": "2026-12-26T06:34:27.308Z",
+  "generatedAt": "2026-12-28T13:57:19.029Z",
   "note": "违规计数只允许下降。修复后运行 node scripts/audit-snapshot.js --update-baseline。",
   "scenarios": {
     "evse": {
@@ -33,9 +33,9 @@
         "C15": 1,
         "C16": 1,
         "E06": 164,
-        "C05": 2,
+        "C05": 1,
         "C14": 1,
-        "C08": 21,
+        "C08": 20,
         "G08": 1
       }
     },

@@ -1,6 +1,6 @@
 {
   "schema": "evse-audit-snapshot/v1",
-  "generatedAt": "2026-12-27T14:12:29.053Z",
+  "generatedAt": "2026-12-28T13:56:20.543Z",
   "scenario": {
     "key": "starring",
     "name": "星环架构 默认（6 页）",
@@ -8,7 +8,7 @@
       "family": "starring"
     }
   },
-  "ms": 53366,
+  "ms": 67583,
   "devices": 454,
   "nets": 586,
   "wires": 529,
