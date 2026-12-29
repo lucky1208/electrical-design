@@ -4622,6 +4622,62 @@ window.EVSE_GEO = (function () {
     return fixed;
   }
 
+  /* FIX-2026-12c: 电源旗标重摆（evse）。dogleg 后仍有穿旗标时，枚举宿主引脚附近网格位置 +
+     重建旗标短接线，geocheck 预筛（body 降、pin 不增）→ repairVec 验收（硬指标不恶化）才移动。 */
+  function postFixFlagRelocate(design) {
+    if (!window.EVSE_GEOMCHECK || !design || !design.params || design.params.family !== 'evse') return 0;
+    let moved = 0;
+    for (let round = 0; round < 4; round++) {
+      _dgVec(design);
+      const gc = design.geocheck || {};
+      const list = (gc.bodyCrossings || []).filter(function (c) { return c && c.dev; });
+      let any = false;
+      for (let i = 0; i < list.length && !any; i++) {
+        const fid = list[i].dev;
+        const f = design.devices.filter(function (x) { return x.id === fid; })[0];
+        if (!f || !f.pwr || !f.sym) continue;
+        const n = design.nets.filter(function (x) { return x.a.d === fid || x.b.d === fid; })[0];
+        if (!n) continue;
+        const w = design.wires.filter(function (x) { return x.net === n.id; })[0];
+        if (!w || !w.pts) continue;
+        const ep = n.a.d === fid ? n.b : n.a;
+        const H = pinAbs(design.map, ep);
+        if (!H) continue;
+        const flipped = Math.abs(w.pts[w.pts.length - 1][0] - H.x) < 0.8 && Math.abs(w.pts[w.pts.length - 1][1] - H.y) < 0.8;
+        const base = _dgVec(design);
+        const orig = { x: f.x, y: f.y, pts: w.pts.map(function (q) { return q.slice(); }) };
+        let accepted = null;
+        for (let dx = -140; dx <= 200 && !accepted; dx += 20) {
+          for (let dy = -100; dy <= 120 && !accepted; dy += 20) {
+            const fx = Math.round(H.x + dx), fy = Math.round(H.y + dy);
+            if (fx < 70 || fy < 70) continue;
+            const shapes = [];
+            if (Math.abs(H.x - fx) < 1e-6 || Math.abs(H.y - fy) < 1e-6) {
+              const s0 = _dgSimplify([[H.x, H.y], [fx, fy]]); if (s0) shapes.push(s0);
+            } else {
+              const s1 = _dgSimplify([[H.x, H.y], [fx, H.y], [fx, fy]]); if (s1) shapes.push(s1);
+              const s2 = _dgSimplify([[H.x, H.y], [H.x, fy], [fx, fy]]); if (s2) shapes.push(s2);
+            }
+            for (let si = 0; si < shapes.length; si++) {
+              const pts = flipped ? shapes[si].slice().reverse() : shapes[si];
+              f.x = fx; f.y = fy; w.pts = pts;
+              const g = window.EVSE_GEOMCHECK.check(design);
+              const sm = g.summary || {};
+              if (sm.bodyCrossings < base.body && sm.distinctPinCrossings <= base.pin) {
+                const nv = _dgVec(design);
+                if (_dgNoWorse(base, nv) && nv.body === sm.bodyCrossings) { accepted = { fx: fx, fy: fy, pts: pts }; break; }
+              }
+            }
+          }
+        }
+        if (accepted) { f.x = accepted.fx; f.y = accepted.fy; w.pts = accepted.pts; moved++; any = true; design._flagRelocated = (design._flagRelocated || 0) + 1; }
+        else { f.x = orig.x; f.y = orig.y; w.pts = orig.pts; _dgVec(design); }
+      }
+      if (!any) break;
+    }
+    return moved;
+  }
+
   function generate(params) {
     let d;
     const report = function (text) { if (typeof globalThis !== 'undefined' && typeof globalThis.__EVSE_PROGRESS === 'function') globalThis.__EVSE_PROGRESS(String(text)); };
@@ -4705,10 +4761,10 @@ window.EVSE_GEO = (function () {
     d.flagsMoved = relocateFlags(d);
     crossings(d);
     report('正在完成禁布区、重叠与 ERC/DRC 审计');
-    crossings(d); if (window.EVSE_DEVICELIB) window.EVSE_DEVICELIB.apply(d); if (window.EVSE_SYMBOLLIB) window.EVSE_SYMBOLLIB.apply(d); if (window.EVSE_TRACEABILITY) d.traceability = window.EVSE_TRACEABILITY.matrix(d); applyNetLabels(d); d.doglegFixed = postFixDoglegs(d); applyISO(d); audit(d);
+    crossings(d); if (window.EVSE_DEVICELIB) window.EVSE_DEVICELIB.apply(d); if (window.EVSE_SYMBOLLIB) window.EVSE_SYMBOLLIB.apply(d); if (window.EVSE_TRACEABILITY) d.traceability = window.EVSE_TRACEABILITY.matrix(d); applyNetLabels(d); d.doglegFixed = postFixDoglegs(d); d.flagsRelocated = postFixFlagRelocate(d); if (d.flagsRelocated && window.EVSE_LABELFIX) window.EVSE_LABELFIX.run(d); applyISO(d); audit(d);
     if (window.EVSE_GEO) window.EVSE_GEO.lastDesign = d; /* V5-EX1: 导出模块取当前方案 */
     return d;
   }
 
-  return { MIN_CLEAR, ESC, SNAP, place, route, routeNets, separate, snapEnds, forceOrtho, crossings, detouch, reroute, rerouteDevice, hubAlign, dragSegment, dragJunction, audit, generate, repairBodyCross, fixEndApproach, relocateFlags, separateParallel, postFixDoglegs, snapNearOrtho, segsOf, pinAbs, pinOf, rotateDev: function (design, id) { const d = design.map[id]; if (!d) return false; d.rot = ((d.rot || 0) + 90) % 360; return true; }, devDims: devDims, RUBRIC, textBands, overlap, labelBandOf: labelBand, hitRectOf: function (s, b) { return hitRect(s, { x: b.x, y: b.y, w: b.w, h: b.h }); } };
+  return { MIN_CLEAR, ESC, SNAP, place, route, routeNets, separate, snapEnds, forceOrtho, crossings, detouch, reroute, rerouteDevice, hubAlign, dragSegment, dragJunction, audit, generate, repairBodyCross, fixEndApproach, relocateFlags, separateParallel, postFixDoglegs, postFixFlagRelocate, snapNearOrtho, segsOf, pinAbs, pinOf, rotateDev: function (design, id) { const d = design.map[id]; if (!d) return false; d.rot = ((d.rot || 0) + 90) % 360; return true; }, devDims: devDims, RUBRIC, textBands, overlap, labelBandOf: labelBand, hitRectOf: function (s, b) { return hitRect(s, { x: b.x, y: b.y, w: b.w, h: b.h }); } };
 })();

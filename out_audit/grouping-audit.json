@@ -1,6 +1,6 @@
 {
   "schema": "evse-audit-snapshot/v1",
-  "generatedAt": "2026-12-28T13:57:19.027Z",
+  "generatedAt": "2026-12-29T13:18:11.796Z",
   "scenario": {
     "key": "grouping",
     "name": "分组架构 默认（5 页）",
@@ -8,7 +8,7 @@
       "family": "grouping"
     }
   },
-  "ms": 58483,
+  "ms": 48873,
   "devices": 412,
   "nets": 521,
   "wires": 466,

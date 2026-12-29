@@ -54,3 +54,17 @@
 检查来自 `EVSE_CORE.build(normalizeParams('evse', ST.params)).inputChecks`。错误级红色、警告级橙色、无则显示通过；
 `generate()` 入口遇到 error 级直接 throw（runBusy 显示“生成失败：输入检查未通过，禁止生成：…”），不再出图；
 警告级仅提示、可继续生成。此前 M01–M12 只在生成后的审计清单中出现。
+
+## 2026-12-29 追加：电源旗标重摆（`postFixFlagRelocate`）
+
+dogleg 后仍剩 4 处穿旗标。新增 `postFixFlagRelocate(design)`（evse，dogleg 之后、applyISO 之前）：
+
+- 对 bodyCrossings 里的 pwr 旗标：枚举宿主引脚附近网格（dx −140..200、dy −100..120，步 20）与两种 L 形短接线，
+  geocheck 预筛（body 降、pin 不增）→ repairVec 验收（硬指标不恶化）才移动旗标并重写其短接线；
+- 移动后若 `flagsRelocated>0`，再跑一次 `EVSE_LABELFIX.run(d)`（把 C08 20→21 压回 19）。
+
+结果（EVSE 默认）：bodyCrossings **4→1**（PF938、PF911、PF910 已移位；只剩 W-N202→PF909），C08 20→**19**，
+C16 150→155；C15 仍阻断（端子压线 0 处、穿器件本体 1 处）。e2e 4/4，unit 78/78。
+
+仍剩：C05/C14（QS1 pin8 双分支共线 30px，同前）、C15 最后 1 处穿旗标 PF909；
+**EVSE 仍 D/BLOCKED**。
